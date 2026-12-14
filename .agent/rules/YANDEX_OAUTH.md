@@ -237,11 +237,12 @@ Spring Boot `SPRING_CONFIG_IMPORT=configtree:/run/secrets/yandex/`.
 | `yandex_client_secret` | `/run/secrets/yandex/tovarika.security.oauth.yandex.client-secret` |
 
 Локальные source-файлы по умолчанию находятся в `../.secrets/` за пределами
-репозитория; production — в `./secrets/` относительно production Compose-файла
-(при штатном deployment — `/home/deploy/tovarika-backend/secrets/`). Оператор
-создаёт их рядом с исходным `openai_api_key`, по одному значению без кавычек и `=`.
-Для другого каталога задаются только пути `YANDEX_CLIENT_ID_SOURCE` и
-`YANDEX_CLIENT_SECRET_SOURCE`; это не значения credentials.
+репозитория; production использует общий `SECRETS_DIR` (default —
+`./secrets` относительно Compose, на VPS —
+`/home/deploy/tovarika-backend/secrets`). Имена файлов сохраняются:
+`yandex_client_id`, `yandex_client_secret`. Оператор создаёт по одному значению
+без кавычек и `=`. Оба Compose используют `SECRETS_DIR`; индивидуальные `YANDEX_CLIENT_ID_SOURCE` и
+`YANDEX_CLIENT_SECRET_SOURCE` больше не применяются.
 
 Secrets создаёт оператор. Агент не открывает `.env`, source-файлы secrets или
 `/run/secrets`. Каталог должен быть закрыт от других пользователей, а файлы —

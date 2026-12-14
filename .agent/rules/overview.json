@@ -4,7 +4,7 @@
     "artifact": "tovarika",
     "type": "backend",
     "description": "Backend-сервис платформы для создания и редактирования карточек товаров для маркетплейсов.",
-    "status": "Реализованы Authentication v1, trial workspace с Товариками и conversion, загрузка Product, анализ и его редактирование, CRUD проектов, каталог/избранное шаблонов, серия до 10 карточек и retry, bitmap edits/Undo/Redo и экспорт. Billing включает кошелёк, versioned прайс, reserves/capture/release, free-entire право, paid/free историю, usage и recovery. Legacy regenerateCard и PATCH Card, checkout/покупки и подписки не реализованы."
+    "status": "Реализованы Authentication с подтверждением email и продолжением сохранённого проекта, trial workspace с Товариками и conversion, загрузка Product, анализ и его редактирование, CRUD проектов, каталог/избранное шаблонов, серия до 10 карточек и retry, bitmap edits/Undo/Redo и экспорт. Billing включает кошелёк, versioned прайс, reserves/capture/release, free-entire право, paid/free историю, usage и recovery. Legacy regenerateCard и PATCH Card, checkout/покупки и подписки не реализованы."
   },
   "technology": {
     "language": "Java 21",
@@ -145,7 +145,11 @@
     },
     {
       "path": "deploy/activate-backend-deploy.sh",
-      "purpose": "Общий финальный шаг backend deployment: staging template assets, запуск MinIO, одноразовая синхронизация reference и старт приложения."
+      "purpose": "Общий финальный шаг backend deployment: staging template assets, запуск MinIO, синхронизация reference и старт приложения."
+    },
+    {
+      "path": "src/main/resources/application-postbox.properties",
+      "purpose": "Единый production-профиль Postbox: SMTP, TLS, таймауты, отправитель, UI и привязка файловых credentials."
     },
     {
       "path": "deploy/sync-template-assets.sh",
@@ -362,7 +366,7 @@
       "OPENAI_MODE",
       "OPENAI_BASE_URL",
       "OPENAI_API_KEY_FILE",
-      "OPENAI_API_KEY_SOURCE",
+      "SECRETS_DIR",
       "OPENAI_IMAGE_MODEL",
       "OPENAI_VISION_MODEL",
       "TOVARIKA_BILLING_AI_ADMISSION_ENABLED",
@@ -370,7 +374,7 @@
       "ANALYSIS_WORKER_ENABLED",
       "CARD_GENERATION_WORKER_ENABLED"
     ],
-    "rule": "Единый стандарт секретов и план перехода описаны в .agent/rules/SECRETS.md. Сейчас OpenAI/Yandex/Robokassa используют файловые Compose secrets, JWT/БД/MinIO/SMTP — environment; SECRETS_DIR пока не поддерживается. Значения секретов не хранятся в Git."
+    "rule": "Единый стандарт секретов и план перехода описаны в .agent/rules/SECRETS.md. Production SMTP использует SECRETS_DIR и корневой configtree в профиле postbox; OpenAI/Yandex/Robokassa сохраняют прежние файловые sources, JWT/БД/MinIO — environment. Значения секретов не хранятся в Git."
   },
   "commands": {
     "prepareContract": "(cd ../tovarika-api-contract && npm ci && npm run build)",

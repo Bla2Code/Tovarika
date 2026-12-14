@@ -8,10 +8,10 @@
 
 В каталоге развертывания `/home/deploy/tovarika-backend` создайте два файла:
 
-| Файл на сервере | Содержимое | Переменная для другого пути |
+| Файл на сервере | Содержимое | Каталог |
 | --- | --- | --- |
-| `secrets/live_robokassa_pass1` | Рабочий пароль № 1 магазина Robokassa | `ROBOKASSA_LIVE_PASSWORD1_SOURCE` |
-| `secrets/live_robokassa_pass2` | Рабочий пароль № 2 магазина Robokassa | `ROBOKASSA_LIVE_PASSWORD2_SOURCE` |
+| `secrets/live_robokassa_pass1` | Рабочий пароль № 1 магазина Robokassa | `SECRETS_DIR` |
+| `secrets/live_robokassa_pass2` | Рабочий пароль № 2 магазина Robokassa | `SECRETS_DIR` |
 
 В каждом файле должно находиться только значение соответствующего пароля, без
 названия переменной, кавычек и пробелов вокруг значения. Введите его в редакторе,
@@ -24,7 +24,8 @@
 совпадающими наборами. Логин магазина — `ROBOKASSA_MERCHANT_LOGIN`, по умолчанию
 `tovarika`.
 
-Production Compose разрешает эти пути относительно своего файла. При штатном
+Production Compose использует общий `SECRETS_DIR`, по умолчанию
+`./secrets` относительно своего файла. При штатном
 deployment это абсолютные пути:
 
 - `/home/deploy/tovarika-backend/secrets/live_robokassa_pass1`;

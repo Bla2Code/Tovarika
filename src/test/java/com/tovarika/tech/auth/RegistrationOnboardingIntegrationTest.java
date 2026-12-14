@@ -47,7 +47,7 @@ class RegistrationOnboardingIntegrationTest {
         """;
 
     @BeforeEach void setup() { mvc=MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build(); }
-    String register() { return auth.register(UUID.randomUUID()+"@example.test",PASSWORD,null,null).user().id(); }
+    String register() { return VerifiedEmailAccounts.register(auth, jdbc, UUID.randomUUID()+"@example.test",PASSWORD,null,null).user().id(); }
 
     @Test void newRegistrationGets16TovarikiAndSurveyIsSavedOnlyOnceWithAccountEmail() throws Exception {
         String id=register();
@@ -76,7 +76,7 @@ class RegistrationOnboardingIntegrationTest {
         var trial=trials.bootstrap(null,"onboarding-"+UUID.randomUUID());
         String product="prd_"+UUID.randomUUID().toString().replace("-","");
         jdbc.update("insert into products(id,name,owner_trial_session_id,created_at,updated_at) values(?,'Trial photo',?,now(),now())",product,trial.session().id());
-        var user=auth.register(UUID.randomUUID()+"@example.test",PASSWORD,null,trial.rawToken()).user();
+        var user=VerifiedEmailAccounts.register(auth, jdbc, UUID.randomUUID()+"@example.test",PASSWORD,null,trial.rawToken()).user();
         assertThat(jdbc.queryForObject("select owner_user_id from products where id=?",String.class,product)).isEqualTo(user.id());
         assertThat(jdbc.queryForObject("select owner_trial_session_id from products where id=?",String.class,product)).isNull();
         assertThat(billing.wallet(new Owner("user",user.id())).totalUnits()).isEqualTo(1600);

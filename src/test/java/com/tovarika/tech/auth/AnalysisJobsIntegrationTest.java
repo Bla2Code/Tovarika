@@ -165,7 +165,7 @@ class AnalysisJobsIntegrationTest {
     @Test void ownershipOriginAndMissingKeyAreEnforced() throws Exception {
         String product=product();String job=start(product,"owner-operation");
         mvc.perform(get("/api/v1/jobs/"+job)).andExpect(status().isUnauthorized());
-        auth.register("other@example.com","correct horse battery staple",null,null);
+        VerifiedEmailAccounts.register(auth, jdbc, "other@example.com","correct horse battery staple",null,null);
         String bearer=auth.login("other@example.com","correct horse battery staple",new RequestMetadata("Test","127.0.0.xxx")).accessToken();
         mvc.perform(get("/api/v1/jobs/"+job).cookie(cookie).header("Authorization","Bearer "+bearer)).andExpect(status().isNotFound());
         mvc.perform(command(product,"another-key").header("Authorization","Bearer "+bearer))
@@ -267,7 +267,7 @@ class AnalysisJobsIntegrationTest {
     }
     private String registerTrial() {
         String password="test registration passphrase";
-        var user=auth.register(java.util.UUID.randomUUID()+"@example.test",password,null,cookie.getValue()).user();
+        var user=VerifiedEmailAccounts.register(auth, jdbc, java.util.UUID.randomUUID()+"@example.test",password,null,cookie.getValue()).user();
         return auth.login(user.email(),password,new com.tovarika.tech.auth.application.RequestMetadata("Test Browser","192.0.2.xxx")).accessToken();
     }
     private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder command(String product,String key) {

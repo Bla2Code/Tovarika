@@ -12,6 +12,8 @@ public interface AuthenticationRateLimiter {
         TRIAL_CREATE,
         LOGIN,
         REGISTER,
+        EMAIL_VERIFICATION_REQUEST,
+        EMAIL_VERIFICATION_CONFIRM,
         PASSWORD_RESET,
         OAUTH_START,
         OAUTH_CALLBACK,

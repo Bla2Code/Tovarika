@@ -145,3 +145,24 @@ state в PostgreSQL. Unit-тест одного helper не заменяет acc
 Если менялись миграции, locking, transaction boundaries или concurrency, тесты обязательно выполняются на
 Testcontainers PostgreSQL. Если Docker/Testcontainers недоступны, явно сообщи, какие security semantics остались
 непроверенными; не подменяй их H2 или mock-based тестом.
+
+
+## Email verification
+
+Новая email-регистрация — pending_email_verification; legacy ACTIVE и OAuth не меняются.
+Таблица email_verification_tokens (087) хранит только hash, returnPath и timestamps.
+Resend сериализуется с confirmation блокировкой User, отзывает старый token,
+сохраняет destination и отвечает одинаковым 202 для существующего/неизвестного email.
+Confirmation требует token и пароль, атомарно активирует User и выдаёт обычную сессию;
+повторный consumed token с паролем допускает восстановление ответа без повторного grant.
+Expired, revoked и blocked accounts не активируются. Reset доступен pending User без
+активации. SMTP отправляется после commit; raw token только в письме и памяти callback.
+Ссылка использует URL fragment, который не отправляется в серверном URL/Referer.
+UI не отправляет analytics на confirmation URL, не хранит пароль/token в storage.
+Только password-authenticated confirmation выдаёт сессию; GET ничего не активирует.
+
+GenerationIntent (не credential) хранит project ID, исходный Idempotency-Key и JSON
+проверенного запроса создания карточки. Сохранение разрешено только для проекта,
+принадлежащего новому User после conversion, и соответствующего returnPath.
+Resend/replay сохраняют этот snapshot. UI восстанавливает его в обычный recovery flow;
+Cards API повторно проверяет ownership/данные и использует исходный ключ без дубля.

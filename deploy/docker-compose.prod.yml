@@ -19,16 +19,9 @@ services:
       UI_ALLOWED_ORIGINS: ${UI_ALLOWED_ORIGINS:-https://tovarika.com}
       AUTH_COOKIE_SECURE: "true"
       ASSET_PUBLIC_BASE_URL: ${ASSET_PUBLIC_BASE_URL:-https://tovarika.com}
-      SPRING_CONFIG_IMPORT: "configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/"
+      SPRING_PROFILES_ACTIVE: postbox
+      SPRING_CONFIG_IMPORT: "configtree:/run/secrets/,configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/"
       YANDEX_REDIRECT_URI: ${YANDEX_REDIRECT_URI:-https://tovarika.com/api/v1/auth/oauth/yandex/callback}
-      SMTP_HOST: ${SMTP_HOST:-}
-      SMTP_PORT: ${SMTP_PORT:-587}
-      SMTP_USERNAME: ${SMTP_USERNAME:-}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_AUTH: ${SMTP_AUTH:-true}
-      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
-      AUTH_MAIL_FROM: ${AUTH_MAIL_FROM:-no-reply@tovarika.com}
-      AUTH_UI_BASE_URI: ${AUTH_UI_BASE_URI:-https://tovarika.com}
       TOVARIKA_BILLING_AI_ADMISSION_ENABLED: ${TOVARIKA_BILLING_AI_ADMISSION_ENABLED:-true}
       OPENAI_MODE: ${OPENAI_MODE:-live}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
@@ -40,6 +33,8 @@ services:
       TOVARIKA_PAYMENTS_ROBOKASSA_TESTUSERIDS: ${ROBOKASSA_TEST_USER_IDS:-usr_3aeeac6f3d384975bf9f8fc03fae607d}
     secrets:
       - openai_api_key
+      - smtp_username
+      - smtp_password
       - source: yandex_client_id
         target: /run/secrets/yandex/tovarika.security.oauth.yandex.client-id
       - source: yandex_client_secret
@@ -87,7 +82,7 @@ services:
       retries: 10
 
   minio:
-    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    image: &minio-image docker.io/dappros/minio:RELEASE.2025-09-07T16-13-09Z@sha256:624bad2fe79a8613aa3c5c9b765ebcab365080b8445cf1b05c357cc7753725f0
     command: server /data --console-address ":9001"
     restart: unless-stopped
     environment:
@@ -102,7 +97,7 @@ services:
       retries: 10
 
   template-assets-init:
-    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    image: *minio-image
     profiles: [ "template-sync" ]
     entrypoint: [ "/bin/sh", "/sync/sync-template-assets.sh" ]
     command: []
@@ -128,17 +123,21 @@ volumes:
   minio-data:
 
 secrets:
+  smtp_username:
+    file: ${SECRETS_DIR:-./secrets}/smtp_username
+  smtp_password:
+    file: ${SECRETS_DIR:-./secrets}/smtp_password
   openai_api_key:
-    file: ./secrets/openai_api_key
+    file: ${SECRETS_DIR:-./secrets}/openai_api_key
   yandex_client_id:
-    file: ${YANDEX_CLIENT_ID_SOURCE:-./secrets/yandex_client_id}
+    file: ${SECRETS_DIR:-./secrets}/yandex_client_id
   yandex_client_secret:
-    file: ${YANDEX_CLIENT_SECRET_SOURCE:-./secrets/yandex_client_secret}
+    file: ${SECRETS_DIR:-./secrets}/yandex_client_secret
   robokassa_test_password1:
-    file: ${ROBOKASSA_TEST_PASSWORD1_SOURCE:-secrets/test_robokassa_pass1}
+    file: ${SECRETS_DIR:-./secrets}/test_robokassa_pass1
   robokassa_test_password2:
-    file: ${ROBOKASSA_TEST_PASSWORD2_SOURCE:-secrets/test_robokassa_pass2}
+    file: ${SECRETS_DIR:-./secrets}/test_robokassa_pass2
   robokassa_live_password1:
-    file: ${ROBOKASSA_LIVE_PASSWORD1_SOURCE:-secrets/live_robokassa_pass1}
+    file: ${SECRETS_DIR:-./secrets}/live_robokassa_pass1
   robokassa_live_password2:
-    file: ${ROBOKASSA_LIVE_PASSWORD2_SOURCE:-secrets/live_robokassa_pass2}
+    file: ${SECRETS_DIR:-./secrets}/live_robokassa_pass2

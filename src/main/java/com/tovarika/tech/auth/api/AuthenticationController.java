@@ -10,6 +10,8 @@ import com.tovarika.api.publicapi.model.LoginRequestDto;
 import com.tovarika.api.publicapi.model.OAuthAuthorizationDto;
 import com.tovarika.api.publicapi.model.RegisterRequestDto;
 import com.tovarika.api.publicapi.model.RegistrationResultDto;
+import com.tovarika.api.publicapi.model.EmailVerificationResultDto;
+import com.tovarika.api.publicapi.model.ConfirmEmailVerificationRequestDto;
 import com.tovarika.api.publicapi.model.StartOAuthRequestDto;
 import com.tovarika.tech.auth.application.AuthenticationProperties;
 import com.tovarika.tech.auth.application.AuthException;
@@ -34,6 +36,8 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 @RestController
 public class AuthenticationController implements AuthenticationApi {
+
+    private static final tools.jackson.databind.ObjectMapper verificationJson = new tools.jackson.databind.ObjectMapper();
 
     private final EmailAuthenticationService emailAuthentication;
     private final SessionService sessions;
@@ -73,12 +77,51 @@ public class AuthenticationController implements AuthenticationApi {
                 request.getEmail(),
                 request.getPassword(),
                 request.getDisplayName(),
-                requestContext.optionalPrincipal() == null ? requestContext.cookie(cookies.trialCookieName()) : null);
+                requestContext.optionalPrincipal() == null ? requestContext.cookie(cookies.trialCookieName()) : null, request.getReturnPath(), generationIntent(request.getGenerationIntent()));
         var response = ResponseEntity.status(201);
         if (requestContext.optionalPrincipal() == null && requestContext.cookie(cookies.trialCookieName()) != null) {
             response.header(HttpHeaders.SET_COOKIE, cookies.clearTrial().toString());
         }
         return response.body(new RegistrationResultDto(mapper.user(user)));
+    }
+
+    @Override
+    public ResponseEntity<Void> requestEmailVerification(EmailCommandRequestDto request) {
+        rateLimiter.check(Scope.EMAIL_VERIFICATION_REQUEST, "email:" + EmailNormalizer.normalize(request.getEmail()),
+                properties.rateLimit().passwordReset());
+        rateLimiter.check(Scope.EMAIL_VERIFICATION_REQUEST, requestContext.rateLimitSubject("verification-request"),
+                properties.rateLimit().passwordReset());
+        emailAuthentication.requestEmailVerification(request.getEmail());
+        return ResponseEntity.accepted().header(HttpHeaders.CACHE_CONTROL, "no-store").build();
+    }
+
+    @Override
+    public ResponseEntity<EmailVerificationResultDto> confirmEmailVerification(
+            ConfirmEmailVerificationRequestDto request) {
+        rateLimiter.check(Scope.EMAIL_VERIFICATION_CONFIRM, requestContext.rateLimitSubject("verification-confirm"),
+                properties.rateLimit().login());
+        var result = emailAuthentication.confirmEmailVerification(request.getToken(), request.getPassword(), requestContext.metadata());
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .header("Referrer-Policy", "no-referrer")
+                .header(HttpHeaders.SET_COOKIE, cookies.createRefresh(result.session().rawRefreshToken()).toString())
+                .body(new EmailVerificationResultDto(
+                        mapper.accessToken(result.session()), result.returnPath()).generationIntent(generationIntentDto(result.generationIntent())));
+    }
+
+    private com.tovarika.tech.auth.domain.RegistrationGenerationIntent generationIntent(
+            com.tovarika.api.publicapi.model.RegistrationGenerationIntentDto value) {
+        if (value == null) return null;
+        var data = verificationJson.convertValue(value.getData(), new tools.jackson.core.type.TypeReference<java.util.Map<String,Object>>() {});
+        data.values().removeIf(java.util.Objects::isNull);
+        return new com.tovarika.tech.auth.domain.RegistrationGenerationIntent(value.getProjectId(), value.getIdempotencyKey(),
+                verificationJson.writeValueAsString(data));
+    }
+
+    private com.tovarika.api.publicapi.model.RegistrationGenerationIntentDto generationIntentDto(
+            com.tovarika.tech.auth.domain.RegistrationGenerationIntent value) {
+        if (value == null) return null;
+        return new com.tovarika.api.publicapi.model.RegistrationGenerationIntentDto(value.projectId(), value.idempotencyKey(),
+                verificationJson.readValue(value.dataJson(), com.tovarika.api.publicapi.model.GenerateCardRequestDto.class));
     }
 
     @Override

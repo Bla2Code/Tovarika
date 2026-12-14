@@ -1,19 +1,9 @@
 package com.tovarika.tech.project;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
-import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import com.tovarika.tech.auth.api.AuthenticationCookieService;
-import com.tovarika.tech.auth.application.port.OpaqueTokenService;
 import com.tovarika.tech.auth.application.port.AuthenticationStore;
+import com.tovarika.tech.auth.application.port.OpaqueTokenService;
 import jakarta.servlet.http.Cookie;
-import java.sql.Timestamp;
-import java.time.Instant;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -31,15 +21,31 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 @Testcontainers
 @TestInstance(Lifecycle.PER_CLASS)
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
-            "spring.docker.compose.enabled=false",
-            "tovarika.storage.minio.initialize-bucket=false",
-            "tovarika.security.jwt.secret-base64=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "tovarika.security.password.breached-check-enabled=false"
+                "spring.docker.compose.enabled=false",
+                "tovarika.storage.minio.initialize-bucket=false",
+                "tovarika.security.jwt.secret-base64=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                "tovarika.security.password.breached-check-enabled=false"
         })
 class ProjectsContractIntegrationTest {
     private static final String USER = "usr_owner";
@@ -49,11 +55,16 @@ class ProjectsContractIntegrationTest {
     @ServiceConnection
     static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:18-alpine");
 
-    @Autowired JdbcTemplate jdbc;
-    @Autowired OpaqueTokenService tokens;
-    @Autowired AuthenticationStore authenticationStore;
-    @Autowired AuthenticationCookieService cookies;
-    @Autowired WebApplicationContext applicationContext;
+    @Autowired
+    JdbcTemplate jdbc;
+    @Autowired
+    OpaqueTokenService tokens;
+    @Autowired
+    AuthenticationStore authenticationStore;
+    @Autowired
+    AuthenticationCookieService cookies;
+    @Autowired
+    WebApplicationContext applicationContext;
 
     MockMvc mockMvc;
 
@@ -331,10 +342,10 @@ class ProjectsContractIntegrationTest {
     private void insertAsset(String id, String purpose) {
         jdbc.update(
                 """
-                insert into assets
-                    (id, purpose, media_type, size_bytes, width, height, url, created_at)
-                values (?, ?, 'image/webp', 1024, 1200, 1600, ?, ?)
-                """,
+                        insert into assets
+                            (id, purpose, media_type, size_bytes, width, height, url, created_at)
+                        values (?, ?, 'image/webp', 1024, 1200, 1600, ?, ?)
+                        """,
                 id,
                 purpose,
                 "https://cdn.test/" + id,

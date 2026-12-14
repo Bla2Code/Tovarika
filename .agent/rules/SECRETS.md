@@ -17,18 +17,18 @@ backend deploy-скрипты, `.github/workflows/deploy.yml` и профиль�
 
 | Группа | Текущий способ | Расхождение со стандартом |
 | --- | --- | --- |
-| OpenAI | Compose secret → `/run/secrets/openai_api_key` → `OPENAI_API_KEY_FILE`; файл читает Java-клиент | Отдельный механизм чтения в приложении; `OPENAI_API_KEY_SOURCE` поддерживается только локально |
-| Yandex | Compose secrets → `/run/secrets/yandex/<Spring property>` → configtree | Отдельный каталог импорта и переменные `*_SOURCE` |
-| Robokassa | Compose secrets → `/run/secrets/robokassa/<Spring property>` → configtree | Файлы называются `test_robokassa_pass1/2`, а secrets — `robokassa_test_password1/2`; отдельный каталог импорта |
+| OpenAI | Compose secret → `/run/secrets/openai_api_key` → `OPENAI_API_KEY_FILE`; файл читает Java-клиент | Отдельный механизм чтения в приложении; оба Compose используют `SECRETS_DIR` |
+| Yandex | Sources обоих Compose из `SECRETS_DIR` → `/run/secrets/yandex/<Spring property>` → configtree | Provider configtree пока отдельный; индивидуальные `*_SOURCE` удалены в обоих Compose |
+| Robokassa | Sources обоих Compose из `SECRETS_DIR` → `/run/secrets/robokassa/<Spring property>` → configtree | Файлы называются `test_robokassa_pass1/2`, а secrets — `robokassa_test_password1/2`; отдельный каталог импорта |
 | JWT | `JWT_SECRET_BASE64` в environment `app` | Workflow записывает значение GitHub Secret в deployment `.env` |
 | PostgreSQL | `POSTGRES_PASSWORD` в environment БД, то же значение как `DB_PASSWORD` в `app` | Файлового secret нет; имеются defaults credentials в конфигурации |
 | MinIO | Access/secret key в environment MinIO, `app` и `template-assets-init` | Файловых secrets нет; имеются defaults credentials |
-| SMTP | `SMTP_USERNAME` / `SMTP_PASSWORD` в production environment; при прямом запуске — Spring configuration | Файловых secrets нет; локальный Compose эти переменные не передаёт |
-| Deployment | Файловые secrets оператор готовит отдельно; activation проверяет и меняет права только OpenAI | Нет общей подготовки и проверки всех требуемых файлов |
+| SMTP | Production-профиль `postbox`: `${SECRETS_DIR}/smtp_username` и `smtp_password` → Compose secrets → корневой configtree | Файловое подключение соответствует реестру; до общей миграции Compose допускает default `./secrets`, как у прежних sources. Локальный SMTP без профиля не требует этих файлов |
+| Deployment | Файловые secrets оператор готовит отдельно; activation не проверяет индивидуальные source-пути | Общего preflight пока нет; SMTP подключается обычным Compose mount и проверяется при старте приложения |
 
 Локальные файловые sources по умолчанию находятся в `../.secrets/` относительно
-корня backend, production — в `./secrets/` относительно production Compose.
-Сейчас отдельные `*_SOURCE` позволяют разнести файлы по разным каталогам.
+корня backend. Production использует один `SECRETS_DIR`, по умолчанию
+`./secrets` относительно production Compose. Оба Compose используют `SECRETS_DIR`; индивидуальные `*_SOURCE` удалены.
 Robokassa configtree помечен `optional`, но оба secret-файла всё равно объявлены
 в `services.app.secrets`: для создания контейнера они требуются даже при отключённых
 платежах. GitHub deployment сейчас отключён через `if: false`; описанная запись
@@ -46,7 +46,9 @@ JWT в `.env` относится к существующему, но не вып
    secrets этого окружения лежат непосредственно в нём. Local, staging и production
    используют разные каталоги и значения, но одинаковые имена и правила подключения.
    Например, local — `$HOME/.local/share/tovarika/secrets/local`, production —
-   `/home/deploy/tovarika-secrets/production`. Это целевые примеры, не текущие defaults.
+   `/home/deploy/tovarika-backend/secrets` (каталог готовых артефактов,
+   вне checkout/build context). Для всех файловых production secrets этот путь уже используется
+   Compose по умолчанию; остальные группы переходят отдельно.
 2. **Один файл — одно значение.** Имя файла равно Compose secret ID: `snake_case`,
    без расширения и имени окружения. Содержимое — UTF-8 значение без `NAME=`,
    кавычек и лишних переводов строк. Кодировка Base64 применяется только когда её
@@ -76,10 +78,20 @@ JWT в `.env` относится к существующему, но не вып
    и не переносит существующие файлы секретов. Тесты используют только временные
    фиктивные credentials и не обращаются к каталогам окружений.
 
-`SECRETS_DIR` пока не поддерживается текущими Compose. Единый configtree для OpenAI
-требует изменения `OpenAiProperties` и клиента: сейчас есть только `api-key-file`,
-а целевого свойства `api-key` ещё нет. До миграции применяются действующие пути
-из справочника конфигурации.
+`SECRETS_DIR` поддерживается в обоих Compose для всех файловых secrets.
+Индивидуальные `*_SOURCE` удалены. Default local — `../.secrets`, production —
+`./secrets` относительно соответствующего Compose-файла. Текущие имена файлов Robokassa
+(`test_robokassa_pass1/2`, `live_robokassa_pass1/2`) сохранены до отдельного
+переименования оператором. Справочник фактических имён —
+[deploy/env.md](../../deploy/env.md#secrets_dir).
+
+Профиль `postbox` содержит всю конфигурацию отправки и проверяет credentials при
+старте. Локальный SMTP без профиля не требует Postbox-файлов. Production импортирует
+корневой configtree для SMTP и старые provider trees Yandex/Robokassa; OpenAI пока
+читает свой файл через `OPENAI_API_KEY_FILE`. До полной миграции сохраняется default
+source-каталога `./secrets`. Activation не добавляет специальных проверок
+источников секретов. Переход на единый каталог sources не означает миграцию JWT,
+PostgreSQL и MinIO с environment или перенос всех mount paths в корневой configtree.
 
 ## 3. Реестр runtime secrets для перехода
 
@@ -94,8 +106,8 @@ Configtree-свойство `<id>` связывается с указанным 
 | `postgres_password` | `spring.datasource.password` | `POSTGRES_PASSWORD` | `postgres`, `app` |
 | `minio_access_key` | `tovarika.storage.minio.access-key` | `MINIO_ACCESS_KEY` | `minio`, `app`, `template-assets-init` |
 | `minio_secret_key` | `tovarika.storage.minio.secret-key` | `MINIO_SECRET_KEY` | `minio`, `app`, `template-assets-init` |
-| `smtp_username` | `spring.mail.username` | `SMTP_USERNAME` | `app`, если SMTP требует credentials |
-| `smtp_password` | `spring.mail.password` | `SMTP_PASSWORD` | `app`, если SMTP требует credentials |
+| `smtp_username` | `spring.mail.username` | `SMTP_USERNAME` | `app` в профиле `postbox`; ID API-ключа Postbox, непустая строка; ротация вместе с `smtp_password`, затем пересоздание `app` |
+| `smtp_password` | `spring.mail.password` | `SMTP_PASSWORD` | `app` в профиле `postbox`; секретная часть API-ключа, непустая строка; ротация через новый ключ, замену файлов и пересоздание `app`, затем отзыв старого ключа |
 | `openai_api_key` | `tovarika.ai.openai.api-key` **(нужно реализовать)** | `OPENAI_API_KEY` | `app` в OpenAI live mode |
 | `yandex_client_id` | `tovarika.security.oauth.yandex.client-id` | `YANDEX_CLIENT_ID` | `app` при включённом OAuth |
 | `yandex_client_secret` | `tovarika.security.oauth.yandex.client-secret` | `YANDEX_CLIENT_SECRET` | `app` при включённом OAuth |
@@ -213,8 +225,10 @@ Git hosting меняет только получение/доставку зна
 
 ## 6. Порядок приведения реализации к стандарту
 
-Эти пункты **ещё не выполнены**; переход требует согласованного изменения runtime
-и deployment, а не только правки путей в документации.
+Ниже перечислен оставшийся переход всего runtime. Все файловые production secrets уже используют
+общий `SECRETS_DIR` (с default). SMTP использует корневые mounts и профиль,
+но способы чтения остальных групп и environment credentials ещё не мигрировали. Переход требует согласованного изменения runtime и deployment,
+а не только правки путей в документации.
 
 1. Подготовить единый каталог на каждое окружение по реестру. Сохранить существующие
    значения, включая JWT и пароли уже созданной БД; source-файлы переносит оператор.

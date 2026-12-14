@@ -47,7 +47,7 @@ AI admission и история — [BILLING.md](BILLING.md). Trial — обыч�
 - `generationLimit=3`, `generationsUsed=0`, `remainingGenerations` сохраняются как deprecated
   wire/DB snapshots. Это не quota, не деньги и не основание кнопок/admission; их не уменьшают
   по jobs/debits. Удаление требует отдельного breaking contract change.
-- User без trial получает один grant в регистрации/OAuth, существующий ACTIVE User — лениво
+- Email User без trial получает один grant после подтверждения email; OAuth User — при входе. Существующий ACTIVE User — лениво
   при login, credit read или funded admission. `AuthenticationStore.initializeBilling` сначала
   присоединяет ранее converted trial wallets, затем проверяет grant. Registration bonus нет.
   Смена allowance не меняет уже выданный grant; demo/legacy balance/history не импортируются.
@@ -94,3 +94,18 @@ AI admission и история — [BILLING.md](BILLING.md). Trial — обыч�
 - Успешный loginWithEmail с действующей trial cookie также переносит товар и кошелёк.
   Неверный пароль не конвертирует trial; истёкшая/converted cookie не блокирует вход.
   Успешный вход очищает trial cookie. Объединение сохраняет исходные grants без нового начисления.
+
+
+## Email verification continuation
+
+Email-регистрация создаёт PENDING_EMAIL_VERIFICATION и сразу атомарно переносит
+trial ownership и wallet, очищая cookie. До подтверждения не выдаётся сессия.
+Verification хранит hash token, TTL, revoked/consumed timestamps и allowlisted
+returnPath. POST с token и паролем активирует User и выдаёт обычную сессию;
+trial cookie не нужна, второй grant не создаётся. Изображение, IDs Product/Project
+и wallet сохраняются. Повторное подтверждение не вызывает конвертацию или генерацию.
+
+Подготовленный generationIntent сохраняется при регистрации вместе с verification
+и возвращается после подтверждения: sourceAssetId, стиль/идея/формат и исходный
+Idempotency-Key. Поэтому восстановление отложенной генерации работает и в другой
+вкладке/браузере; повторный POST с тем же ключом использует существующий Job.

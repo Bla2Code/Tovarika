@@ -25,6 +25,15 @@ public class SmtpAuthenticationMessageSender implements AuthenticationMessageSen
     }
 
     @Override
+    public void sendEmailVerification(String email, String rawToken) {
+        URI link = UriComponentsBuilder.fromUri(properties.mail().uiBaseUri())
+                .path("/auth/verify-email").fragment("token=" + rawToken).build().encode().toUri();
+        send(email, "Подтвердите email в Товарике",
+                "Подтвердите email и продолжите работу с вашим проектом: " + link
+                + "\nСсылка действует 30 минут. Если вы не регистрировались, проигнорируйте письмо.");
+    }
+
+    @Override
     public void sendPasswordReset(String email, String rawToken) {
         URI link = UriComponentsBuilder.fromUri(properties.mail().uiBaseUri())
                 .path("/auth/reset-password")

@@ -73,7 +73,10 @@ docker compose --profile full down
 
 Authentication реализован по `docs/authentication/ai-contract.yaml` соседнего contract-репозитория:
 
-- регистрация по email сразу создаёт активный аккаунт; если browser уже несёт trial cookie, она привязывается при регистрации;
+- регистрация по email создаёт pending аккаунт и отправляет одноразовую ссылку на 30 минут;
+  trial workspace и кошелёк переносятся в этой же транзакции; подтверждение с паролем
+  выдаёт сессию и server-stored returnPath; подготовленный запрос генерации (фото,
+  оформление, идея и Idempotency-Key) сохраняется на сервере и восстанавливается в другом браузере;
 - access token — HS256 JWT с TTL 10 минут и claims `sub`, `sid`, `iss`, `aud`, `iat`, `exp`, `jti`;
 - refresh token — opaque 256-bit value только в `Secure; HttpOnly; SameSite` cookie, в PostgreSQL
   хранится только SHA-256 hash;
@@ -112,6 +115,13 @@ Liquibase-миграцию, переключающую `reference_asset_id`.
 
 Полный справочник переменных приложения, Compose, секретов и deployment:
 [Конфигурация сервисов](deploy/env.md).
+
+Production-почта использует профиль `postbox`; все параметры отправки собраны в
+[`application-postbox.properties`](src/main/resources/application-postbox.properties).
+Идентификатор API-ключа и его секретная часть подключаются через Compose secrets
+`smtp_username` и `smtp_password` из внешнего `SECRETS_DIR`.
+Пошаговая подготовка файлов на VPS и проверка доставки —
+[в разделе Postbox](deploy/env.md#production-yandex-cloud-postbox).
 
 Настройки реальной оплаты и файлы рабочих паролей описаны в
 [инструкции Robokassa LIVE](docs/robokassa-live.md), тестовая оплата — в
@@ -322,8 +332,9 @@ Outputs. Prompt версии v1 хранится в `src/main/resources/prompts/
 
 В Compose значение ключа не передаётся через environment. Top-level secret
 `openai_api_key` читается из отдельного файла и появляется как read-only файл только
-внутри контейнера приложения. Локально путь можно задать через `OPENAI_API_KEY_SOURCE`;
-по умолчанию используется `../.secrets/openai_api_key` за пределами репозитория.
+внутри контейнера приложения. Общий каталог файлов в обоих Compose можно задать через `SECRETS_DIR`;
+по умолчанию каталог — `../.secrets` локально и `./secrets` в production,
+имя файла — `openai_api_key`.
 Не сохраняйте ключ в `.env`, Compose YAML или репозитории.
 
 Live transport анализа отправляет изображение как `input_image` в Responses API и требует

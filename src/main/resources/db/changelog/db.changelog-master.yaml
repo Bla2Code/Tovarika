@@ -173,3 +173,5 @@ databaseChangeLog:
       file: db/changelog/changes/085-product-images.yaml
   - include:
       file: db/changelog/changes/086-job-progress.yaml
+  - include:
+      file: db/changelog/changes/087-email-verification.yaml

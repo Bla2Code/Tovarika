@@ -55,7 +55,7 @@ OpenAI рекомендует хранить API key только на серв�
 | `OPENAI_MODE` | `stub` или `live` | `live` |
 | `OPENAI_BASE_URL` | базовый URL API | `https://api.openai.com/v1` |
 | `OPENAI_API_KEY_FILE` | путь внутри контейнера | `/run/secrets/openai_api_key` |
-| `OPENAI_API_KEY_SOURCE` | локальный source-файл Compose secret | `../.secrets/openai_api_key` |
+| `SECRETS_DIR` | общий каталог source-файлов Compose secrets | local: `../.secrets`; production: `./secrets` |
 | `OPENAI_VISION_MODEL` | модель Responses API для анализа и orchestration генерации | `gpt-6-luna` |
 | `OPENAI_IMAGE_MODEL` | модель tool генерации карточки | `gpt-image-2.5-sunburst` |
 
@@ -64,7 +64,7 @@ environment-переменной контейнера.
 
 Defaults режима и моделей взяты из текущих Compose-файлов, а не являются гарантией доступности модели
 у провайдера. Без Compose в `application.properties` режим по умолчанию `stub`,
-имена моделей и путь secret пустые. Production source secret — `./secrets/openai_api_key`.
+имена моделей и путь secret пустые. Production source secret — `${SECRETS_DIR:-./secrets}/openai_api_key`.
 В live startup требует base URL, обе модели и доступный непустой secret-файл;
 base URL использует HTTPS (HTTP разрешён только для localhost/127.0.0.1 в тестах).
 
@@ -123,8 +123,8 @@ Production secret заранее создаётся оператором на с
 BACKEND_DIR=/home/malexey/project/tovarika/Tovarika
 ```
 
-Deploy-скрипт проверяет наличие непустого server-side secret, но не читает и не
-пересылает его.
+Compose монтирует server-side secret, приложение в live mode проверяет его при
+старте. Значение ключа deployment не читает и не пересылает.
 
 ## 6. Безопасная диагностика
 

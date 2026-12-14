@@ -103,6 +103,8 @@ public class SecurityConfiguration {
                 .requestMatchers(HttpMethod.PUT, "/api/v1/templates/*/favorite").permitAll()
                 .requestMatchers(
                         "/api/v1/auth/register",
+                        "/api/v1/auth/email-verification-requests",
+                        "/api/v1/auth/email-verification-confirmations",
                         "/api/v1/auth/login",
                         "/api/v1/auth/refresh",
                         "/api/v1/auth/logout",

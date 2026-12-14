@@ -233,7 +233,7 @@ class ProductUploadIntegrationTest {
         assertThat(storage.data).hasSize(1);
     }
     private String bearer(String email) {
-        auth.register(email, "correct horse battery staple", null, null);
+        VerifiedEmailAccounts.register(auth, jdbc, email, "correct horse battery staple", null, null);
         return auth.login(email, "correct horse battery staple", new RequestMetadata("Test", "127.0.0.xxx")).accessToken();
     }
     private Cookie trial() throws Exception {

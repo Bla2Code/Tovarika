@@ -9,9 +9,11 @@ import com.tovarika.tech.auth.domain.AuthenticationSession;
 import com.tovarika.tech.auth.domain.EmailCredentials;
 import com.tovarika.tech.auth.domain.OAuthAttempt;
 import com.tovarika.tech.auth.domain.OneTimeToken;
+import com.tovarika.tech.auth.domain.EmailVerificationToken;
 import com.tovarika.tech.auth.domain.RefreshContext;
 import com.tovarika.tech.auth.domain.RefreshCredential;
 import com.tovarika.tech.auth.domain.UserAccount;
+import com.tovarika.tech.auth.domain.UserStatus;
 import java.net.URI;
 import java.time.Instant;
 import java.util.LinkedHashSet;
@@ -24,6 +26,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class JpaAuthenticationStore implements AuthenticationStore {
+
+    private static final tools.jackson.databind.ObjectMapper verificationJson = new tools.jackson.databind.ObjectMapper();
 
     private final UserJpaRepository users;
     private final AuthIdentityJpaRepository identities;
@@ -138,6 +142,85 @@ public class JpaAuthenticationStore implements AuthenticationStore {
     @Override
     public boolean consumePasswordResetToken(String tokenId, Instant now) {
         return resetTokens.consume(tokenId, now) == 1;
+    }
+
+    @Override
+    public Optional<UserAccount> lockEmailVerificationUser(String userId) {
+        users.flush();
+        return jdbc.query("select * from users where id=? for update", (rs, row) -> new UserAccount(
+                rs.getString("id"), rs.getString("email"), rs.getBoolean("email_verified"),
+                rs.getString("display_name"), rs.getString("avatar_url") == null ? null : URI.create(rs.getString("avatar_url")),
+                UserStatus.valueOf(rs.getString("status")),
+                rs.getTimestamp("created_at").toInstant(), rs.getTimestamp("updated_at").toInstant()), userId)
+                .stream().findFirst();
+    }
+
+    @Override
+    public Optional<EmailVerificationToken> findEmailVerificationToken(String hash) {
+        return jdbc.query("select * from email_verification_tokens where token_hash=?", (rs, row) ->
+                new EmailVerificationToken(new OneTimeToken(
+                    rs.getString("id"), rs.getString("user_id"), rs.getString("identity_id"), rs.getString("token_hash"),
+                    rs.getTimestamp("created_at").toInstant(), rs.getTimestamp("expires_at").toInstant(),
+                    rs.getTimestamp("consumed_at") == null ? null : rs.getTimestamp("consumed_at").toInstant()),
+                    rs.getString("return_path"), rs.getTimestamp("revoked_at") == null ? null : rs.getTimestamp("revoked_at").toInstant(), readGenerationIntent(rs.getString("generation_intent"))), hash).stream().findFirst();
+    }
+
+    @Override
+    public String emailVerificationReturnPath(String userId) {
+        return jdbc.query("select return_path from email_verification_tokens where user_id=? order by created_at desc,id desc limit 1",
+                (rs, row) -> rs.getString(1), userId).stream().findFirst().orElse("/editor");
+    }
+
+    @Override
+    public com.tovarika.tech.auth.domain.RegistrationGenerationIntent emailVerificationGenerationIntent(String userId) {
+        var rows = jdbc.queryForList("select generation_intent from email_verification_tokens where user_id=? order by created_at desc,id desc limit 1", String.class, userId);
+        return rows.isEmpty() ? null : readGenerationIntent(rows.getFirst());
+    }
+
+    @Override
+    public boolean ownsRegistrationProject(String projectId, String userId) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+                select exists(select 1 from projects j join products p on p.id=j.product_id
+                    where j.id=? and p.owner_user_id=?)
+                """, Boolean.class, projectId, userId));
+    }
+
+    private com.tovarika.tech.auth.domain.RegistrationGenerationIntent readGenerationIntent(String json) {
+        return json == null ? null : verificationJson.readValue(json, com.tovarika.tech.auth.domain.RegistrationGenerationIntent.class);
+    }
+
+    @Override
+    public void createEmailVerificationToken(EmailVerificationToken verification) {
+        OneTimeToken token = verification.token();
+        jdbc.update("""
+                insert into email_verification_tokens(id,user_id,identity_id,token_hash,created_at,expires_at,return_path,generation_intent)
+                values(?,?,?,?,?,?,?,?)
+                """, token.id(), token.userId(), token.identityId(), token.tokenHash(),
+                java.sql.Timestamp.from(token.createdAt()), java.sql.Timestamp.from(token.expiresAt()), verification.returnPath(),
+                verification.generationIntent() == null ? null : verificationJson.writeValueAsString(verification.generationIntent()));
+    }
+
+    @Override
+    public void revokeEmailVerificationTokens(String userId, Instant now) {
+        jdbc.update("update email_verification_tokens set revoked_at=? where user_id=? and consumed_at is null and revoked_at is null",
+                java.sql.Timestamp.from(now), userId);
+    }
+
+    @Override
+    public void activateEmailUser(String userId, Instant now) {
+        UserEntity user = users.getReferenceById(userId);
+        user.emailVerified = true;
+        user.status = UserStatus.ACTIVE;
+        user.updatedAt = now;
+        users.flush();
+    }
+
+    @Override
+    public boolean consumeEmailVerificationToken(String tokenId, Instant now) {
+        return jdbc.update("""
+                update email_verification_tokens set consumed_at=?
+                where id=? and consumed_at is null and revoked_at is null and expires_at>?
+                """, java.sql.Timestamp.from(now), tokenId, java.sql.Timestamp.from(now)) == 1;
     }
 
     @Override

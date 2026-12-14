@@ -6,6 +6,7 @@ import com.tovarika.tech.auth.domain.AuthenticationSession;
 import com.tovarika.tech.auth.domain.EmailCredentials;
 import com.tovarika.tech.auth.domain.OAuthAttempt;
 import com.tovarika.tech.auth.domain.OneTimeToken;
+import com.tovarika.tech.auth.domain.EmailVerificationToken;
 import com.tovarika.tech.auth.domain.RefreshContext;
 import com.tovarika.tech.auth.domain.RefreshCredential;
 import com.tovarika.tech.auth.domain.UserAccount;
@@ -39,6 +40,24 @@ public interface AuthenticationStore {
     Optional<OneTimeToken> lockPasswordResetToken(String tokenHash);
 
     boolean consumePasswordResetToken(String tokenId, Instant now);
+
+    Optional<UserAccount> lockEmailVerificationUser(String userId);
+
+    Optional<EmailVerificationToken> findEmailVerificationToken(String hash);
+
+    String emailVerificationReturnPath(String userId);
+
+    com.tovarika.tech.auth.domain.RegistrationGenerationIntent emailVerificationGenerationIntent(String userId);
+
+    boolean ownsRegistrationProject(String projectId, String userId);
+
+    void createEmailVerificationToken(EmailVerificationToken token);
+
+    void revokeEmailVerificationTokens(String userId, Instant now);
+
+    void activateEmailUser(String userId, Instant now);
+
+    boolean consumeEmailVerificationToken(String tokenId, Instant now);
 
     void createSession(AuthenticationSession session, RefreshCredential credential);
 

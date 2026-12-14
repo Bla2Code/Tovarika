@@ -14,7 +14,6 @@ TEMPLATE_DIR="$DEPLOY_DIR/template-assets"
 SYNC_SCRIPT="$DEPLOY_DIR/sync-template-assets.sh"
 
 [[ -s "$ENV_FILE" ]] || { echo "Missing $ENV_FILE" >&2; exit 1; }
-[[ -s "$DEPLOY_DIR/secrets/openai_api_key" ]] || { echo "Missing $DEPLOY_DIR/secrets/openai_api_key" >&2; exit 1; }
 [[ -s "$COMPOSE_FILE" ]] || { echo "Missing $COMPOSE_FILE" >&2; exit 1; }
 [[ -s "$IMAGE_ARCHIVE" ]] || { echo "Missing $IMAGE_ARCHIVE" >&2; exit 1; }
 [[ -s "$TEMPLATE_ARCHIVE" ]] || { echo "Missing $TEMPLATE_ARCHIVE" >&2; exit 1; }
@@ -32,7 +31,6 @@ tar -xzf "$TEMPLATE_ARCHIVE" -C "$stage_dir"
 rm -rf -- "$TEMPLATE_DIR"
 mv "$stage_dir/templates" "$TEMPLATE_DIR"
 
-chmod 600 "$DEPLOY_DIR/secrets/openai_api_key"
 chmod 755 "$SYNC_SCRIPT"
 
 APP_UID="$(id -u)"

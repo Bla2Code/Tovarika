@@ -8,6 +8,7 @@ import com.tovarika.tech.auth.domain.AuthIdentity;
 import com.tovarika.tech.auth.domain.AuthProvider;
 import com.tovarika.tech.auth.domain.EmailCredentials;
 import com.tovarika.tech.auth.domain.OneTimeToken;
+import com.tovarika.tech.auth.domain.EmailVerificationToken;
 import com.tovarika.tech.auth.domain.UserAccount;
 import com.tovarika.tech.auth.domain.UserStatus;
 import com.tovarika.tech.auth.domain.UserView;
@@ -50,6 +51,18 @@ public class EmailAuthenticationService {
 
     @Transactional
     public UserView register(String email, String password, String displayName, String rawTrialToken) {
+        return register(email, password, displayName, rawTrialToken, "/editor");
+    }
+
+    @Transactional
+    public UserView register(String email, String password, String displayName, String rawTrialToken, String returnPath) {
+        return register(email, password, displayName, rawTrialToken, returnPath, null);
+    }
+
+    @Transactional
+    public UserView register(String email, String password, String displayName, String rawTrialToken,
+            String returnPath, com.tovarika.tech.auth.domain.RegistrationGenerationIntent generationIntent) {
+        String destination = validateVerificationReturnPath(returnPath);
         String normalizedEmail = EmailNormalizer.normalize(email);
         passwordPolicy.validate(password);
         if (store.findEmailCredentials(normalizedEmail).isPresent()) {
@@ -59,10 +72,10 @@ public class EmailAuthenticationService {
         UserAccount user = new UserAccount(
                 AuthenticationIds.userId(),
                 normalizedEmail,
-                true,
+                false,
                 normalizeDisplayName(displayName),
                 null,
-                UserStatus.ACTIVE,
+                UserStatus.PENDING_EMAIL_VERIFICATION,
                 now,
                 now);
         AuthIdentity identity = new AuthIdentity(
@@ -86,6 +99,14 @@ public class EmailAuthenticationService {
         } else {
             store.initializeBilling(user.id());
         }
+        if (generationIntent != null && (!java.net.URI.create(destination).getPath().equals(
+                    "/projects/" + generationIntent.projectId() + "/editor")
+                || generationIntent.idempotencyKey() == null || !generationIntent.idempotencyKey().matches("^[A-Za-z0-9_-]{8,128}$")
+                || generationIntent.dataJson() == null || generationIntent.dataJson().isBlank()
+                || !store.ownsRegistrationProject(generationIntent.projectId(), user.id()))) {
+            throw AuthException.unprocessable("Invalid registration generation context");
+        }
+        issueEmailVerification(user, identity.id(), destination, generationIntent);
         return new UserView(user, java.util.Set.of(AuthProvider.EMAIL));
     }
 
@@ -105,6 +126,9 @@ public class EmailAuthenticationService {
         if (!passwordHasher.matches(password, credentials.identity().passwordHash())) {
             throw invalidCredentials();
         }
+        if (credentials.user().status() == UserStatus.PENDING_EMAIL_VERIFICATION) {
+            throw AuthException.forbidden(AuthErrorCode.EMAIL_VERIFICATION_REQUIRED, "Confirm your email to continue");
+        }
         if (!credentials.user().isActive()) {
             throw invalidCredentials();
         }
@@ -117,9 +141,82 @@ public class EmailAuthenticationService {
     }
 
     @Transactional
+    public void requestEmailVerification(String email) {
+        var identity = store.findIdentity(AuthProvider.EMAIL, EmailNormalizer.normalize(email)).orElse(null);
+        if (identity == null) return;
+        var user = store.lockEmailVerificationUser(identity.userId()).orElse(null);
+        if (user == null || user.status() != UserStatus.PENDING_EMAIL_VERIFICATION) return;
+        issueEmailVerification(user, identity.id(), store.emailVerificationReturnPath(user.id()), store.emailVerificationGenerationIntent(user.id()));
+    }
+
+    @Transactional
+    public EmailVerificationCompletion confirmEmailVerification(String rawToken, String password, RequestMetadata metadata) {
+        String hash = opaqueTokens.hash(rawToken);
+        var first = store.findEmailVerificationToken(hash).orElseThrow(this::invalidVerification);
+        var user = store.lockEmailVerificationUser(first.token().userId()).orElseThrow(this::invalidVerification);
+        var verification = store.findEmailVerificationToken(hash).orElseThrow(this::invalidVerification);
+        var token = verification.token();
+        if (verification.revokedAt() != null || (user.status() != UserStatus.PENDING_EMAIL_VERIFICATION && !user.isActive())) {
+            throw invalidVerification();
+        }
+        if (token.consumedAt() == null && !token.isUsableAt(clock.instant())) throw invalidVerification();
+        var credentials = store.findEmailCredentials(user.email()).orElseThrow(this::invalidVerification);
+        if (!credentials.identity().id().equals(token.identityId())
+                || !passwordHasher.matches(password, credentials.identity().passwordHash())) throw invalidCredentials();
+        Instant now = clock.instant();
+        if (user.status() == UserStatus.PENDING_EMAIL_VERIFICATION) {
+            if (!store.consumeEmailVerificationToken(token.id(), now)) throw invalidVerification();
+            store.activateEmailUser(user.id(), now);
+            user = new UserAccount(user.id(), user.email(), true, user.displayName(), user.avatarUrl(),
+                    UserStatus.ACTIVE, user.createdAt(), now);
+        } else if (token.consumedAt() == null || !user.emailVerified()) {
+            throw invalidVerification();
+        }
+        store.initializeBilling(user.id());
+        return new EmailVerificationCompletion(sessions.create(user, metadata), verification.returnPath(), verification.generationIntent());
+    }
+
+    private void issueEmailVerification(UserAccount user, String identityId, String returnPath,
+            com.tovarika.tech.auth.domain.RegistrationGenerationIntent generationIntent) {
+        // Serialize resend/confirmation by user. Ownership conversion remains part of registration.
+        store.lockEmailVerificationUser(user.id()).orElseThrow(this::invalidVerification);
+        Instant now = clock.instant();
+        String rawToken = opaqueTokens.generate();
+        store.revokeEmailVerificationTokens(user.id(), now);
+        store.createEmailVerificationToken(new EmailVerificationToken(
+                new OneTimeToken(AuthenticationIds.tokenId(), user.id(), identityId, opaqueTokens.hash(rawToken),
+                        now, now.plus(properties.token().emailVerificationTtl()), null), returnPath, null, generationIntent));
+        org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
+                new org.springframework.transaction.support.TransactionSynchronization() {
+                    @Override public void afterCommit() { messageSender.sendEmailVerification(user.email(), rawToken); }
+                });
+    }
+
+    private AuthException invalidVerification() {
+        return AuthException.unauthorized(AuthErrorCode.EMAIL_VERIFICATION_TOKEN_INVALID, "Email verification link is invalid or expired");
+    }
+
+    private String validateVerificationReturnPath(String value) {
+        String path = value == null ? "/editor" : value;
+        if (path.length() > 1000 || !path.matches("^/(?!/)[A-Za-z0-9/_?&=.%~-]*$")) {
+            throw AuthException.unprocessable("Invalid return path");
+        }
+        String decoded;
+        try { decoded = java.net.URI.create(path).getPath(); }
+        catch (IllegalArgumentException invalid) { throw AuthException.unprocessable("Invalid return path"); }
+        if (decoded == null || !decoded.matches("^/(?!/)[A-Za-z0-9/_~.-]*$") || decoded.contains("..")
+                || properties.mail().allowedReturnPathPrefixes().stream().noneMatch(
+                    prefix -> path.equals(prefix) || path.startsWith(prefix + "/") || path.startsWith(prefix + "?"))) {
+            throw AuthException.unprocessable("Invalid return path");
+        }
+        return path;
+    }
+
+    @Transactional
     public void requestPasswordReset(String email) {
         store.findEmailCredentials(EmailNormalizer.normalize(email))
-                .filter(credentials -> credentials.user().isActive())
+                .filter(credentials -> credentials.user().isActive()
+                        || credentials.user().status() == UserStatus.PENDING_EMAIL_VERIFICATION)
                 .ifPresent(this::issuePasswordReset);
     }
 

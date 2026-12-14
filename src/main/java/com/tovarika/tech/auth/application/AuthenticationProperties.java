@@ -21,7 +21,7 @@ public record AuthenticationProperties(
 
     public record Refresh(Duration absoluteTtl, Duration inactivityTtl) {}
 
-    public record Token(Duration passwordResetTtl) {}
+    public record Token(Duration passwordResetTtl, Duration emailVerificationTtl) {}
 
     public record Cookie(
             String refreshName,
@@ -47,7 +47,7 @@ public record AuthenticationProperties(
                 List<String> allowedReturnPathPrefixes) {}
     }
 
-    public record Mail(String from, URI uiBaseUri) {}
+    public record Mail(String from, URI uiBaseUri, List<String> allowedReturnPathPrefixes) {}
 
     public record RateLimit(
             Rule login,

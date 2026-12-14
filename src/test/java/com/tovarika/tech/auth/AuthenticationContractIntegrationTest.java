@@ -154,7 +154,7 @@ class AuthenticationContractIntegrationTest {
     }
 
     @Test
-    void register_returns_active_user() throws Exception {
+    void register_returns_pending_user_and_sends_verification() throws Exception {
         String body = """
                 {"email":"register-active@example.com","password":"%s","displayName":"Admin"}
                 """.formatted(PASSWORD);
@@ -163,8 +163,156 @@ class AuthenticationContractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.user.emailVerified").value(true))
-                .andExpect(jsonPath("$.user.status").value("active"));
+                .andExpect(jsonPath("$.user.emailVerified").value(false))
+                .andExpect(jsonPath("$.user.status").value("pending_email_verification"));
+        assertThat(messages.verificationToken("register-active@example.com")).hasSizeGreaterThanOrEqualTo(32);
+    }
+
+    @Test
+    void pendingEmailCannotLoginOrCreateSession() throws Exception {
+        var user = emailAuthentication.register("verify-pending@example.test", PASSWORD, null, null);
+        mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"verify-pending@example.test\",\"password\":\""+PASSWORD+"\"}"))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("EMAIL_VERIFICATION_REQUIRED"));
+        mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"verify-pending@example.test\",\"password\":\"wrong\"}"))
+                .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("INVALID_CREDENTIALS"));
+        assertThatThrownBy(() -> sessions.create(user.user(), METADATA)).isInstanceOf(AuthException.class);
+        assertThat(jdbc.queryForObject("select count(*) from auth_sessions",Integer.class)).isZero();
+    }
+
+    @Test
+    void emailConfirmationPreservesTrialWorkspaceAcrossBrowsersAndDoesNotGrantTwice() throws Exception {
+        var cookie = newTrialCookie();
+        String trialId = jdbc.queryForObject("select id from trial_sessions", String.class);
+        insertTrialWorkspace(trialId);
+        String walletId = billing.wallet(new Owner("trial", trialId)).id();
+        long amount = billing.wallet(new Owner("trial", trialId)).totalUnits();
+        jdbc.update("""
+                insert into assets(id,purpose,media_type,size_bytes,width,height,url,created_at)
+                values('asset_verifysource','source_image','image/png',1024,100,100,'/media/assets/asset_verifysource',now())
+                """);
+        jdbc.update("update products set source_asset_id='asset_verifysource' where id='prd_bootstrap'");
+        jdbc.update("insert into product_images(product_id,asset_id,created_at) values('prd_bootstrap','asset_verifysource',now())");
+        String destination = "/projects/prj_bootstrap/editor?step=generate";
+        var response = mockMvc.perform(post("/api/v1/auth/register").cookie(cookie).header("Origin", "https://ui.test")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"resume-verify@example.test\",\"password\":\""+PASSWORD+"\",\"returnPath\":\""+destination+"\",\"generationIntent\":{\"projectId\":\"prj_bootstrap\",\"idempotencyKey\":\"saved-generation-key\",\"data\":{\"aspectRatio\":\"3:4\",\"prompt\":\"Saved idea\",\"sourceAssetId\":\"asset_verifysource\"}}}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.user.emailVerified").value(false))
+                .andExpect(header().string("Set-Cookie", org.hamcrest.Matchers.containsString("Max-Age=0")))
+                .andReturn().getResponse();
+        String userId = store.findEmailCredentials("resume-verify@example.test").orElseThrow().user().id();
+        assertThat(jdbc.queryForObject("select owner_user_id from products where id='prd_bootstrap'",String.class)).isEqualTo(userId);
+        assertThat(jdbc.queryForObject("select owner_user_id from trial_sessions where id=?",String.class,trialId)).isEqualTo(userId);
+        String original = messages.verificationToken("resume-verify@example.test");
+        emailAuthentication.requestEmailVerification("resume-verify@example.test");
+        String raw = messages.verificationToken("resume-verify@example.test");
+        assertThat(raw).isNotEqualTo(original);
+        assertThat(jdbc.queryForObject("select token_hash from email_verification_tokens where user_id=? and revoked_at is null",String.class,userId))
+                .isEqualTo(opaqueTokens.hash(raw)).isNotEqualTo(raw);
+        var confirmation = mockMvc.perform(post("/api/v1/auth/email-verification-confirmations")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"token\":\""+raw+"\",\"password\":\""+PASSWORD+"\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.returnPath").value(destination))
+                .andExpect(jsonPath("$.generationIntent.idempotencyKey").value("saved-generation-key"))
+                .andExpect(jsonPath("$.generationIntent.data.sourceAssetId").value("asset_verifysource"))
+                .andExpect(jsonPath("$.generationIntent.data.prompt").value("Saved idea"))
+                .andExpect(jsonPath("$.generationIntent.data.variantId").doesNotExist())
+                .andExpect(jsonPath("$.session.user.emailVerified").value(true))
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(header().string("Set-Cookie",org.hamcrest.Matchers.containsString("HttpOnly")))
+                .andReturn().getResponse();
+        var mapper = new tools.jackson.databind.ObjectMapper();
+        String access = mapper.readTree(confirmation.getContentAsString()).get("session").get("accessToken").asText();
+        mockMvc.perform(get("/api/v1/projects/prj_bootstrap").header("Authorization", "Bearer " + access))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.id").value("prj_bootstrap"));
+        mockMvc.perform(get("/api/v1/products/prd_bootstrap").header("Authorization", "Bearer " + access))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.sourceImage.id").value("asset_verifysource"));
+        assertThat(billing.wallet(new Owner("user", userId)).id()).isEqualTo(walletId);
+        assertThat(billing.wallet(new Owner("user", userId)).totalUnits()).isEqualTo(amount);
+        var again = emailAuthentication.confirmEmailVerification(raw, PASSWORD, METADATA);
+        assertThat(again.returnPath()).isEqualTo(destination);
+        assertThat(again.generationIntent().idempotencyKey()).isEqualTo("saved-generation-key");
+        assertThat(billing.wallet(new Owner("user", userId)).totalUnits()).isEqualTo(amount);
+        assertThat(jdbc.queryForObject("select count(*) from users",Integer.class)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("select count(*) from email_verification_tokens where consumed_at is not null",Integer.class)).isEqualTo(1);
+    }
+
+    @Test
+    void resendIsEnumerationSafeRevokesPreviousLinkAndKeepsDestination() throws Exception {
+        String email = "verify-resend@example.test";
+        emailAuthentication.register(email, PASSWORD, null, null, "/projects/prj_saved/editor?step=generate");
+        String old = messages.verificationToken(email);
+        for (String target : List.of(email,"unknown-verify@example.test")) {
+            mockMvc.perform(post("/api/v1/auth/email-verification-requests").contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"email\":\""+target+"\"}"))
+                    .andExpect(status().isAccepted()).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().string(""));
+        }
+        String latest = messages.verificationToken(email);
+        assertThat(latest).isNotEqualTo(old);
+        assertThatThrownBy(() -> emailAuthentication.confirmEmailVerification(old,PASSWORD,METADATA))
+                .isInstanceOfSatisfying(AuthException.class,e -> assertThat(e.code()).isEqualTo(AuthErrorCode.EMAIL_VERIFICATION_TOKEN_INVALID));
+        assertThatThrownBy(() -> emailAuthentication.confirmEmailVerification(latest,"wrong",METADATA)).isInstanceOf(AuthException.class);
+        assertThat(emailAuthentication.confirmEmailVerification(latest,PASSWORD,METADATA).returnPath())
+                .isEqualTo("/projects/prj_saved/editor?step=generate");
+        assertThat(jdbc.queryForObject("select count(*) from users",Integer.class)).isEqualTo(1);
+    }
+
+    @Test
+    void expiredOrBlockedVerificationCannotActivateAndUnsafeDestinationRollsBack() {
+        emailAuthentication.register("verify-expired@example.test", PASSWORD, null, null);
+        String raw = messages.verificationToken("verify-expired@example.test");
+        jdbc.update("update email_verification_tokens set created_at=now()-interval '2 hours',expires_at=now()-interval '1 hour'");
+        assertThatThrownBy(() -> emailAuthentication.confirmEmailVerification(raw,PASSWORD,METADATA)).isInstanceOf(AuthException.class);
+        emailAuthentication.requestEmailVerification("verify-expired@example.test");
+        String latest = messages.verificationToken("verify-expired@example.test");
+        jdbc.update("update users set status='BLOCKED'");
+        assertThatThrownBy(() -> emailAuthentication.confirmEmailVerification(latest,PASSWORD,METADATA)).isInstanceOf(AuthException.class);
+        for (String unsafe : List.of("https://outside.test", "//outside.test", "/projects/../auth", "/auth/verify-email", "/projects/%252e%252e")) {
+            assertThatThrownBy(() -> emailAuthentication.register("unsafe-verify@example.test",PASSWORD,null,null,unsafe))
+                    .isInstanceOf(AuthException.class);
+        }
+        assertThat(store.findEmailCredentials("unsafe-verify@example.test")).isEmpty();
+        assertThat(store.findEmailCredentials("verify-expired@example.test").orElseThrow().user().emailVerified()).isFalse();
+    }
+
+    @Test
+    void cannotAttachAnotherProjectToRegistrationContext() {
+        var foreign = new com.tovarika.tech.auth.domain.RegistrationGenerationIntent(
+                "prj_other", "foreign-generation-key", "{\"aspectRatio\":\"3:4\",\"prompt\":\"Saved idea\"}");
+        assertThatThrownBy(() -> emailAuthentication.register("foreign-context@example.test", PASSWORD, null, null,
+                "/projects/prj_other/editor", foreign)).isInstanceOf(AuthException.class);
+        assertThat(store.findEmailCredentials("foreign-context@example.test")).isEmpty();
+        assertThat(jdbc.queryForObject("select count(*) from email_verification_tokens",Integer.class)).isZero();
+        assertThat(messages.verificationToken("foreign-context@example.test")).isNull();
+    }
+
+    @Test
+    void pendingAccountCanRecoverPasswordWithoutLosingVerificationDestination() {
+        String email="verify-reset@example.test";
+        emailAuthentication.register(email,PASSWORD,null,null,"/projects/prj_saved/editor");
+        emailAuthentication.requestPasswordReset(email);
+        emailAuthentication.confirmPasswordReset(messages.resetToken(email),NEW_PASSWORD);
+        emailAuthentication.requestEmailVerification(email);
+        var confirmed=emailAuthentication.confirmEmailVerification(messages.verificationToken(email),NEW_PASSWORD,METADATA);
+        assertThat(confirmed.returnPath()).isEqualTo("/projects/prj_saved/editor");
+        assertThat(confirmed.session().user().user().emailVerified()).isTrue();
+    }
+
+    @Test
+    void simultaneousConfirmationsKeepOneActivationAndOneAllowance() throws Exception {
+        emailAuthentication.register("verify-race@example.test",PASSWORD,null,null);
+        String raw = messages.verificationToken("verify-race@example.test");
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var start = new CountDownLatch(1);
+            var a = executor.submit(() -> { start.await(); return emailAuthentication.confirmEmailVerification(raw,PASSWORD,METADATA); });
+            var b = executor.submit(() -> { start.await(); return emailAuthentication.confirmEmailVerification(raw,PASSWORD,METADATA); });
+            start.countDown();
+            var first = a.get(); var second = b.get();
+            assertThat(first.session().user().user().id()).isEqualTo(second.session().user().user().id());
+            assertThat(billing.wallet(new Owner("user",first.session().user().user().id())).totalUnits()).isEqualTo(600);
+            assertThat(jdbc.queryForObject("select count(*) from email_verification_tokens where consumed_at is not null",Integer.class)).isEqualTo(1);
+        }
     }
 
     @Test
@@ -263,7 +411,7 @@ class AuthenticationContractIntegrationTest {
 
     @Test
     void enumeration_safe_password_reset_requests() throws Exception {
-        emailAuthentication.register("known@example.com", PASSWORD, null, null);
+        VerifiedEmailAccounts.register(emailAuthentication, jdbc, "known@example.com", PASSWORD, null, null);
         String knownEmail = "{\"email\":\"known@example.com\"}";
         String unknownEmail = "{\"email\":\"unknown@example.com\"}";
 
@@ -645,7 +793,7 @@ class AuthenticationContractIntegrationTest {
 
     @Test
     void oauth_email_match_does_not_take_over_an_email_account() {
-        var existing = emailAuthentication.register("yandex@example.com", PASSWORD, null, null);
+        var existing = VerifiedEmailAccounts.register(emailAuthentication, jdbc, "yandex@example.com", PASSWORD, null, null);
         var completion = completeOAuth(null);
         assertThat(completion.grant().user().user().id()).isNotEqualTo(existing.user().id());
         assertThat(store.findProviders(existing.user().id())).containsExactly(com.tovarika.tech.auth.domain.AuthProvider.EMAIL);
@@ -736,7 +884,7 @@ class AuthenticationContractIntegrationTest {
                 opaqueTokens.hash(rawTrial),
                 Timestamp.from(now),
                 Timestamp.from(now.plusSeconds(3600)));
-        emailAuthentication.register("trial@example.com", PASSWORD, null, rawTrial);
+        VerifiedEmailAccounts.register(emailAuthentication, jdbc, "trial@example.com", PASSWORD, null, rawTrial);
         SessionGrant grant = emailAuthentication.login("trial@example.com", PASSWORD, METADATA);
 
         assertThat(jdbc.queryForObject(
@@ -894,7 +1042,7 @@ class AuthenticationContractIntegrationTest {
                     .andExpect(status().isUnauthorized())
                     .andExpect(jsonPath("$.code").value("TRIAL_SESSION_NOT_FOUND"));
         }
-        var grant = emailAuthentication.login("bootstrap@example.com", PASSWORD, METADATA);
+        var grant = emailAuthentication.confirmEmailVerification(messages.verificationToken("bootstrap@example.com"), PASSWORD, METADATA).session();
         mockMvc.perform(get("/api/v1/projects/prj_bootstrap").header("Authorization", "Bearer " + grant.accessToken()))
                 .andExpect(status().isOk());
         mockMvc.perform(post("/api/v1/auth/register").cookie(cookie).header("Origin", "https://ui.test")
@@ -1019,7 +1167,7 @@ class AuthenticationContractIntegrationTest {
         var freeCommand = billingCommand("free", Code.image_entire_edit, "stable-card");
         var paid = transactions.execute(status -> billing.admit(owner,command).operation());
         var free = transactions.execute(status -> billing.admit(owner,freeCommand).operation());
-        var user = emailAuthentication.register("pending-trial@example.com", PASSWORD, null, cookie.getValue());
+        var user = VerifiedEmailAccounts.register(emailAuthentication, jdbc, "pending-trial@example.com", PASSWORD, null, cookie.getValue());
         var registered = new Owner("user",user.user().id());
         assertThat(billing.wallet(registered).id()).isEqualTo(paid.walletId());
         assertThat(billing.wallet(registered).reservedUnits()).isEqualTo(400);
@@ -1110,7 +1258,7 @@ class AuthenticationContractIntegrationTest {
 
     @Test
     void invalid_trial_registration_rolls_back_user_and_financial_changes() {
-        assertThatThrownBy(() -> emailAuthentication.register("invalid-trial@example.com",PASSWORD,null,"invalid"))
+        assertThatThrownBy(() -> VerifiedEmailAccounts.register(emailAuthentication, jdbc, "invalid-trial@example.com",PASSWORD,null,"invalid"))
                 .isInstanceOf(AuthException.class);
         assertThat(jdbc.queryForObject("select count(*) from users",Long.class)).isZero();
         assertThat(jdbc.queryForObject("select count(*) from billing_trial_grants",Long.class)).isZero();
@@ -1124,7 +1272,7 @@ class AuthenticationContractIntegrationTest {
             var futures=new java.util.ArrayList<Future<Boolean>>();
             for(int i=0;i<2;i++) { int n=i; futures.add(executor.submit(() -> {
                 start.await();
-                try { emailAuthentication.register("conversion-"+n+"@example.com",PASSWORD,null,cookie.getValue());return true; }
+                try { VerifiedEmailAccounts.register(emailAuthentication, jdbc, "conversion-"+n+"@example.com",PASSWORD,null,cookie.getValue());return true; }
                 catch(AuthException e) { assertThat(e.code()).isEqualTo(AuthErrorCode.TRIAL_SESSION_NOT_FOUND);return false; }
             })); }
             start.countDown();
@@ -1172,7 +1320,7 @@ class AuthenticationContractIntegrationTest {
         jdbc.execute("create function test_reject_trial_transfer() returns trigger language plpgsql as $$ begin raise exception 'test transfer failure'; end $$");
         jdbc.execute("create trigger test_reject_transfer before update on products for each row execute function test_reject_trial_transfer()");
         try {
-            assertThatThrownBy(() -> emailAuthentication.register("rollback@example.com",PASSWORD,null,cookie.getValue()))
+            assertThatThrownBy(() -> VerifiedEmailAccounts.register(emailAuthentication, jdbc, "rollback@example.com",PASSWORD,null,cookie.getValue()))
                     .isInstanceOf(org.springframework.dao.DataAccessException.class);
         } finally {
             jdbc.execute("drop trigger test_reject_transfer on products");jdbc.execute("drop function test_reject_trial_transfer()");
@@ -1210,7 +1358,7 @@ class AuthenticationContractIntegrationTest {
         var cmd=new Command("cards","generation-replay",1,Map.of(1,"a".repeat(64)),Code.image_generation,null,"card_generation",job.id());
         var op=transactions.execute(status -> billing.admit(owner,cmd).operation());
         long fence=transactions.execute(status -> billing.claim(op.snapshot().operationId(),0));
-        var user=emailAuthentication.register("actual-generation@example.com",PASSWORD,null,cookie.getValue());
+        var user=VerifiedEmailAccounts.register(emailAuthentication, jdbc, "actual-generation@example.com",PASSWORD,null,cookie.getValue());
         String userId=user.user().id();
         assertThat(generationService.start("prj_bootstrap","generation-replay",userId,null,null,"sample prompt","3:4",null,null).id()).isEqualTo(job.id());
         Boolean applied=transactions.execute(status -> {
@@ -1237,7 +1385,7 @@ class AuthenticationContractIntegrationTest {
         var cmd=new Command("image-edit","edit-replay",1,Map.of(1,"a".repeat(64)),Code.image_entire_edit,"card_conversion","image-edit",jobId);
         var op=transactions.execute(status -> billing.admit(trial,cmd).operation());
         var claimed=transactions.execute(status -> editingStore.claim(Instant.now()).orElseThrow());
-        var user=emailAuthentication.register("actual-edit@example.com",PASSWORD,null,cookie.getValue());String userId=user.user().id();
+        var user=VerifiedEmailAccounts.register(emailAuthentication, jdbc, "actual-edit@example.com",PASSWORD,null,cookie.getValue());String userId=user.user().id();
         assertThat(editingService.start("prj_bootstrap","card_conversion","edit-replay",userId,null,base,1L,edit,false)).isEqualTo(jobId);
         transactions.execute(status -> {
             billing.finish(op.snapshot().operationId(),0,Outcome.released);
@@ -1258,7 +1406,7 @@ class AuthenticationContractIntegrationTest {
         Cookie cookie=newTrialCookie();var trial=trialOwner(cookie);insertTrialWorkspace(trial.id());
         var job=analysisService.start("prd_bootstrap","analysis-replay",null,trial.id());
         var claimed=transactions.execute(status -> analysisStore.claim(Instant.now(),Instant.now().plusSeconds(300)).orElseThrow());
-        var user=emailAuthentication.register("actual-analysis@example.com",PASSWORD,null,cookie.getValue());String userId=user.user().id();
+        var user=VerifiedEmailAccounts.register(emailAuthentication, jdbc, "actual-analysis@example.com",PASSWORD,null,cookie.getValue());String userId=user.user().id();
         assertThat(analysisService.start("prd_bootstrap","analysis-replay",userId,null).id()).isEqualTo(job.id());
         transactions.execute(status -> analysisStore.complete(claimed,
                 new com.tovarika.tech.analyses.domain.AnalysisResult("Product","Description","Idea"),"sample prompt",Instant.now()));
@@ -1306,7 +1454,7 @@ class AuthenticationContractIntegrationTest {
     }
 
     private SessionGrant activeAccount(String email) {
-        emailAuthentication.register(email, PASSWORD, "Test User", null);
+        VerifiedEmailAccounts.register(emailAuthentication, jdbc, email, PASSWORD, "Test User", null);
         return emailAuthentication.login(email, PASSWORD, METADATA);
     }
 
@@ -1375,6 +1523,14 @@ class AuthenticationContractIntegrationTest {
         private final Map<String, String> resets = new ConcurrentHashMap<>();
 
         @Override
+        public void sendEmailVerification(String email, String rawToken) {
+            verifications.put(email, rawToken);
+        }
+
+        private final Map<String, String> verifications = new ConcurrentHashMap<>();
+        String verificationToken(String email) { return verifications.get(email); }
+
+        @Override
         public void sendPasswordReset(String email, String rawToken) {
             resets.put(email, rawToken);
         }
@@ -1385,6 +1541,7 @@ class AuthenticationContractIntegrationTest {
 
         void clear() {
             resets.clear();
+            verifications.clear();
         }
     }
 
