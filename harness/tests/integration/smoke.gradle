@@ -1,0 +1,25 @@
+// Use the backend's Java toolchain and test dependencies without touching its source sets.
+rootProject {
+    afterEvaluate { project ->
+        def fixture = project.file(project.property('harnessFixture'))
+        def classes = new File(fixture, 'classes')
+        def compile = project.tasks.register('compileHarnessSmoke', JavaCompile) {
+            javaCompiler = project.javaToolchains.compilerFor(project.java.toolchain)
+            source project.file('harness/tests/integration/HarnessSmoke.java')
+            source project.fileTree('src/main/java/com/tovarika/tech') {
+                include 'templates/TemplateService.java', 'templates/*View.java', 'shared/application/ApiFailure.java'
+            }
+            classpath = project.configurations.testCompileClasspath
+            destinationDirectory = classes
+            options.encoding = 'UTF-8'
+        }
+        project.tasks.register('harnessSmoke', JavaExec) {
+            dependsOn compile
+            javaLauncher = project.javaToolchains.launcherFor(project.java.toolchain)
+            classpath = project.files(classes, project.configurations.testRuntimeClasspath)
+            mainClass = 'HarnessSmoke'
+            args new File(fixture, 'repo/src/main/resources'),
+                    project.property('harnessTemplateId'), project.property('harnessStorageKey')
+        }
+    }
+}

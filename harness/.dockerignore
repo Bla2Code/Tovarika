@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!src/
+!src/template_harness/
+!src/template_harness/*.py
+!src/template_harness/prompts/
+!src/template_harness/prompts/*.md
+**/__pycache__/
+**/.env*
+**/openai_api_key

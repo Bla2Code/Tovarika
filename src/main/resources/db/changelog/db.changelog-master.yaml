@@ -177,3 +177,35 @@ databaseChangeLog:
       file: db/changelog/changes/087-email-verification.yaml
   - include:
       file: db/changelog/changes/088-template-categories.yaml
+  - include:
+      file: db/changelog/changes/089-amber-kitchen-template.yaml
+  - include:
+      file: db/changelog/changes/090-amber-kitchen-variants.yaml
+  - include:
+      file: db/changelog/changes/091-light-edges-template.yaml
+  - include:
+      file: db/changelog/changes/092-light-edges-variants.yaml
+  - include:
+      file: db/changelog/changes/093-burgundy-retro-template.yaml
+  - include:
+      file: db/changelog/changes/094-burgundy-retro-variants.yaml
+  - include:
+      file: db/changelog/changes/095-silver-reflection-template.yaml
+  - include:
+      file: db/changelog/changes/096-silver-reflection-variants.yaml
+  - include:
+      file: db/changelog/changes/097-warm-studio-template.yaml
+  - include:
+      file: db/changelog/changes/098-warm-studio-variants.yaml
+  - include:
+      file: db/changelog/changes/099-graphite-copper-glow-template.yaml
+  - include:
+      file: db/changelog/changes/100-graphite-copper-glow-variants.yaml
+  - include:
+      file: db/changelog/changes/101-graphite-podium-template.yaml
+  - include:
+      file: db/changelog/changes/102-graphite-podium-variants.yaml
+  - include:
+      file: db/changelog/changes/103-fiery-contour-template.yaml
+  - include:
+      file: db/changelog/changes/104-fiery-contour-variants.yaml

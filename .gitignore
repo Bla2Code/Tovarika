@@ -43,3 +43,12 @@ out/
 /.secrets/
 /secrets/
 /deploy/secrets/
+
+### Local template authoring ###
+/assets/template-inbox/
+/assets/template-processed/
+/assets/template-failed/
+/harness/.venv/
+/harness/.pytest_cache/
+/harness/.ruff_cache/
+/harness/**/__pycache__/

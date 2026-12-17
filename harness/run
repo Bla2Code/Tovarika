@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export COMPOSE_DISABLE_ENV_FILE=1
+export HARNESS_UID="$(id -u)"
+export HARNESS_GID="$(id -g)"
+compose=(docker compose --env-file /dev/null -p tovarika-harness -f compose.harness.yaml)
+
+case "${1:-}" in
+    build|login|up|once)
+        mkdir -p assets/template-{inbox,processed,failed}
+        ;;
+esac
+case "${1:-}" in
+    build) exec "${compose[@]}" build ;;
+    login) exec "${compose[@]}" run --rm template-harness login ;;
+    up) exec "${compose[@]}" up -d --build ;;
+    once) exec "${compose[@]}" run --rm -T template-harness once ;;
+    logs) exec "${compose[@]}" logs -f template-harness ;;
+    down) exec "${compose[@]}" down ;;
+    status|retry)
+        if [[ -n "$("${compose[@]}" ps --status running -q template-harness)" ]]; then
+            exec "${compose[@]}" exec -T template-harness "$@"
+        fi
+        exec "${compose[@]}" run --rm -T template-harness "$@"
+        ;;
+    *) echo 'Usage: ./harness/run {build|login|up|once|status|retry ID|logs|down}' >&2; exit 2 ;;
+esac

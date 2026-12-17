@@ -1,0 +1,30 @@
+name: tovarika-harness
+services:
+  template-harness:
+    build:
+      context: ./harness
+      args:
+        HARNESS_UID: ${HARNESS_UID:-1000}
+        HARNESS_GID: ${HARNESS_GID:-1000}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      HARNESS_INTERVAL: ${HARNESS_INTERVAL:-30}
+    volumes:
+      - harness-state:/state
+      - harness-codex:/codex-home
+      - ./.git:/repo/.git:ro
+      - ./.agent/rules/check-liquibase-migrations.sh:/repo/.agent/rules/check-liquibase-migrations.sh:ro
+      - ./scripts/seed-card-variants.py:/repo/scripts/seed-card-variants.py:ro
+      - ./assets/template-inbox:/repo/assets/template-inbox
+      - ./assets/template-processed:/repo/assets/template-processed
+      - ./assets/template-failed:/repo/assets/template-failed
+      - ./assets/templates:/repo/assets/templates
+      - ./src/main/resources/db/changelog:/repo/src/main/resources/db/changelog
+volumes:
+  harness-state:
+  harness-codex:
