@@ -175,3 +175,5 @@ databaseChangeLog:
       file: db/changelog/changes/086-job-progress.yaml
   - include:
       file: db/changelog/changes/087-email-verification.yaml
+  - include:
+      file: db/changelog/changes/088-template-categories.yaml

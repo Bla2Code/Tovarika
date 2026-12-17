@@ -2,6 +2,7 @@ package com.tovarika.tech;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.tovarika.tech.templates.TemplateCategoryView;
 import com.tovarika.tech.templates.TemplateService;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -11,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.transaction.annotation.Transactional;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -45,6 +47,28 @@ final class TechApplicationTests {
 				.single();
 
 		assertThat(applied).isEqualTo(1);
+	}
+
+	@Test
+	@Transactional
+	void newCategoriesAcceptFiltersAndAppearOnlyWithVisibleTemplates() {
+		assertThat(jdbcClient.sql("SELECT id FROM template_categories WHERE available ORDER BY sort_order")
+				.query(String.class).list()).containsSubsequence(
+				"cat_universal", "cat_fashion", "cat_shoes", "cat_accessories", "cat_jewelry", "cat_underwear",
+				"cat_beauty", "cat_perfume", "cat_health", "cat_supplements",
+				"cat_electronics", "cat_appliances", "cat_mobile", "cat_computers",
+				"cat_home", "cat_furniture", "cat_kitchen", "cat_textile", "cat_household", "cat_repair", "cat_garden",
+				"cat_food", "cat_coffee_tea", "cat_kids", "cat_toys", "cat_baby",
+				"cat_sport", "cat_outdoor", "cat_auto", "cat_pets", "cat_stationery", "cat_gifts");
+
+		jdbcClient.sql("UPDATE templates SET hidden = true WHERE category_id = 'cat_shoes'").update();
+		assertThat(templates.categories()).extracting(TemplateCategoryView::id).doesNotContain("cat_shoes");
+		assertThat(templates.list(null, "cat_shoes", null, false, null, 20).items()).isEmpty();
+
+		jdbcClient.sql("INSERT INTO templates (id, category_id) VALUES ('tpl_test_shoes', 'cat_shoes')").update();
+		assertThat(templates.categories()).contains(new TemplateCategoryView("cat_shoes", "Обувь"));
+		assertThat(templates.list(null, "cat_shoes", null, false, null, 20).items())
+				.extracting(item -> item.id()).containsExactly("tpl_test_shoes");
 	}
 
 	@Test

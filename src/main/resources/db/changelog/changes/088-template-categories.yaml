@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 088-template-categories
+      author: codex
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO template_categories (id, name, sort_order) VALUES
+                  ('cat_shoes', 'Обувь', 21),
+                  ('cat_accessories', 'Сумки и аксессуары', 22),
+                  ('cat_jewelry', 'Ювелирные изделия и бижутерия', 23),
+                  ('cat_underwear', 'Нижнее бельё и домашняя одежда', 24),
+                  ('cat_perfume', 'Парфюмерия', 31),
+                  ('cat_health', 'Здоровье и гигиена', 32),
+                  ('cat_supplements', 'Витамины и добавки', 33),
+                  ('cat_appliances', 'Бытовая техника', 41),
+                  ('cat_mobile', 'Смартфоны и аксессуары', 42),
+                  ('cat_computers', 'Компьютеры и периферия', 43),
+                  ('cat_furniture', 'Мебель', 51),
+                  ('cat_kitchen', 'Кухня и посуда', 52),
+                  ('cat_textile', 'Домашний текстиль', 53),
+                  ('cat_household', 'Бытовая химия', 54),
+                  ('cat_repair', 'Строительство и ремонт', 55),
+                  ('cat_garden', 'Сад и дача', 56),
+                  ('cat_coffee_tea', 'Кофе и чай', 61),
+                  ('cat_toys', 'Игрушки', 71),
+                  ('cat_baby', 'Товары для малышей', 72),
+                  ('cat_outdoor', 'Туризм и активный отдых', 81),
+                  ('cat_auto', 'Автотовары', 90),
+                  ('cat_pets', 'Зоотовары', 100),
+                  ('cat_stationery', 'Канцелярия и творчество', 110),
+                  ('cat_gifts', 'Подарки и праздники', 120);
