@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "A silver-gray radial gradient backdrop meets a glossy pale studio floor with a soft, fading reflection of the product.",
+  "composition": "Center the full product below a short left-aligned headline. Leave generous space above and show the reflection beneath the base.",
+  "lighting": "Soft frontal key light, bright central backlight and controlled edge highlights. Preserve natural shadows and material reflections.",
+  "style": "Minimalist premium studio photography with a bold uppercase sans-serif headline, generous tracking and clean negative space.",
+  "palette": [
+    "#F7F7F7",
+    "#E3E3E3",
+    "#B5B5B5",
+    "#626262",
+    "#1C1C1C"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible inscriptions.",
+    "Do not copy the reference headline, brand names or product specifications.",
+    "Do not invent features, accessories, viewpoints or hidden details.",
+    "Avoid decorative props, people, busy graphics and unrelated icons.",
+    "Avoid hard glare, blown highlights and opaque mirror reflections.",
+    "Use only user-confirmed copy and omit unsupported text blocks.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}

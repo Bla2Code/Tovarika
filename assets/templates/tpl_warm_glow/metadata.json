@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "modern",
+      "bold",
+      "tech",
+      "lifestyle"
+    ],
+    "colors": [
+      "dark",
+      "warm",
+      "black",
+      "gray",
+      "orange",
+      "white"
+    ],
+    "composition": [
+      "hero",
+      "infographic",
+      "asymmetric",
+      "in_scene",
+      "typography"
+    ],
+    "background": "interior",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

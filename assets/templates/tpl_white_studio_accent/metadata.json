@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "studio",
+      "minimalism",
+      "modern"
+    ],
+    "colors": [
+      "white",
+      "silver",
+      "black",
+      "gray",
+      "brown"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "asymmetric"
+    ],
+    "background": "studio",
+    "textDensity": "none",
+    "hasPerson": false
+  }
+}

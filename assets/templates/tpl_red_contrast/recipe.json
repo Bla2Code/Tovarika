@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Vertical split studio backdrop with a vivid red left panel, near-black right panel and a subtly textured floor continuing both colors.",
+  "composition": "Large full product on the right with a slight diagonal tilt. Stack a bold title and dark feature panels on the left. Add a red circular metric badge.",
+  "lighting": "Soft directional light from the upper left, controlled highlights, realistic contact shadows and a subtle reflection on the dark floor.",
+  "style": "High-contrast retail infographic with oversized white sans-serif type, rounded black panels, simple red pictograms and a prominent numeric badge.",
+  "palette": [
+    "#ED351B",
+    "#C8190C",
+    "#101014",
+    "#202024",
+    "#FFFFFF"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or printed markings.",
+    "Do not copy sample headlines, specifications, brands, prices or promotional claims.",
+    "Do not invent accessories, product parts, viewing angles or color options.",
+    "Do not obscure important product features with text, badges or pictograms.",
+    "Do not add unsupported claims or leave empty information panels.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}

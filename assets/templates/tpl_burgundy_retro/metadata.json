@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "retro",
+      "minimalism",
+      "studio",
+      "editorial"
+    ],
+    "colors": [
+      "warm",
+      "dark",
+      "red",
+      "beige",
+      "black"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "flat_lay"
+    ],
+    "background": "solid",
+    "textDensity": "none",
+    "hasPerson": false
+  }
+}

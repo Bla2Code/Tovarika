@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Black studio with parallel slanted luminous edges, a glossy rippled floor and a soft warm glow in the upper right.",
+  "composition": "Center the full product above the reflective floor, occupying about 70% of frame height. Keep dark negative space on both sides.",
+  "lighting": "Warm overhead light from the upper right, crisp white rim highlights, subtle cool fill and a gently distorted reflection below.",
+  "style": "Cinematic high-contrast technology photography with restrained metallic accents, deep blacks and precise geometric light lines.",
+  "palette": [
+    "#050506",
+    "#18191E",
+    "#757781",
+    "#E8E8E6",
+    "#F5D6BD"
+  ],
+  "avoid": [
+    "Do not recolor or reshape the product or alter its original markings.",
+    "Do not copy reference branding, model names or specifications.",
+    "Do not invent unseen surfaces, components or viewing angles.",
+    "Keep luminous lines behind the product and away from its visible markings.",
+    "Avoid excessive bloom, opaque reflections and distracting decorative objects.",
+    "Use only user-confirmed text and omit unsupported information."
+  ]
+}

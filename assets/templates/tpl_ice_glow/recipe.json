@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Dark studio with vertical ridges, a deep blue floor glow, low drifting mist and sparse icy light particles.",
+  "composition": "Full product on the right, tall rounded two-tone panel on the left. At 3:4, use 52% for the product, 33% for the panel, a 5% gap and 5% side margins.",
+  "lighting": "Cool blue rim light, soft frontal fill, bright white highlights and a luminous blue pool beneath the product.",
+  "style": "High-contrast appliance advertising with bold geometric sans serif, white and blue infographic blocks and a small orange accent.",
+  "palette": [
+    "#03070D",
+    "#103B60",
+    "#009BFF",
+    "#FFFFFF",
+    "#FF802C"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible markings.",
+    "Do not invent open doors, internal parts, accessories or alternate views.",
+    "Do not copy sample figures, claims, brands or labels into the graphic layout.",
+    "Do not add unverified specifications or units.",
+    "Keep mist and light effects away from important product details and text.",
+    "Do not crop the full product in full-product layouts.",
+    "Keep all essential content at least 5% from every edge."
+  ]
+}

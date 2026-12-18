@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 105-white-studio-accent-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_white_studio_accent', 'template_reference', 'image/webp', 31964, 512, 509,
+                  'templates/tpl_white_studio_accent/839376e3-8b95-4dbd-a331-21261405d0cf.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_white_studio_accent', 'Белая студия с акцентом', 'cat_appliances', 60, true, false,
+                  'asset_tpl_white_studio_accent', '{"schemaVersion":1,"scene":"Seamless white studio with a clean ground plane, subtle contact shadows and optional product-related serving props.","composition":"Large centered product in its original view, filling the frame with minimal margins and an optional lower-right accent. Keep all silhouettes intact.","lighting":"Broad soft studio lighting, controlled highlights, natural reflections and faint gray shadows beneath the product.","style":"Photorealistic catalog photography with crisp contours, realistic textures, restrained decor and optional factual typography.","palette":["#FFFFFF","#F2F2F2","#BFC3C5","#303030","#A55A21"],"avoid":["Do not alter the product shape, proportions, colors, logos or visible markings.","Do not invent angles, hidden parts, accessories or product functions.","Do not transfer sample branding, prices, claims or promotional copy.","Do not imply that decorative props are included in the purchase.","Avoid busy backgrounds, heavy shadows and artificial glow.","Do not crop the product or props on the cover. Allow minimal edge clearance.","Omit text blocks without verified user information.","Apply the design palette only to backgrounds and decorative props."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

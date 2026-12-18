@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 091-light-edges-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_light_edges', 'template_reference', 'image/webp', 11834, 512, 269,
+                  'templates/tpl_light_edges/b5f73910-c324-4548-adae-b58c40afccb4.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_light_edges', 'Световые грани', 'cat_computers', 10, true, false,
+                  'asset_tpl_light_edges', '{"schemaVersion":1,"scene":"Black studio with parallel slanted luminous edges, a glossy rippled floor and a soft warm glow in the upper right.","composition":"Center the full product above the reflective floor, occupying about 70% of frame height. Keep dark negative space on both sides.","lighting":"Warm overhead light from the upper right, crisp white rim highlights, subtle cool fill and a gently distorted reflection below.","style":"Cinematic high-contrast technology photography with restrained metallic accents, deep blacks and precise geometric light lines.","palette":["#050506","#18191E","#757781","#E8E8E6","#F5D6BD"],"avoid":["Do not recolor or reshape the product or alter its original markings.","Do not copy reference branding, model names or specifications.","Do not invent unseen surfaces, components or viewing angles.","Keep luminous lines behind the product and away from its visible markings.","Avoid excessive bloom, opaque reflections and distracting decorative objects.","Use only user-confirmed text and omit unsupported information."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

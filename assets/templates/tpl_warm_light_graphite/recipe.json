@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "A single product on a black satin tabletop against a warm beige wall with a diagonal patch of sunlight in the upper left.",
+  "composition": "Center the entire product slightly above midframe, spanning about 80% of the width. Retain the source angle and show the tabletop edge below.",
+  "lighting": "Warm directional daylight from the upper left, soft shadow edges, subtle contact shadows and a faint reflection on the dark tabletop.",
+  "style": "Minimalist interior product photography with natural textures, restrained contrast and generous negative space. Keep the cover free of added text.",
+  "palette": [
+    "#F9F4E3",
+    "#D1C5B5",
+    "#A99582",
+    "#332B24",
+    "#141312"
+  ],
+  "avoid": [
+    "Do not alter the product geometry, proportions, colors, materials, logos or visible inscriptions.",
+    "Do not transplant the example's display graphics, readings, lettering or wooden finish onto another product.",
+    "Do not invent viewing angles, hidden components, accessories or additional units.",
+    "Do not add unsupported claims, specifications, prices or promotional badges.",
+    "Avoid clutter, decorative props, heavy gradients and exaggerated reflections.",
+    "Keep added text outside the product silhouette and at least 5% away from every frame edge."
+  ]
+}

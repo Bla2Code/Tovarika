@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 119-warm-glow-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_warm_glow', 'template_reference', 'image/webp', 34586, 384, 512,
+                  'templates/tpl_warm_glow/f43827f7-a37c-44e5-becb-3cee8530bf1b.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_warm_glow', 'Тёплое сияние', 'cat_appliances', 90, true, false,
+                  'asset_tpl_warm_glow', '{"schemaVersion":1,"scene":"A dark contemporary living room with softly blurred furniture, a textured grey floor and warm amber light trails in the background.","composition":"Full product on the left beneath a wide two-level headline. Right column with a benefit, short copy, outlined rounded stats panel and floating badge.","lighting":"Soft directional key light, subtle rim highlights, grounded shadows and warm amber background glow with gentle floor reflections.","style":"Cinematic product photography with bold white sans-serif typography, oversized numerals, thin translucent outlines and restrained rounded badges.","palette":["#19171A","#443A39","#A69792","#F5A467","#FFFFFF"],"avoid":["Do not alter the product shape, proportions, colors, logos or visible inscriptions.","Do not copy sample headlines, specifications, promotional claims or badges.","Do not invent controls, accessories, operating effects or product features.","Do not apply the decorative palette to the product itself.","Keep typography and decorative light trails clear of essential product details.","Avoid cropped products in full-product layouts and margins below 5%."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

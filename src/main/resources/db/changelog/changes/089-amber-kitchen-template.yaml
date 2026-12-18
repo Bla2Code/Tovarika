@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 089-amber-kitchen-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_amber_kitchen', 'template_reference', 'image/webp', 41532, 384, 512,
+                  'templates/tpl_amber_kitchen/197e74b0-c4a6-48a7-84c0-7efa73433495.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_amber_kitchen', 'Янтарная кухня', 'cat_appliances', 10, true, false,
+                  'asset_tpl_amber_kitchen', '{"schemaVersion":1,"scene":"Dark kitchen interior with an amber glow behind the appliance, a warm stone countertop, soft foliage and relevant food styling.","composition":"Full product slightly right of center, bold heading and subtitle above, food at lower left, three outlined feature badges along the bottom.","lighting":"Warm directional backlight, soft frontal fill, crisp edge highlights and realistic contact shadows on the countertop.","style":"Photorealistic culinary advertising with bold uppercase sans-serif headings, fine gold outlines, rounded badges and simple line icons.","palette":["#211814","#57351F","#D88A35","#EBC68D","#FFF1DC"],"avoid":["Do not alter product geometry, colors, materials, logos or printed markings.","Do not invent controls, accessories, open parts or unseen viewing angles.","Do not copy sample headlines, brands, claims or feature labels.","Use only user-confirmed text and omit unsupported content blocks.","Keep decorative colors off the product itself.","Do not obscure the product with props, text or graphics.","Keep all essential elements at least 5% from the edges."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

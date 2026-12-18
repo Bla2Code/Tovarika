@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 111-red-contrast-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_red_contrast', 'template_reference', 'image/webp', 35020, 384, 512,
+                  'templates/tpl_red_contrast/b08be001-6520-48ee-b567-e4b9817641ca.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_red_contrast', 'Красный контраст', 'cat_electronics', 60, true, false,
+                  'asset_tpl_red_contrast', '{"schemaVersion":1,"scene":"Vertical split studio backdrop with a vivid red left panel, near-black right panel and a subtly textured floor continuing both colors.","composition":"Large full product on the right with a slight diagonal tilt. Stack a bold title and dark feature panels on the left. Add a red circular metric badge.","lighting":"Soft directional light from the upper left, controlled highlights, realistic contact shadows and a subtle reflection on the dark floor.","style":"High-contrast retail infographic with oversized white sans-serif type, rounded black panels, simple red pictograms and a prominent numeric badge.","palette":["#ED351B","#C8190C","#101014","#202024","#FFFFFF"],"avoid":["Do not recolor the product or alter its shape, proportions, logos or printed markings.","Do not copy sample headlines, specifications, brands, prices or promotional claims.","Do not invent accessories, product parts, viewing angles or color options.","Do not obscure important product features with text, badges or pictograms.","Do not add unsupported claims or leave empty information panels.","Keep essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

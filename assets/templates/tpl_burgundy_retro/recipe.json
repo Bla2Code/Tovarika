@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "A single product on a seamless matte burgundy surface with subtle tonal variation and a soft cast shadow.",
+  "composition": "Center the full product with balanced margins and a vertical long axis in portrait. Use an overhead view only if supplied, otherwise preserve the source angle.",
+  "lighting": "Soft directional studio light from the upper left, gentle highlights, natural contact shadows and a deeper diffused shadow to the right.",
+  "style": "Minimal retro editorial product photography with warm tones and crisp contours. No added text by default. Use typography only for verified user-provided data.",
+  "palette": [
+    "#782322",
+    "#8B302B",
+    "#571716",
+    "#F1E7D5",
+    "#292421"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its materials, proportions, logos or visible markings.",
+    "Do not transfer the reference product's branding, labels, specifications or price.",
+    "Do not invent unseen surfaces, controls, accessories, product variants or camera angles.",
+    "Avoid decorative props, patterns, frames and unrelated graphics.",
+    "Avoid harsh reflections, exaggerated shadows and artificial glow.",
+    "Use only verified user-provided information for added text.",
+    "Keep the entire product visible in full-product compositions.",
+    "Do not enlarge details beyond the resolution of the source image."
+  ]
+}

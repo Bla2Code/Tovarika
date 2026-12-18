@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "minimalism",
+      "natural",
+      "lifestyle",
+      "modern"
+    ],
+    "colors": [
+      "warm",
+      "neutral",
+      "beige",
+      "brown",
+      "black"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "in_scene"
+    ],
+    "background": "interior",
+    "textDensity": "none",
+    "hasPerson": false
+  }
+}

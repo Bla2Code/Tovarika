@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 099-graphite-copper-glow-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_graphite_copper_glow', 'template_reference', 'image/webp', 44816, 384, 512,
+                  'templates/tpl_graphite_copper_glow/d921598b-5f36-455b-816a-5944d962fb9a.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_graphite_copper_glow', 'Графит и медный свет', 'cat_appliances', 30, true, false,
+                  'asset_tpl_graphite_copper_glow', '{"schemaVersion":1,"scene":"Dark graphite tabletop fading into warm brown. White plates of food decorate the lower edge only for confirmed culinary applications.","composition":"Full product centered above a left-aligned two-line title and benefit note. Side callouts with circular markers. Optional food plates along the bottom.","lighting":"Soft overhead key light, warm copper rim light from the right, natural contact shadows and controlled highlights on reflective surfaces.","style":"Photorealistic commercial photography with white geometric sans-serif typography, an italic second headline line and translucent circular markers.","palette":["#353535","#625F5C","#492923","#C96B42","#FFFFFF"],"avoid":["Do not crop the product on the cover or in any full-product composition.","Do not alter product shape, proportions, colors, logos, controls or original markings.","Do not invent viewing angles, internal parts, accessories or operating states.","Do not reuse sample headlines, claims, brands, prices or specifications.","Use only user-confirmed copy and omit unsupported text blocks.","Do not recolor the product to match the decorative palette.","Avoid unrelated food props, excessive badges and heavy graphic frames.","Keep text, markers and the full product silhouette at least 5% from every edge in full-product layouts."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

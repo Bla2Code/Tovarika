@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "Cool blue-gray atmospheric backdrop with soft haze, blurred foliage at the edges and a dark textured stone surface beneath the product.",
+  "composition": "Centered hero, stats left, details right. Lower left translucent panel with line icon and static lime scale only for a verified adjustable feature, else omit.",
+  "lighting": "Soft diffused light from the upper left, gentle edge highlights, subtle background glow and a grounded contact shadow.",
+  "style": "Thin two-line geometric headline, frosted rounded panels, bold numerals, fine line icons and a vivid lime circular badge.",
+  "palette": [
+    "#8B9EAC",
+    "#D8DEE1",
+    "#22282D",
+    "#F4F5F3",
+    "#A9E94D"
+  ],
+  "avoid": [
+    "Do not recolor, reshape or alter the product, its logos or visible markings.",
+    "Do not copy sample headlines, brands, specifications or warranty claims.",
+    "Do not invent product views, accessories, controls, features or people.",
+    "Do not add vapor or other operating effects without supporting evidence.",
+    "Do not cover important product details with text or graphic panels.",
+    "Do not generate unsupported labels, numbers or decorative pseudo-text.",
+    "Do not imitate interactive sliders, buttons or application interfaces. Omit the scale when adjustability is unverified.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}

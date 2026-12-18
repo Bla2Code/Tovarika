@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 107-amber-desk-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_amber_desk', 'template_reference', 'image/webp', 14722, 410, 512,
+                  'templates/tpl_amber_desk/3a748318-68e2-4dfa-ac82-938c0bcca751.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_amber_desk', 'Янтарный свет', 'cat_electronics', 40, true, false,
+                  'asset_tpl_amber_desk', '{"schemaVersion":1,"scene":"Glossy amber desk against a near-black wall with warm beige panels, a smoky glass cup and a partially visible dark desk lamp on the right.","composition":"Place the full product left of center, filling about 80% of the frame height. Keep the base visible and balance it with subdued props on the right.","lighting":"Warm directional light from the upper right casts shadows to the left, with soft edge highlights and a bright golden reflection across the front of the desk.","style":"Photorealistic editorial still life with cinematic contrast, fine grain and restrained modern styling. Keep the cover free of added text.","palette":["#0B0D10","#352013","#B99B7D","#E88715","#FFD321"],"avoid":["Do not recolor the product or alter its shape, proportions, logos or visible inscriptions.","Do not copy the sample weather interface, readings, location or icons onto another product.","Do not invent features, accessories, viewing angles or hidden surfaces.","Keep props clear of the product silhouette and visually secondary.","Avoid blown highlights, crushed product details and excessive glow.","Use only verified user-provided information for optional captions and specifications."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

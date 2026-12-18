@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 109-warm-light-graphite-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_warm_light_graphite', 'template_reference', 'image/webp', 22382, 457, 512,
+                  'templates/tpl_warm_light_graphite/4ba32786-1f5d-48ac-abca-0896002d8370.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_warm_light_graphite', 'Тёплый свет и графит', 'cat_electronics', 50, true, false,
+                  'asset_tpl_warm_light_graphite', '{"schemaVersion":1,"scene":"A single product on a black satin tabletop against a warm beige wall with a diagonal patch of sunlight in the upper left.","composition":"Center the entire product slightly above midframe, spanning about 80% of the width. Retain the source angle and show the tabletop edge below.","lighting":"Warm directional daylight from the upper left, soft shadow edges, subtle contact shadows and a faint reflection on the dark tabletop.","style":"Minimalist interior product photography with natural textures, restrained contrast and generous negative space. Keep the cover free of added text.","palette":["#F9F4E3","#D1C5B5","#A99582","#332B24","#141312"],"avoid":["Do not alter the product geometry, proportions, colors, materials, logos or visible inscriptions.","Do not transplant the example''s display graphics, readings, lettering or wooden finish onto another product.","Do not invent viewing angles, hidden components, accessories or additional units.","Do not add unsupported claims, specifications, prices or promotional badges.","Avoid clutter, decorative props, heavy gradients and exaggerated reflections.","Keep added text outside the product silhouette and at least 5% away from every frame edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

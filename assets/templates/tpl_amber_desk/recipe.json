@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Glossy amber desk against a near-black wall with warm beige panels, a smoky glass cup and a partially visible dark desk lamp on the right.",
+  "composition": "Place the full product left of center, filling about 80% of the frame height. Keep the base visible and balance it with subdued props on the right.",
+  "lighting": "Warm directional light from the upper right casts shadows to the left, with soft edge highlights and a bright golden reflection across the front of the desk.",
+  "style": "Photorealistic editorial still life with cinematic contrast, fine grain and restrained modern styling. Keep the cover free of added text.",
+  "palette": [
+    "#0B0D10",
+    "#352013",
+    "#B99B7D",
+    "#E88715",
+    "#FFD321"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible inscriptions.",
+    "Do not copy the sample weather interface, readings, location or icons onto another product.",
+    "Do not invent features, accessories, viewing angles or hidden surfaces.",
+    "Keep props clear of the product silhouette and visually secondary.",
+    "Avoid blown highlights, crushed product details and excessive glow.",
+    "Use only verified user-provided information for optional captions and specifications."
+  ]
+}

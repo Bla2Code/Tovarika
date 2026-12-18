@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "A dark contemporary living room with softly blurred furniture, a textured grey floor and warm amber light trails in the background.",
+  "composition": "Full product on the left beneath a wide two-level headline. Right column with a benefit, short copy, outlined rounded stats panel and floating badge.",
+  "lighting": "Soft directional key light, subtle rim highlights, grounded shadows and warm amber background glow with gentle floor reflections.",
+  "style": "Cinematic product photography with bold white sans-serif typography, oversized numerals, thin translucent outlines and restrained rounded badges.",
+  "palette": [
+    "#19171A",
+    "#443A39",
+    "#A69792",
+    "#F5A467",
+    "#FFFFFF"
+  ],
+  "avoid": [
+    "Do not alter the product shape, proportions, colors, logos or visible inscriptions.",
+    "Do not copy sample headlines, specifications, promotional claims or badges.",
+    "Do not invent controls, accessories, operating effects or product features.",
+    "Do not apply the decorative palette to the product itself.",
+    "Keep typography and decorative light trails clear of essential product details.",
+    "Avoid cropped products in full-product layouts and margins below 5%."
+  ]
+}

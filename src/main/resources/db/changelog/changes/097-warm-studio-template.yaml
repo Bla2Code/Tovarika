@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 097-warm-studio-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_warm_studio', 'template_reference', 'image/webp', 11764, 382, 512,
+                  'templates/tpl_warm_studio/e595c0e0-dce7-41c3-a1a9-880651a12a83.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_warm_studio', 'Тёплая студия', 'cat_computers', 30, true, false,
+                  'asset_tpl_warm_studio', '{"schemaVersion":1,"scene":"Seamless warm taupe studio backdrop and matching matte tabletop with subtle tonal variation and no visible horizon.","composition":"Place a horizontal view front left and a supported upright view behind right, with slight overlap and ample empty space above. Use one view if needed.","lighting":"Soft directional light from upper left, gentle highlights on edges, natural contact shadows extending toward the lower right.","style":"Minimalist photorealistic product photography with restrained retro character, clean geometry and authentic surface textures.","palette":["#B5A897","#A69989","#928474","#685D50"],"avoid":["Do not alter product geometry, colors, materials, logos or visible markings.","Do not invent additional views, duplicate units, accessories or color options.","Do not transfer reference branding, labels or product specifications.","Avoid props, decorative patterns, visible horizons and glossy floors.","Avoid harsh reflections, floating objects and inconsistent shadows.","Use only verified user-provided facts for optional captions and headings.","Keep essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

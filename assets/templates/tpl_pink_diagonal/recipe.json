@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "A clean graphic product poster with a white upper-left field and a vivid pink lower-right field separated by a sharp rising diagonal.",
+  "composition": "Large complete product angled from lower left to upper right, bold heading above, three stacked specs on the left and a white circular badge below right.",
+  "lighting": "Soft directional studio light from the upper left, smooth highlights and a deep diffused contact shadow extending toward the lower right.",
+  "style": "Geometric sans serif, bold black headline, pink subtitle, thin italic model line, large numbers with smaller units and light captions.",
+  "palette": [
+    "#FFFFFF",
+    "#FC1479",
+    "#FF75AA",
+    "#0A0A0A",
+    "#A70848"
+  ],
+  "avoid": [
+    "Do not recolor the product or change its geometry, logos, markings or visible materials.",
+    "Do not reproduce sample brand names, model names, specifications or marketing claims.",
+    "Do not invent product features, unseen surfaces, accessories or additional color options.",
+    "Do not crop the product in full-product layouts or cover it with typography.",
+    "Do not add people, scenery, decorative props or interface elements.",
+    "Do not display empty badges, placeholder text or unsupported numerical claims.",
+    "Do not reverse the white upper-left and pink lower-right background fields."
+  ]
+}

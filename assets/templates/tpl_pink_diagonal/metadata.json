@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "bold",
+      "modern",
+      "tech",
+      "studio"
+    ],
+    "colors": [
+      "bright",
+      "pink",
+      "white",
+      "black"
+    ],
+    "composition": [
+      "hero",
+      "infographic",
+      "diagonal",
+      "asymmetric",
+      "typography"
+    ],
+    "background": "abstract",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

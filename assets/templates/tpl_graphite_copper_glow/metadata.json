@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "modern",
+      "studio",
+      "bold",
+      "editorial"
+    ],
+    "colors": [
+      "dark",
+      "warm",
+      "gray",
+      "brown",
+      "orange",
+      "white"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "infographic",
+      "typography",
+      "in_scene"
+    ],
+    "background": "gradient",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

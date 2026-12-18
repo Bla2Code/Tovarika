@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Dark kitchen interior with an amber glow behind the appliance, a warm stone countertop, soft foliage and relevant food styling.",
+  "composition": "Full product slightly right of center, bold heading and subtitle above, food at lower left, three outlined feature badges along the bottom.",
+  "lighting": "Warm directional backlight, soft frontal fill, crisp edge highlights and realistic contact shadows on the countertop.",
+  "style": "Photorealistic culinary advertising with bold uppercase sans-serif headings, fine gold outlines, rounded badges and simple line icons.",
+  "palette": [
+    "#211814",
+    "#57351F",
+    "#D88A35",
+    "#EBC68D",
+    "#FFF1DC"
+  ],
+  "avoid": [
+    "Do not alter product geometry, colors, materials, logos or printed markings.",
+    "Do not invent controls, accessories, open parts or unseen viewing angles.",
+    "Do not copy sample headlines, brands, claims or feature labels.",
+    "Use only user-confirmed text and omit unsupported content blocks.",
+    "Keep decorative colors off the product itself.",
+    "Do not obscure the product with props, text or graphics.",
+    "Keep all essential elements at least 5% from the edges."
+  ]
+}

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 101-graphite-podium-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_graphite_podium', 'template_reference', 'image/webp', 7972, 384, 512,
+                  'templates/tpl_graphite_podium/7c5fc6b4-ceb6-47aa-bd90-0abb6e5f9e6d.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_graphite_podium', 'Графитовый подиум', 'cat_appliances', 40, true, false,
+                  'asset_tpl_graphite_podium', '{"schemaVersion":1,"scene":"A seamless charcoal-to-light-gray studio backdrop meets a glossy black tabletop with a subtle reflection beneath the product.","composition":"Center the entire product in the lower middle, occupying about 41% of frame height. Place the horizon at 68% and leave generous space above.","lighting":"Soft frontal studio light, broad vertical highlights, a luminous gray halo behind the product, dark edges and a gentle contact shadow.","style":"Photorealistic premium product photography with restrained contrast, clean geometry and optional understated sans-serif typography.","palette":["#111115","#34353A","#77787E","#BFC0C4","#E7E8EB"],"avoid":["Do not alter the product''s shape, proportions, colors, materials, logos or visible inscriptions.","Do not transfer the reference brand, food, controls or product features to another item.","Do not invent viewpoints, hidden components, accessories or people.","Avoid decorative clutter, bright graphic badges and heavy borders.","Avoid harsh glare, clipped highlights and exaggerated mirror reflections.","Use only verified user-provided copy and omit unsupported text blocks.","Keep essential content at least 5% from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

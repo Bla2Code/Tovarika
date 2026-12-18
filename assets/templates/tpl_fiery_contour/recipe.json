@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Dark studio with a vivid orange backglow and a raised black industrial platform featuring hexagonal tiles and open metal mesh.",
+  "composition": "Large centered product above a foreground platform rising diagonally to the right. Preserve the source perspective and leave dark space above.",
+  "lighting": "Intense amber backlight, narrow warm rim highlights, soft frontal fill and controlled reflections against deep shadows.",
+  "style": "Cinematic industrial product photography with sculptural contrast, realistic materials and restrained optional typography.",
+  "palette": [
+    "#080505",
+    "#171719",
+    "#343438",
+    "#A83005",
+    "#FF760D"
+  ],
+  "avoid": [
+    "Do not change product geometry, colors, logos, markings or visible construction.",
+    "Do not invent camera angles, hidden surfaces, accessories or internal components.",
+    "Do not transfer sample branding, display readings or product claims.",
+    "Do not apply the orange and black decorative palette to the product itself.",
+    "Keep platform edges clear of essential product details.",
+    "Use only confirmed user-provided text and omit unsupported content.",
+    "Avoid unrelated props, people, excessive flares and decorative badges."
+  ]
+}

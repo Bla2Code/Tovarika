@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 103-fiery-contour-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_fiery_contour', 'template_reference', 'image/webp', 27958, 382, 512,
+                  'templates/tpl_fiery_contour/bd957a2c-f47f-4f83-87ec-d711d464f6ac.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_fiery_contour', 'Огненный контур', 'cat_appliances', 50, true, false,
+                  'asset_tpl_fiery_contour', '{"schemaVersion":1,"scene":"Dark studio with a vivid orange backglow and a raised black industrial platform featuring hexagonal tiles and open metal mesh.","composition":"Large centered product above a foreground platform rising diagonally to the right. Preserve the source perspective and leave dark space above.","lighting":"Intense amber backlight, narrow warm rim highlights, soft frontal fill and controlled reflections against deep shadows.","style":"Cinematic industrial product photography with sculptural contrast, realistic materials and restrained optional typography.","palette":["#080505","#171719","#343438","#A83005","#FF760D"],"avoid":["Do not change product geometry, colors, logos, markings or visible construction.","Do not invent camera angles, hidden surfaces, accessories or internal components.","Do not transfer sample branding, display readings or product claims.","Do not apply the orange and black decorative palette to the product itself.","Keep platform edges clear of essential product details.","Use only confirmed user-provided text and omit unsupported content.","Avoid unrelated props, people, excessive flares and decorative badges."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

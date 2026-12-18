@@ -209,3 +209,35 @@ databaseChangeLog:
       file: db/changelog/changes/103-fiery-contour-template.yaml
   - include:
       file: db/changelog/changes/104-fiery-contour-variants.yaml
+  - include:
+      file: db/changelog/changes/105-white-studio-accent-template.yaml
+  - include:
+      file: db/changelog/changes/106-white-studio-accent-variants.yaml
+  - include:
+      file: db/changelog/changes/107-amber-desk-template.yaml
+  - include:
+      file: db/changelog/changes/108-amber-desk-variants.yaml
+  - include:
+      file: db/changelog/changes/109-warm-light-graphite-template.yaml
+  - include:
+      file: db/changelog/changes/110-warm-light-graphite-variants.yaml
+  - include:
+      file: db/changelog/changes/111-red-contrast-template.yaml
+  - include:
+      file: db/changelog/changes/112-red-contrast-variants.yaml
+  - include:
+      file: db/changelog/changes/113-pink-diagonal-template.yaml
+  - include:
+      file: db/changelog/changes/114-pink-diagonal-variants.yaml
+  - include:
+      file: db/changelog/changes/115-ice-glow-template.yaml
+  - include:
+      file: db/changelog/changes/116-ice-glow-variants.yaml
+  - include:
+      file: db/changelog/changes/117-mist-and-lime-template.yaml
+  - include:
+      file: db/changelog/changes/118-mist-and-lime-variants.yaml
+  - include:
+      file: db/changelog/changes/119-warm-glow-template.yaml
+  - include:
+      file: db/changelog/changes/120-warm-glow-variants.yaml
