@@ -25,11 +25,14 @@ Authentication требует 256-битный signing key без значени
 export JWT_SECRET_BASE64="$(openssl rand -base64 32)"
 ```
 
-Запускайте приложение локально, а PostgreSQL и MinIO будут управляться средствами Docker
-Compose в Spring Boot:
+Для локального приложения подготовьте два [файла Postbox](deploy/env.md#yandex-cloud-postbox)
+в локальном каталоге `SECRETS_DIR` (по умолчанию для Compose — `../.secrets`).
+Локальный запуск отправляет реальные письма через Postbox. Тесты подменяют отправителя.
+Для прямого запуска укажите абсолютный путь к каталогу, PostgreSQL и MinIO поднимет Spring Boot:
 
 ```bash
-./gradlew bootRun
+export SECRETS_DIR="${SECRETS_DIR:-$PWD/../.secrets}"
+SPRING_CONFIG_IMPORT="configtree:${SECRETS_DIR}/" AUTH_UI_BASE_URI=http://localhost:8081 ./gradlew bootRun
 ```
 
 Перед первым запуском или после изменения контракта подготовьте его артефакты в репозитории
@@ -97,9 +100,9 @@ Resource Server валидирует active user/session централизов�
 Завершённые сессии исчезают из списка без следующего входа; записи session/refresh history сохраняются
 в PostgreSQL для security semantics, включая обнаружение повторного использования refresh token.
 
-Production обязательно задаёт стабильные `JWT_SECRET_BASE64`, `UI_ALLOWED_ORIGINS`, SMTP и Yandex OAuth
+Production обязательно задаёт стабильные `JWT_SECRET_BASE64`, `UI_ALLOWED_ORIGINS`, Postbox и Yandex OAuth
 параметры. Локальный HTTP допускает `AUTH_COOKIE_SECURE=false`, но тогда одновременно используйте cookie
-names без префикса `__Host-`, как уже настроено в `compose.yaml`. Signing key, SMTP/Yandex secrets и токены
+names без префикса `__Host-`, как уже настроено в `compose.yaml`. Signing key, Postbox/Yandex secrets и токены
 не должны попадать в Git или logs. Для деплоя `JWT_SECRET_BASE64` хранится в GitHub Secret и workflow
 записывает его в `/home/deploy/tovarika-backend/.env` перед `docker compose up`.
 
@@ -116,12 +119,12 @@ Liquibase-миграцию, переключающую `reference_asset_id`.
 Полный справочник переменных приложения, Compose, секретов и deployment:
 [Конфигурация сервисов](deploy/env.md).
 
-Production-почта использует профиль `postbox`; все параметры отправки собраны в
+Локально и в production используется профиль `postbox`. Параметры отправки собраны в
 [`application-postbox.properties`](src/main/resources/application-postbox.properties).
-Идентификатор API-ключа и его секретная часть подключаются через Compose secrets
-`smtp_username` и `smtp_password` из внешнего `SECRETS_DIR`.
+Для HTTPS API нужен статический ключ доступа сервисного аккаунта. Его ID и секретная часть подключаются через Compose secrets
+`postbox_access_key_id` и `postbox_secret_access_key` из внешнего `SECRETS_DIR`.
 Пошаговая подготовка файлов на VPS и проверка доставки —
-[в разделе Postbox](deploy/env.md#production-yandex-cloud-postbox).
+[в разделе Postbox](deploy/env.md#yandex-cloud-postbox).
 
 Настройки реальной оплаты и файлы рабочих паролей описаны в
 [инструкции Robokassa LIVE](docs/robokassa-live.md), тестовая оплата — в

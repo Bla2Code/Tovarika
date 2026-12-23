@@ -229,7 +229,7 @@ Client ID и Client Secret в `compose.yaml` и `deploy/docker-compose.prod.yml`
 монтируются из отдельных файлов через Compose secrets. Значения credentials
 не передаются через environment контейнера. Java-код не реализует переменные
 `YANDEX_CLIENT_ID_FILE` / `YANDEX_CLIENT_SECRET_FILE`: файлы подключаются штатным
-Spring Boot `SPRING_CONFIG_IMPORT=configtree:/run/secrets/yandex/`.
+Spring Boot через `configtree:/run/secrets/yandex/` в общем `SPRING_CONFIG_IMPORT`.
 
 | Source-файл | Файл внутри контейнера / имя свойства Spring |
 | --- | --- |

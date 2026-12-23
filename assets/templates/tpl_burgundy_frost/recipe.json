@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Deep burgundy gradient backdrop, snow-covered red pedestal, frosted fir branches and curling crimson satin ribbon.",
+  "composition": "Center one full product on snow by default. Use a vertical stack with a tilted top item only when quantity is confirmed and suitable source views exist.",
+  "lighting": "Strong soft-edged key from upper left, warm highlights, subtle red backlight, deep shadows and crisp sparkling snow.",
+  "style": "Luxurious winter campaign photography, realistic frost, rich tonal contrast, restrained festive styling and elegant serif typography when needed.",
+  "palette": [
+    "#210608",
+    "#610D16",
+    "#AD202C",
+    "#263A30",
+    "#F5F4F1"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its proportions, materials, logos or visible lettering.",
+    "Do not duplicate items or imply a set unless the supplied product information confirms it.",
+    "Do not invent viewing angles, hidden surfaces or packaging details.",
+    "Keep snow, branches and ribbons clear of important product markings.",
+    "Do not reuse reference branding, claims, prices or promotional copy.",
+    "Use only verified user-provided copy and omit unsupported text blocks.",
+    "Avoid artificial glitter overlays, excessive decorations and flat lighting."
+  ]
+}

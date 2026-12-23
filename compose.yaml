@@ -22,11 +22,9 @@ services:
       REFRESH_COOKIE_NAME: ${REFRESH_COOKIE_NAME:-tovarika_refresh}
       OAUTH_COOKIE_NAME: ${OAUTH_COOKIE_NAME:-tovarika_oauth}
       TRIAL_COOKIE_NAME: ${TRIAL_COOKIE_NAME:-tovarika_trial}
-      SPRING_CONFIG_IMPORT: "configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/"
+      SPRING_PROFILES_ACTIVE: postbox
+      SPRING_CONFIG_IMPORT: "configtree:/run/secrets/,configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/"
       YANDEX_REDIRECT_URI: ${YANDEX_REDIRECT_URI:-http://localhost:8080/api/v1/auth/oauth/yandex/callback}
-      SMTP_HOST: ${SMTP_HOST:-host.docker.internal}
-      SMTP_PORT: ${SMTP_PORT:-1025}
-      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
       AUTH_UI_BASE_URI: ${AUTH_UI_BASE_URI:-http://localhost:8081}
       TOVARIKA_BILLING_AI_ADMISSION_ENABLED: ${TOVARIKA_BILLING_AI_ADMISSION_ENABLED:-true}
       TOVARIKA_BILLING_AI_LAUNCHES_ENABLED: ${TOVARIKA_BILLING_AI_LAUNCHES_ENABLED:-true}
@@ -40,6 +38,8 @@ services:
       TOVARIKA_PAYMENTS_ROBOKASSA_TESTUSERIDS: ${ROBOKASSA_TEST_USER_IDS:-usr_3aeeac6f3d384975bf9f8fc03fae607d}
     secrets:
       - openai_api_key
+      - postbox_access_key_id
+      - postbox_secret_access_key
       - source: yandex_client_id
         target: /run/secrets/yandex/tovarika.security.oauth.yandex.client-id
       - source: yandex_client_secret
@@ -104,6 +104,10 @@ volumes:
   minio-data:
 
 secrets:
+  postbox_access_key_id:
+    file: ${SECRETS_DIR:-../.secrets}/postbox_access_key_id
+  postbox_secret_access_key:
+    file: ${SECRETS_DIR:-../.secrets}/postbox_secret_access_key
   openai_api_key:
     file: ${SECRETS_DIR:-../.secrets}/openai_api_key
   yandex_client_id:

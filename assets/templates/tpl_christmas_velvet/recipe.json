@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "A miniature Christmas forest on snow, a red velvet cushion, frosted firs, red baubles and a candy cane against a deep burgundy backdrop.",
+  "composition": "Center the whole product low on the cushion. A red gloved hand with a white fur cuff reaches from the upper left. Gold script sits at upper right.",
+  "lighting": "Soft warm key from upper left, subtle red backlight, gentle rim light on velvet and fur, realistic contact shadows on snow.",
+  "style": "Photorealistic festive studio advertising, tactile velvet and snow, miniature scenery, ornate raised gold calligraphy with a star and flourishes.",
+  "palette": [
+    "#260303",
+    "#750609",
+    "#B5121C",
+    "#F4EEE5",
+    "#E8C477"
+  ],
+  "avoid": [
+    "Do not alter the product shape, proportions, colors, logo or visible lettering.",
+    "Do not copy the sample greeting, brand, claims or product information.",
+    "Do not cover the product label with the glove, snow, decorations or text.",
+    "Do not invent product angles, additional items, color options or features.",
+    "Do not apply the red and gold decorative palette to the product.",
+    "Do not add unverified text, prices, badges or promotional claims.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}

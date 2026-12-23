@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 143-leaf-dimensions-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_leaf_dimensions', 'template_reference', 'image/webp', 41532, 384, 512,
+                  'templates/tpl_leaf_dimensions/28167da1-d179-4859-8159-f70b791fb32f.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_leaf_dimensions', 'Размеры и зелёные листья', 'cat_accessories', 20, true, false,
+                  'asset_tpl_leaf_dimensions', '{"schemaVersion":1,"scene":"Light gray finely textured tabletop framed by green tropical leaves entering from the upper and lower corners.","composition":"Bold centered heading above a diagonal full product, thin dimension arrows along two edges and a circular detail inset with a curved pointer on the right.","lighting":"Soft diffused daylight from the upper left, gentle contact shadows and subtle highlights revealing the original surface texture.","style":"Natural flat lay with charcoal uppercase geometric sans-serif headings, compact bold captions, fine measurement lines and a white circular inset.","palette":["#E4E2E3","#F5F5F3","#383838","#35553B","#70896A"],"avoid":["Do not recolor or reshape the product or alter its logos, markings and visible lettering.","Do not copy sample measurements, claims, brands or headings.","Use only user-confirmed facts for headings, labels and measurements.","Do not invent hidden surfaces, construction details or additional products.","Keep foliage and graphic elements clear of the product and its markings.","Avoid heavy shadows, glossy backgrounds and thick decorative frames.","Keep essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

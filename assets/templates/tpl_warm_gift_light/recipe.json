@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "A warm sand beige studio wall meets a pale ivory tabletop. The product stands alone against a clean, softly textured backdrop.",
+  "composition": "Place the full product slightly right of center, tilted 14 degrees counterclockwise from vertical on its lower left edge, with open space above.",
+  "lighting": "Strong warm sunlight from the upper left creates crisp cast shadows to the right, delicate highlights and natural depth across the product.",
+  "style": "Minimal luxury studio photography with warm neutrals, realistic surfaces, natural textures and generous negative space.",
+  "palette": [
+    "#C4A485",
+    "#E0C3A2",
+    "#F4E6CC",
+    "#EDE7DF",
+    "#795A43"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible lettering.",
+    "Do not add ribbons, gift wrapping or accessories absent from the supplied product.",
+    "Do not invent product angles, hidden surfaces or material details.",
+    "Skip full-product views and full-product fallbacks when the source is cropped. Never reconstruct missing parts.",
+    "Avoid busy backgrounds, decorative clutter and artificial glow.",
+    "Avoid unsupported claims, prices, badges or promotional copy.",
+    "Keep the entire product within safe margins in full-product views.",
+    "Avoid placing text over important product details or labels."
+  ]
+}

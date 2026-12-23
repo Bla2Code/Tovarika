@@ -53,13 +53,7 @@
   - [YANDEX_CLIENT_SECRET](#yandex_client_secret)
   - [YANDEX_REDIRECT_URI](#yandex_redirect_uri)
 - [Почта](#почта)
-  - [SMTP_HOST](#smtp_host)
-  - [SMTP_PORT](#smtp_port)
-  - [SMTP_USERNAME](#smtp_username)
-  - [SMTP_PASSWORD](#smtp_password)
-  - [SMTP_AUTH](#smtp_auth)
-  - [SMTP_STARTTLS](#smtp_starttls)
-  - [AUTH_MAIL_FROM](#auth_mail_from)
+  - [Yandex Cloud Postbox](#yandex-cloud-postbox)
   - [AUTH_UI_BASE_URI](#auth_ui_base_uri)
 - [Пробные сессии](#пробные-сессии)
   - [TRIAL_SESSION_TTL](#trial_session_ttl)
@@ -396,27 +390,31 @@
 
 ## Почта
 
-### Production: Yandex Cloud Postbox
+### Yandex Cloud Postbox
 
-Единственный источник настроек production-почты —
+Общие настройки почты для локального запуска и production собраны в
 [`application-postbox.properties`](../src/main/resources/application-postbox.properties).
-Production Compose включает профиль `postbox`: SMTP `postbox.cloud.yandex.net:587`,
-обязательный STARTTLS с проверкой имени сервера, таймаут соединения 5 секунд,
-чтения/записи 10 секунд, отправитель `no-reply@tovarika.com` и UI `https://tovarika.com`.
-Compose не дублирует параметры почты и не передаёт SMTP credentials в environment.
-Старые `SMTP_*` / `AUTH_MAIL_*` aliases ниже описывают запуск **без** профиля `postbox`.
+Оба Compose включают профиль `postbox`. При прямом запуске это профиль по умолчанию. SDK SESv2 подписывает запросы
+AWS Signature V4 для региона `ru-central1` и сервиса `ses` и отправляет их по HTTPS
+на `https://postbox.cloud.yandex.net/v2/email/outbound-emails` (порт 443).
+Таймаут соединения — 3 секунды, всего вызова — 10 секунд.
+Отправитель — `no-reply@tovarika.com`. Production использует ссылки на `https://tovarika.com`, локальный Compose — на `http://localhost:8081`. В обоих случаях отправляются реальные письма.
 
-В Postbox сервисный аккаунт должен иметь роль `postbox.sender`, а его API-ключ —
-область `yc.postbox.send`. В `${SECRETS_DIR}` оператор сохраняет два отдельных файла:
+**Перед первым деплоем с HTTPS** откройте в Yandex Cloud каталог с доменом
+`tovarika.com` → IAM → Сервисные аккаунты → `tovarika-mail` (роль `postbox.sender`)
+→ Создать новый ключ → [Создать статический ключ доступа](https://yandex.cloud/ru/docs/iam/operations/authentication/manage-access-keys).
+Прежний API-ключ с областью `yc.postbox.send` не подходит для подписи.
+Не переименовывайте старые файлы. Сохраните новую пару из окна создания ключа
+в двух отдельных файлах до обновления Compose и образа backend.
 
 | Файл / Compose secret ID | Значение | Свойство Spring |
 | --- | --- | --- |
-| `smtp_username` | Идентификатор **API-ключа**, не сервисного аккаунта | `spring.mail.username` |
-| `smtp_password` | Секретная часть этого API-ключа | `spring.mail.password` |
+| `postbox_access_key_id` | Идентификатор статического ключа доступа | `tovarika.postbox.access-key-id` |
+| `postbox_secret_access_key` | Секретный ключ из той же пары без преобразований | `tovarika.postbox.secret-access-key` |
 
 Имена и механизм следуют [единому реестру секретов](../.agent/rules/SECRETS.md).
 Файлы монтируются только в `app`, в `/run/secrets/<id>`, и загружаются через configtree.
-В существующие `.env` SMTP credentials не добавляются.
+В environment и `.env` ключи не передаются.
 
 Подготовка на VPS выполняется **оператором вручную**, от пользователя deployment.
 В текущей схеме серверный каталог `tovarika-backend` хранит готовые артефакты,
@@ -430,7 +428,7 @@ export SECRETS_DIR=/home/deploy/tovarika-backend/secrets
   install -d -m 700 -- "$SECRETS_DIR"
   umask 077
   set -o noclobber
-  for secret_id in smtp_username smtp_password; do
+  for secret_id in postbox_access_key_id postbox_secret_access_key; do
     if [[ -e "$SECRETS_DIR/$secret_id" ]]; then
       printf 'Already exists: %s\n' "$secret_id"
       continue
@@ -450,15 +448,27 @@ export SECRETS_DIR=/home/deploy/tovarika-backend/secrets
 Production Compose по умолчанию берёт все файловые secrets из `./secrets`
 относительно самого Compose-файла: на VPS это
 `/home/deploy/tovarika-backend/secrets`. Другой каталог можно выбрать
-несекретной переменной `SECRETS_DIR` на стороне Compose. Дополнительных SMTP-проверок
+несекретной переменной `SECRETS_DIR` на стороне Compose. Дополнительных проверок Postbox
 в activation-скрипте нет: файлы подключаются так же, как существующие Compose secrets.
 Приложение в профиле `postbox` останавливает запуск при пустых/отсутствующих
 credentials; нечитаемый configtree также не позволяет загрузить настройки.
-GitHub job остаётся отключённым; значения SMTP workflow не создаёт и не переносит.
+GitHub job остаётся отключённым; ключи Postbox workflow не создаёт и не переносит.
 
-После deployment проверьте доставку письма восстановления пароля для существующего
-аккаунта с вашей почтой. Успешный HTTP-ответ сам по себе не подтверждает доставку:
-публичный endpoint сохраняет одинаковый ответ при ошибке отправки.
+После деплоя запросите новое письмо подтверждения для ожидающего аккаунта
+и проверьте доставку на свой ящик. Регистрация и сброс пароля ставят отправку
+в очередь после commit. HTTP-ответ приложения не гарантирует доставку.
+В логах backend `Postbox accepted authentication email` означает приём запроса
+провайдером, `Postbox submission failed` — ошибку запроса. Запись
+`Postbox submission rejected by mail executor` означает, что задача не принята
+локальной очередью. В логах нет адресов, тела письма, ключей или ответа провайдера.
+Для проверки доставки у провайдера включите [статусы писем](https://yandex.cloud/ru/docs/postbox/operations/logs-write).
+После успешной проверки можно отозвать старый API-ключ, если он больше нигде не используется.
+
+Два фоновых потока обслуживают до 64 ожидающих задач в памяти процесса.
+При аварийном завершении задания могут потеряться. Автоматических повторов нет,
+так как при тайм-ауте письмо уже могло быть принято. При необходимости
+пользователь может запросить новую ссылку.
+
 Новая email-регистрация создаёт pending аккаунт и отправляет подтверждение.
 Срок ссылки — `tovarika.security.token.email-verification-ttl` (default `30m`).
 Страница `/auth/verify-email` принимает token из URL fragment и пароль, получает
@@ -466,72 +476,19 @@ GitHub job остаётся отключённым; значения SMTP workfl
 генерация сохраняется на сервере и восстанавливается с исходным Idempotency-Key,
 включая другой браузер. Resend сохраняет контекст и отзывает предыдущую ссылку.
 
-Локальный Compose использует прежний тестовый SMTP без профиля `postbox` и не требует
-Postbox credentials. Для прямого запуска с реальной отправкой используйте те же файлы:
+Для локального запуска подготовьте одноимённые файлы в локальном `SECRETS_DIR`
+(по умолчанию `../.secrets` относительно backend). В Docker их монтирует
+`docker compose --profile full`. Для прямого запуска задайте абсолютный путь к
+каталогу через `SECRETS_DIR` и передайте его Spring:
 
 ```bash
-SPRING_PROFILES_ACTIVE=postbox \
-SPRING_CONFIG_IMPORT="configtree:${SECRETS_DIR}/" ./gradlew bootRun
+SPRING_CONFIG_IMPORT="configtree:${SECRETS_DIR}/" AUTH_UI_BASE_URI=http://localhost:8081 ./gradlew bootRun
 ```
 
-Другие обязательные настройки прямого запуска, включая JWT, задаются как прежде.
-Параметры провайдера: [SMTP Postbox](https://yandex.cloud/ru/docs/postbox/operations/send-email).
-
-#### **SMTP_HOST**
-
-- **Тип:** string
-- **В приложении:** `spring.mail.host`.
-- **По умолчанию:** без профиля — `localhost`; локальный Compose — `host.docker.internal`; профиль `postbox` — `postbox.cloud.yandex.net`.
-- **Пример:** `smtp.example.com`
-- **Описание:** SMTP-сервер для писем аутентификации, включая сброс пароля. Alias `SMTP_HOST` используется без профиля `postbox`; production настраивается целиком в файле профиля.
-
-#### **SMTP_PORT**
-
-- **Тип:** integer
-- **В приложении:** `spring.mail.port`.
-- **По умолчанию:** без профиля — `25`; локальный Compose — `1025`; профиль `postbox` — `587`.
-- **Пример:** `587`
-- **Описание:** Порт SMTP-сервера. Согласуется с настройками аутентификации и STARTTLS.
-
-#### **SMTP_USERNAME**
-
-- **Тип:** string, учётные данные
-- **В приложении:** `spring.mail.username`.
-- **По умолчанию:** пусто.
-- **Пример:** `<SMTP_USER>`
-- **Описание:** Alias для прямого запуска без профиля `postbox`; в Compose не передаётся. Production получает идентификатор API-ключа из файла `smtp_username`.
-
-#### **SMTP_PASSWORD**
-
-- **Тип:** string, секрет
-- **В приложении:** `spring.mail.password`.
-- **По умолчанию:** пусто.
-- **Пример:** `<REDACTED_SMTP_PASSWORD>`
-- **Описание:** Alias для прямого запуска без профиля `postbox`; в Compose не передаётся. Production получает секретную часть API-ключа из файла `smtp_password`.
-
-#### **SMTP_AUTH**
-
-- **Тип:** boolean
-- **В приложении:** `spring.mail.properties.mail.smtp.auth`.
-- **По умолчанию:** без профиля — `false`; профиль `postbox` — `true`.
-- **Пример:** `true`
-- **Описание:** Использовать SMTP-аутентификацию. Alias действует без профиля `postbox`; в Postbox аутентификация включена в профиле.
-
-#### **SMTP_STARTTLS**
-
-- **Тип:** boolean
-- **В приложении:** `spring.mail.properties.mail.smtp.starttls.enable`.
-- **По умолчанию:** без профиля и в профиле `postbox` — `true`; локальный Compose — `false`.
-- **Пример:** `true`
-- **Описание:** Включить STARTTLS для SMTP-соединения без профиля `postbox`. Профиль дополнительно требует STARTTLS, проверяет имя сервера и задаёт таймауты.
-
-#### **AUTH_MAIL_FROM**
-
-- **Тип:** string, email
-- **В приложении:** `tovarika.security.mail.from`.
-- **По умолчанию:** `no-reply@tovarika.com`.
-- **Пример:** `no-reply@example.com`
-- **Описание:** Адрес отправителя писем без профиля `postbox`. В production значение задаётся в файле профиля, в Compose не дублируется.
+Другие обязательные настройки, включая JWT, задаются как прежде.
+Тесты используют профиль `test` с подменой отправителя. Для проверки протокола
+используются фиктивные ключи и HTTP-сервер на loopback.
+[Отправка через HTTPS API Postbox](https://yandex.cloud/ru/docs/postbox/operations/send-email).
 
 #### **AUTH_UI_BASE_URI**
 
@@ -539,7 +496,7 @@ SPRING_CONFIG_IMPORT="configtree:${SECRETS_DIR}/" ./gradlew bootRun
 - **В приложении:** `tovarika.security.mail.ui-base-uri`.
 - **По умолчанию:** приложение и production Compose — `https://tovarika.com`; локальный Compose — `http://localhost:8081`.
 - **Пример:** `https://tovarika.com`
-- **Описание:** Базовый адрес интерфейса для ссылок в письмах сброса пароля без профиля `postbox`. Production использует значение из файла профиля.
+- **Описание:** Базовый адрес интерфейса для подтверждения почты и сброса пароля. Production использует значение из файла профиля.
 
 ## Пробные сессии
 
@@ -677,7 +634,7 @@ URL описаны в [инструкции Robokassa](../docs/robokassa-testing
 ## Файловые секреты
 
 Сейчас используются разные механизмы: OpenAI читает отдельный файл, Yandex и Robokassa
-импортируются через отдельные configtree, SMTP в production — через корневой configtree,
+импортируются через отдельные configtree, Postbox в обоих Compose — через корневой configtree,
 а JWT, PostgreSQL и MinIO используют environment. Единый каталог, правила создания и целевой способ подключения описаны
 в [SECRETS.md](../.agent/rules/SECRETS.md). Таблицы ниже сохраняют действующие пути
 и имена, чтобы ими можно было пользоваться до миграции.
@@ -692,16 +649,16 @@ mount, не передаётся в приложение и не содержи�
 #### **SECRETS_DIR**
 
 - **Тип:** string, абсолютный путь вне checkout/build context; несекретная настройка.
-- **В приложении:** общий source-каталог всех файловых secrets: семь в локальном Compose, девять в production (включая SMTP).
+- **В приложении:** общий source-каталог всех файловых secrets: по девять в обоих Compose, включая Postbox.
 - **По умолчанию:** локальный Compose — `../.secrets`; production Compose — `./secrets`. Пути разрешаются относительно соответствующего Compose-файла; activation переменную не задаёт.
 - **Пример:** `/home/deploy/tovarika-backend/secrets`.
-- **Описание:** Общий каталог SMTP, OpenAI, Yandex OAuth и Robokassa в обоих Compose. Индивидуальные `*_SOURCE` больше не используются. Имена файлов Robokassa пока сохранены (`test_robokassa_pass1/2`, `live_robokassa_pass1/2`).
+- **Описание:** Общий каталог Postbox, OpenAI, Yandex OAuth и Robokassa в обоих Compose. Индивидуальные `*_SOURCE` больше не используются. Имена файлов Robokassa пока сохранены (`test_robokassa_pass1/2`, `live_robokassa_pass1/2`).
 
-Имена файлов в `${SECRETS_DIR}` для production:
+Имена файлов в `${SECRETS_DIR}` для обоих Compose:
 
 ```text
-smtp_username
-smtp_password
+postbox_access_key_id
+postbox_secret_access_key
 openai_api_key
 yandex_client_id
 yandex_client_secret
@@ -718,9 +675,9 @@ live_robokassa_pass2
 
 - **Тип:** list, locations
 - **В приложении:** `spring.config.import`.
-- **По умолчанию:** local — `configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/`; production дополнительно импортирует первым `configtree:/run/secrets/` для SMTP. Без Compose не задано.
-- **Пример:** `configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/`
-- **Описание:** SMTP использует ID `smtp_username` и `smtp_password` с явными placeholders в профиле `postbox`. Старые Yandex/Robokassa paths сохраняются до их миграции. Yandex config tree обязателен; Robokassa помечен `optional`, но его файлы нужны для монтирования контейнера. Внешнее значение `SPRING_CONFIG_IMPORT` в Compose не подставляется.
+- **По умолчанию:** оба Compose — `configtree:/run/secrets/,configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/`. Без Compose не задано.
+- **Пример:** `configtree:/run/secrets/,configtree:/run/secrets/yandex/,optional:configtree:/run/secrets/robokassa/`
+- **Описание:** Postbox использует ID `postbox_access_key_id` и `postbox_secret_access_key` с явными placeholders в профиле `postbox`. Старые Yandex/Robokassa paths сохраняются до их миграции. Yandex config tree обязателен; Robokassa помечен `optional`, но его файлы нужны для монтирования контейнера. Внешнее значение `SPRING_CONFIG_IMPORT` в Compose не подставляется.
 
 Индивидуальные `OPENAI_API_KEY_SOURCE`, `YANDEX_CLIENT_ID_SOURCE`,
 `YANDEX_CLIENT_SECRET_SOURCE` и `ROBOKASSA_*_SOURCE` больше не используются ни в одном
@@ -734,8 +691,8 @@ Compose. Общий каталог задаётся через `SECRETS_DIR`; и
 
 | Compose secret | Путь в контейнере `app` | Потребитель |
 | --- | --- | --- |
-| `smtp_username` | `/run/secrets/smtp_username` | `spring.mail.username`, production-профиль `postbox`. |
-| `smtp_password` | `/run/secrets/smtp_password` | `spring.mail.password`, production-профиль `postbox`. |
+| `postbox_access_key_id` | `/run/secrets/postbox_access_key_id` | `tovarika.postbox.access-key-id`, профиль `postbox`. |
+| `postbox_secret_access_key` | `/run/secrets/postbox_secret_access_key` | `tovarika.postbox.secret-access-key`, профиль `postbox`. |
 | `openai_api_key` | `/run/secrets/openai_api_key` | `OPENAI_API_KEY_FILE`; API key читает AI-клиент. |
 | `yandex_client_id` | `/run/secrets/yandex/tovarika.security.oauth.yandex.client-id` | `AuthenticationProperties`, client ID. |
 | `yandex_client_secret` | `/run/secrets/yandex/tovarika.security.oauth.yandex.client-secret` | `AuthenticationProperties`, client secret. |
@@ -746,7 +703,7 @@ Compose. Общий каталог задаётся через `SECRETS_DIR`; и
 
 `JWT_SECRET_BASE64`, `DB_PASSWORD` / `POSTGRES_PASSWORD` и `MINIO_SECRET_KEY`
 сейчас передаются через environment, а не через перечисленные Compose secrets.
-SMTP в production использует файлы. Для прямого запуска Robokassa также связывает environment
+Оба Compose передают ключи Postbox через файлы. Для прямого запуска Robokassa также связывает environment
 `TOVARIKA_PAYMENTS_ROBOKASSA_TESTPASSWORD1`, `TOVARIKA_PAYMENTS_ROBOKASSA_TESTPASSWORD2`,
 `TOVARIKA_PAYMENTS_ROBOKASSA_LIVEPASSWORD1` и `TOVARIKA_PAYMENTS_ROBOKASSA_LIVEPASSWORD2`
 с соответствующими свойствами; defaults пустые, тип — `string`, пример — `<REDACTED>`.

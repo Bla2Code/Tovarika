@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 137-graphite-pine-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_graphite_pine', 'template_reference', 'image/webp', 25994, 384, 512,
+                  'templates/tpl_graphite_pine/b2f901fe-9683-44d5-a32d-6c3d3ca75d39.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_graphite_pine', 'Графит и хвоя', 'cat_auto', 20, true, false,
+                  'asset_tpl_graphite_pine', '{"schemaVersion":1,"scene":"Deep forest-green gradient backdrop with subtle grain and a rough charcoal stone plinth along the bottom edge.","composition":"Full product on plinth, title above, white pill left, orange panel right, orange disc lower left. White rectangular badge lower right only if logo supplied.","lighting":"Directional soft light from upper right, bright edge highlights, deep left shadows and realistic contact shadows on the stone.","style":"Bold industrial product editorial with oversized white sans-serif type, compact labels, orange geometric accents and restrained technical graphics.","palette":["#10231B","#354E40","#252A2A","#F57A21","#F7F7F4"],"avoid":["Do not alter the product shape, proportions, original colors, logos or visible inscriptions.","Do not transfer sample branding, specifications, claims or promotional text.","Do not invent product features, alternate angles, accessories or people.","Do not recolor the product using the decorative palette.","Do not obscure important product details with typography or badges.","Do not add unsupported certification marks, ratings or guarantees.","Do not crop the product in full-product compositions."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

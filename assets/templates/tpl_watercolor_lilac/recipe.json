@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Pale lilac textured paper with overlapping white sheets and delicate blue, turquoise and pink watercolor flowers along the edges.",
+  "composition": "Large product rising diagonally from lower left to upper right, bold title above, gradient badge flush left, lower right circle and curved arrow.",
+  "lighting": "Soft diffused studio light, gentle contact shadows and realistic highlights that preserve the original product colors and materials.",
+  "style": "Creative stationery editorial with oversized raspberry sans-serif type, muted violet handwriting, coral gradient badges and fine floral outlines.",
+  "palette": [
+    "#F0EDF7",
+    "#806B94",
+    "#C52D60",
+    "#FFABAA",
+    "#8DDBEF"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible lettering.",
+    "Do not copy sample titles, claims, quantities, prices or brand names.",
+    "Do not invent product parts, additional items, viewing angles or color options.",
+    "Do not place text or decorative elements over essential product details.",
+    "Do not use unsupported claims or fill missing information with placeholder text.",
+    "Avoid harsh shadows, heavy floral clutter and low-contrast lettering."
+  ]
+}

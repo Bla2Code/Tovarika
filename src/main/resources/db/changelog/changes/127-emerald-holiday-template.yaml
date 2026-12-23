@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 127-emerald-holiday-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_emerald_holiday', 'template_reference', 'image/webp', 21242, 414, 512,
+                  'templates/tpl_emerald_holiday/20dc6447-40db-4c4a-aaa1-8335ab396d92.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_emerald_holiday', 'Изумрудный праздник', 'cat_supplements', 10, true, false,
+                  'asset_tpl_emerald_holiday', '{"schemaVersion":1,"scene":"Emerald green studio backdrop with a soft central glow, matching floor, floating curled satin ribbons and small red and gold holiday ornaments.","composition":"Use a triangular arrangement above a supplied open box only with usable images of each item. Otherwise keep the entire product or set intact.","lighting":"Strong directional light from upper left, crisp elongated shadows to the right, warm highlights and a soft luminous green backdrop.","style":"Photorealistic festive editorial product photography with suspended objects, tactile materials, restrained decoration and optional verified typography.","palette":["#164D3D","#317563","#A4C5B6","#B52225","#D9B978"],"avoid":["Do not alter product shapes, proportions, colors, logos, labels or visible lettering.","Do not copy reference brands, claims, prices or packaging graphics.","Do not invent additional products, gift boxes, accessories or color variants.","Do not separate set components without usable source images of every item.","Do not obscure the product with ribbons, ornaments, shadows or text.","Do not introduce people, hands or unsupported camera angles.","Do not add unverified promotional copy or fabricated specifications.","Avoid flat lighting, excessive sparkles and cluttered holiday scenery."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

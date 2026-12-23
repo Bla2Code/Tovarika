@@ -116,7 +116,7 @@ use case или порт из этой карты.
   service flow и передавай `Authorization: Bearer ...`.
 - Не используй `@WithMockUser`, mock `JwtDecoder`, mock `SecurityFilterChain`, mock `AuthenticationStore` или H2
   в acceptance-тестах: они обходят проверяемую security pipeline/DB semantics.
-- Через `@TestConfiguration` + `@Primary` заменяй только внешние boundary: SMTP/breached-password HTTP/Yandex.
+- Через `@TestConfiguration` + `@Primary` заменяй только внешние boundary: почта/breached-password HTTP/Yandex.
   Test double не должен ослаблять проверяемый внутренний invariant.
 - Для invalid JWT создавай token с контролируемыми claims/key и проверяй production `JwtDecoder` и HTTP 401.
 - Для cookie mutation проверяй cookie flags, отсутствие raw token в JSON, обязательный allowed `Origin`, rejected
@@ -156,7 +156,11 @@ Resend сериализуется с confirmation блокировкой User, �
 Confirmation требует token и пароль, атомарно активирует User и выдаёт обычную сессию;
 повторный consumed token с паролем допускает восстановление ответа без повторного grant.
 Expired, revoked и blocked accounts не активируются. Reset доступен pending User без
-активации. SMTP отправляется после commit; raw token только в письме и памяти callback.
+активации. Подтверждение и сброс пароля отправляются после commit. В профиле postbox
+локально и в production используется HTTPS API SESv2 с ограниченной очередью в памяти.
+Профиль test использует подмену отправителя из тестового набора.
+Raw token остаётся только в памяти и в письме. Не логировать запросы SDK,
+подпись, адреса, тело ответа провайдера или сообщения исключений.
 Ссылка использует URL fragment, который не отправляется в серверном URL/Referer.
 UI не отправляет analytics на confirmation URL, не хранит пароль/token в storage.
 Только password-authenticated confirmation выдаёт сессию; GET ничего не активирует.

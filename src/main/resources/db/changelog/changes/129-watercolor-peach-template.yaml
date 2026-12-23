@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 129-watercolor-peach-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_watercolor_peach', 'template_reference', 'image/webp', 39340, 384, 512,
+                  'templates/tpl_watercolor_peach/c4a52d45-9d64-408b-82be-eb47db57b84b.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_watercolor_peach', 'Акварель и персик', 'cat_stationery', 10, true, false,
+                  'asset_tpl_watercolor_peach', '{"schemaVersion":1,"scene":"Warm cream-to-peach studio background with a colorful watercolor floral illustration peeking from beneath the product at the lower right.","composition":"Oversized two-tier heading above a large centered product. Place a numeric callout left, a pointer upper right and a short benefit lower left.","lighting":"Soft warm studio light from the upper left, gentle highlights and natural contact shadows that preserve the product''s true colors.","style":"Playful editorial design with bold rounded brown lettering, orange calligraphy, thin curved pointers and orange square badges with white four-point stars.","palette":["#FFF8ED","#FFDBAF","#503000","#F45108","#FFFFFF"],"avoid":["Do not alter product shape, proportions, colors, logos or printed markings.","Do not reuse sample wording, quantities, materials, claims or brands.","Do not invent product views, components, accessories or people.","Keep decorative illustrations separate from the actual product and its contents.","Do not overlap the product with headings, badges or callouts.","Keep essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

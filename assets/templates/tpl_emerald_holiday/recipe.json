@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "Emerald green studio backdrop with a soft central glow, matching floor, floating curled satin ribbons and small red and gold holiday ornaments.",
+  "composition": "Use a triangular arrangement above a supplied open box only with usable images of each item. Otherwise keep the entire product or set intact.",
+  "lighting": "Strong directional light from upper left, crisp elongated shadows to the right, warm highlights and a soft luminous green backdrop.",
+  "style": "Photorealistic festive editorial product photography with suspended objects, tactile materials, restrained decoration and optional verified typography.",
+  "palette": [
+    "#164D3D",
+    "#317563",
+    "#A4C5B6",
+    "#B52225",
+    "#D9B978"
+  ],
+  "avoid": [
+    "Do not alter product shapes, proportions, colors, logos, labels or visible lettering.",
+    "Do not copy reference brands, claims, prices or packaging graphics.",
+    "Do not invent additional products, gift boxes, accessories or color variants.",
+    "Do not separate set components without usable source images of every item.",
+    "Do not obscure the product with ribbons, ornaments, shadows or text.",
+    "Do not introduce people, hands or unsupported camera angles.",
+    "Do not add unverified promotional copy or fabricated specifications.",
+    "Avoid flat lighting, excessive sparkles and cluttered holiday scenery."
+  ]
+}

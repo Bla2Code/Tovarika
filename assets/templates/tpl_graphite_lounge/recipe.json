@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Modern living room with a charcoal sofa, dark wall, vertical walnut slats, opal pendant lights, green foliage and a textured rug.",
+  "composition": "Full product across the lower foreground, large title above, two numbered benefits at left, arched detail inset at right and a tilted bottom badge.",
+  "lighting": "Soft daylight from upper left, gentle highlights on textures, deep natural shadows and subtle warm pendant glow.",
+  "style": "Photorealistic interior advertising with oversized geometric white lettering, fine outlines, burgundy panels and restrained numbered captions.",
+  "palette": [
+    "#29292D",
+    "#505055",
+    "#683B37",
+    "#F8F6F5",
+    "#58753B"
+  ],
+  "avoid": [
+    "Do not alter product shape, proportions, colors, logos or visible markings.",
+    "Do not reuse sample copy, brands, prices or unsupported claims.",
+    "Do not invent product details, viewing angles, accessories, people or animals.",
+    "Do not apply the decorative palette to the product.",
+    "Do not obscure essential product features with text or graphics.",
+    "Do not place essential content within the outer 5% of the canvas.",
+    "Do not fabricate a texture close-up when the source lacks visible detail."
+  ]
+}

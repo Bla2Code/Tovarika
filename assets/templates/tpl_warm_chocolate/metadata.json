@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "lifestyle",
+      "natural",
+      "playful",
+      "modern"
+    ],
+    "colors": [
+      "warm",
+      "beige",
+      "brown",
+      "white",
+      "light"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "in_scene",
+      "typography",
+      "infographic"
+    ],
+    "background": "interior",
+    "textDensity": "low",
+    "hasPerson": true
+  }
+}

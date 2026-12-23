@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 155-coffee-diagonal-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_coffee_diagonal', 'template_reference', 'image/webp', 38702, 384, 512,
+                  'templates/tpl_coffee_diagonal/58d21599-c0f0-4e25-b0ee-5e05f6246469.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_coffee_diagonal', 'Кофейная диагональ', 'cat_coffee_tea', 20, true, false,
+                  'asset_tpl_coffee_diagonal', '{"schemaVersion":1,"scene":"Light gray backdrop with flowing cream bands. Use beans, citrus or a coffee cup only when supported by confirmed product facts. Otherwise use neutral decor.","composition":"Large full product tilted clockwise on the right. Oversized heading, subtitle, rounded badge and weight block on the left. Decorative foreground at bottom left.","lighting":"Soft studio light from the upper left, bright natural highlights, gentle shadows behind the product and crisp reflections on decorative elements.","style":"Bold commercial food photography with clean editorial typography, warm accents, photorealistic cutouts and playful layered graphics.","palette":["#EDEDED","#EFE6CE","#301B1F","#BE4516","#F5B927"],"avoid":["Do not alter the product shape, proportions, colors, logos or printed packaging.","Do not reproduce sample branding, promotional copy, weights or product claims.","Use only user-confirmed information for added typography and badges.","Do not invent unseen packaging surfaces, ingredients or product variants.","Keep decorative elements away from essential product details and text.","Avoid heavy shadows, excessive clutter and low-contrast typography.","Keep all essential content within a minimum 5% safe margin."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

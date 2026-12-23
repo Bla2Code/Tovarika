@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Softly blurred cream home interior with a light woven textile foreground and a warm, welcoming atmosphere.",
+  "composition": "Full product right, title left. A white vertical strip from the top edge at right ends in a yellow circle. Bottom-left photo in a rounded white frame.",
+  "lighting": "Soft diffused daylight from the upper left, gentle contact shadows, bright neutral exposure and natural material texture.",
+  "style": "Bold rounded type, small intro, yellow brand pill, thin SKU line, white feature pills and thin dark outline icons on lemon-yellow circles.",
+  "palette": [
+    "#FFF07A",
+    "#FFFFFF",
+    "#F1EEE7",
+    "#D6D1C8",
+    "#303030"
+  ],
+  "avoid": [
+    "Do not recolor, reshape or replace the product, its logos or visible inscriptions.",
+    "Do not copy sample branding, numbers, claims or promotional text.",
+    "Use only user-confirmed headings, specifications and badge content. Remove unsupported text blocks.",
+    "Do not invent people, additional products, accessories or viewing angles.",
+    "Do not cover the product with text or decorative elements.",
+    "Keep text, icons and essential content at least 5% inside all edges. The white decorative strip may extend to the top edge.",
+    "Avoid harsh shadows, busy backgrounds and excessive graphic detail."
+  ]
+}

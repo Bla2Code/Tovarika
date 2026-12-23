@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Warm cream interior with a soft brown shag rug, a seated child when present in the source, and the product prominently displayed in the foreground.",
+  "composition": "Large condensed headline across the top, centered subject, oversized quantity on the left, circular age badge on the right, products along the bottom.",
+  "lighting": "Soft diffused frontal daylight with gentle warm shadows, subtle background falloff and clear product details.",
+  "style": "Cozy lifestyle photography with bold condensed brown typography, a small thematic icon and a chocolate circular badge with white lettering.",
+  "palette": [
+    "#F1E7DC",
+    "#E4CEB7",
+    "#A66E50",
+    "#784832",
+    "#FFFFFF"
+  ],
+  "avoid": [
+    "Do not alter product shape, colors, logos or visible lettering.",
+    "Do not invent people, accessories, quantities, product views or color variants.",
+    "Do not reuse sample headlines, age ranges, brands or numerical claims.",
+    "Do not apply the decorative palette to the product.",
+    "Keep text and badges away from products and faces.",
+    "Omit unsupported information blocks and decorative icons that imply unverified features.",
+    "Avoid harsh shadows, saturated backgrounds and glossy graphic effects."
+  ]
+}

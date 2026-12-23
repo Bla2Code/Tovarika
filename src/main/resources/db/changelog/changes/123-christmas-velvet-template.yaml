@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 123-christmas-velvet-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_christmas_velvet', 'template_reference', 'image/webp', 45208, 410, 512,
+                  'templates/tpl_christmas_velvet/0a46a72c-1a7b-4e88-9bda-6ce607e5f707.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_christmas_velvet', 'Рождественский бархат', 'cat_beauty', 50, true, false,
+                  'asset_tpl_christmas_velvet', '{"schemaVersion":1,"scene":"A miniature Christmas forest on snow, a red velvet cushion, frosted firs, red baubles and a candy cane against a deep burgundy backdrop.","composition":"Center the whole product low on the cushion. A red gloved hand with a white fur cuff reaches from the upper left. Gold script sits at upper right.","lighting":"Soft warm key from upper left, subtle red backlight, gentle rim light on velvet and fur, realistic contact shadows on snow.","style":"Photorealistic festive studio advertising, tactile velvet and snow, miniature scenery, ornate raised gold calligraphy with a star and flourishes.","palette":["#260303","#750609","#B5121C","#F4EEE5","#E8C477"],"avoid":["Do not alter the product shape, proportions, colors, logo or visible lettering.","Do not copy the sample greeting, brand, claims or product information.","Do not cover the product label with the glove, snow, decorations or text.","Do not invent product angles, additional items, color options or features.","Do not apply the red and gold decorative palette to the product.","Do not add unverified text, prices, badges or promotional claims.","Keep essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

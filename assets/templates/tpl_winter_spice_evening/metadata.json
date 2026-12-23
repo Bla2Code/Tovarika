@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "natural",
+      "lifestyle",
+      "editorial",
+      "classic"
+    ],
+    "colors": [
+      "warm",
+      "dark",
+      "brown",
+      "orange",
+      "green",
+      "red"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "in_scene"
+    ],
+    "background": "textured",
+    "textDensity": "none",
+    "hasPerson": false
+  }
+}

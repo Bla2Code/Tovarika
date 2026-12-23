@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "Light gray grainy studio backdrop with diagonal photographic strips, fine curved grid lines and restrained icy blue graphic accents.",
+  "composition": "Large diagonal product across the center and left, two-line headline at upper right, small detail inset and oversized slanted model lettering below.",
+  "lighting": "Soft directional studio light from above left, crisp edge highlights, deep controlled shadows and clear surface texture.",
+  "style": "Technical editorial poster with heavy geometric sans serif, blue gradient accents, compact annotations and layered photographic crops.",
+  "palette": [
+    "#F3F4F4",
+    "#A9ADB3",
+    "#17191D",
+    "#0064C8",
+    "#65C9F5"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible markings.",
+    "Do not copy sample branding, model numbers, claims or decorative text.",
+    "Do not invent product angles, hidden parts, accessories or additional units.",
+    "Use only user-confirmed text and omit unsupported information blocks.",
+    "Keep the entire product visible in full_product mode and all fallback compositions.",
+    "In detail mode, crop only clearly visible areas of the original product photograph without inventing missing details.",
+    "Keep essential content within 5% safe margins and avoid graphics that obscure important product features.",
+    "Avoid excessive glow, heavy blur and artificial surface enhancement."
+  ]
+}

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 159-olive-comfort-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_olive_comfort', 'template_reference', 'image/webp', 39558, 409, 512,
+                  'templates/tpl_olive_comfort/ecc00243-da2e-48d4-8fe1-2f45fe62c047.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_olive_comfort', 'Оливковый уют', 'cat_pets', 20, true, false,
+                  'asset_tpl_olive_comfort', '{"schemaVersion":1,"scene":"Warm home interior with an olive wall, beige surface, soft cushions, blurred foliage and a small decorative moss sphere.","composition":"Large full product across the lower half, bold left-aligned two-line headline above, icon row, circular right badge and compact footer notes.","lighting":"Warm directional daylight from the upper right, diagonal light across the wall, soft contact shadows and gentle highlights on the product.","style":"Natural editorial product photography with rounded geometric sans-serif typography, fine outline icons, lime accents and dark olive badges.","palette":["#373B2D","#232B1C","#E7F58B","#F8F7F1","#C5B49D"],"avoid":["Do not recolor, reshape or replace the product, its logos or visible lettering.","Do not copy sample branding, promotional text, dimensions or claims.","Do not invent features, accessories, people, animals or alternative product views.","Do not cover important product details with typography or decorative elements.","Do not use unverified text, numbers, icons or badges.","Avoid harsh flash, oversaturated foliage and distracting background objects.","Keep essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

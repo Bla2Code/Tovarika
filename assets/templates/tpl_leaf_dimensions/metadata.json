@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "natural",
+      "minimalism",
+      "modern",
+      "studio"
+    ],
+    "colors": [
+      "neutral",
+      "light",
+      "gray",
+      "green",
+      "white",
+      "black"
+    ],
+    "composition": [
+      "flat_lay",
+      "diagonal",
+      "infographic",
+      "detail",
+      "typography"
+    ],
+    "background": "textured",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

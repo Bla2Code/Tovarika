@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 161-graphite-lounge-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_graphite_lounge', 'template_reference', 'image/webp', 41428, 384, 512,
+                  'templates/tpl_graphite_lounge/37ecdb96-310b-42e5-9d4c-da8eaf819823.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_graphite_lounge', 'Графитовая гостиная', 'cat_pets', 30, true, false,
+                  'asset_tpl_graphite_lounge', '{"schemaVersion":1,"scene":"Modern living room with a charcoal sofa, dark wall, vertical walnut slats, opal pendant lights, green foliage and a textured rug.","composition":"Full product across the lower foreground, large title above, two numbered benefits at left, arched detail inset at right and a tilted bottom badge.","lighting":"Soft daylight from upper left, gentle highlights on textures, deep natural shadows and subtle warm pendant glow.","style":"Photorealistic interior advertising with oversized geometric white lettering, fine outlines, burgundy panels and restrained numbered captions.","palette":["#29292D","#505055","#683B37","#F8F6F5","#58753B"],"avoid":["Do not alter product shape, proportions, colors, logos or visible markings.","Do not reuse sample copy, brands, prices or unsupported claims.","Do not invent product details, viewing angles, accessories, people or animals.","Do not apply the decorative palette to the product.","Do not obscure essential product features with text or graphics.","Do not place essential content within the outer 5% of the canvas.","Do not fabricate a texture close-up when the source lacks visible detail."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

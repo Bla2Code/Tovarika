@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Bright white studio backdrop with glossy cobalt blue spheres cropped at opposite edges and a small hand-drawn blue crown.",
+  "composition": "Large product across the center and lower frame, headline at upper left, small badge at upper right, feature notes on the left and lower right.",
+  "lighting": "Soft, bright frontal studio light with gentle shadows, crisp product textures and smooth specular highlights on decorative spheres.",
+  "style": "Playful commercial infographic with bold geometric sans serif, blue brush lettering, italic captions, circular icons and rounded blue callouts.",
+  "palette": [
+    "#FFFFFF",
+    "#F2F2F2",
+    "#0060FF",
+    "#00A6FF",
+    "#222222"
+  ],
+  "avoid": [
+    "Do not alter the product shape, proportions, colors, materials, logos or visible lettering.",
+    "Do not copy sample branding, claims, numbers, prices or promotional wording.",
+    "Do not invent product features, accessories, views, people or animals.",
+    "Do not apply the decorative blue palette to the product itself.",
+    "Keep essential product details and text clear of decorative elements.",
+    "Use only verified user-provided information for headlines, badges and captions.",
+    "Keep all essential content at least 5% away from every edge."
+  ]
+}

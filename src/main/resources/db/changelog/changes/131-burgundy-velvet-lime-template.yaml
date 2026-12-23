@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 131-burgundy-velvet-lime-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_burgundy_velvet_lime', 'template_reference', 'image/webp', 47474, 384, 512,
+                  'templates/tpl_burgundy_velvet_lime/c5e2f7e3-e687-488d-9383-bb865b057b56.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_burgundy_velvet_lime', 'Бордовый бархат и лайм', 'cat_electronics', 70, true, false,
+                  'asset_tpl_burgundy_velvet_lime', '{"schemaVersion":1,"scene":"Deep burgundy velvet with broad diagonal folds, visible soft pile and rich wine-red shadows behind the product.","composition":"Smaller first headline line right of top badges, much larger second line nearly full width. Diagonal product, left callouts, right lime pill, bottom metric.","lighting":"Directional upper-left studio light reveals the velvet texture and product contours, casting deep, defined shadows toward the lower right.","style":"Bold commercial editorial design with tightly spaced white uppercase sans serif, translucent outlined capsules, circular icons and vivid lime accents.","palette":["#420B18","#851D32","#C74758","#C1FF38","#FFFFFF"],"avoid":["Do not recolor the product or alter its shape, logos, markings or materials.","Do not copy sample headlines, specifications, badges, brands or quantities.","Do not invent accessories, duplicate products or create unseen angles.","Do not obscure important product features with text or decorative elements.","Do not add unsupported claims, certification marks or warranty promises.","Keep text and essential product contours at least 5% from every edge.","Do not invent fine details or reconstruct unreadable product markings when enlarging a crop."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

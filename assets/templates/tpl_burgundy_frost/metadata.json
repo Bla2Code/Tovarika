@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "luxury",
+      "studio",
+      "editorial",
+      "classic"
+    ],
+    "colors": [
+      "dark",
+      "warm",
+      "red",
+      "green",
+      "white"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "in_scene"
+    ],
+    "background": "gradient",
+    "textDensity": "none",
+    "hasPerson": false
+  }
+}

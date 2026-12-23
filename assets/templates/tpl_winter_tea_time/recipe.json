@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Snowy evergreen forest, wooden serving tray on snow, mustard knit scarf, fir branches, red berries, orange slices and winter spices.",
+  "composition": "Place the full product slightly below center on a round wooden tray. Frame it with snowy fir branches above and knitted fabric below.",
+  "lighting": "Soft winter daylight with cool snow reflections, gentle natural shadows and warm highlights on the surrounding decor.",
+  "style": "Photorealistic winter still life, cozy outdoor setting, tactile textures, shallow depth of field, no added text or graphic overlays on the cover.",
+  "palette": [
+    "#EDF3F5",
+    "#24432C",
+    "#D99024",
+    "#75452C",
+    "#A52129"
+  ],
+  "avoid": [
+    "Do not alter the product's shape, proportions, colors, logos or visible inscriptions.",
+    "Apply the decorative palette only to the background and decor.",
+    "Do not invent contents, accessories, features or unseen product angles.",
+    "Keep branches, fabric and spices clear of the product silhouette.",
+    "Do not copy sample branding, prices or promotional claims.",
+    "Use only user-confirmed text on informational cards and omit unsupported information.",
+    "Avoid harsh flash, artificial glow and excessive saturation."
+  ]
+}

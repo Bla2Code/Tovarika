@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 145-amber-glow-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_amber_glow', 'template_reference', 'image/webp', 51906, 384, 512,
+                  'templates/tpl_amber_glow/e51f5c95-5016-4a28-a550-ae41f5dbfe5f.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_amber_glow', 'Янтарное сияние', 'cat_toys', 10, true, false,
+                  'asset_tpl_amber_glow', '{"schemaVersion":1,"scene":"Textured burnt-orange backdrop with a golden central glow, a low copper pedestal and lush green foliage framing the lower corners.","composition":"Large centered product below a bold headline, small spaced eyebrow above, two upper side callouts and a prominent measurement at lower left.","lighting":"Warm golden backlight outlines the silhouette. Soft frontal fill reveals surface texture, with a natural contact shadow on the pedestal.","style":"Playful cinematic product photography, bold rounded white typography, yellow accents and simple yellow line icons on translucent brown squares.","palette":["#8C2D0B","#ED710D","#FFCA36","#FFFFFF","#568515"],"avoid":["Do not recolor, reshape or replace the product, its logos or visible markings.","Do not reuse sample copy, measurements, brands or unsupported claims.","Do not invent accessories, product details, viewing angles or color options.","Keep foliage, graphics and text clear of the product silhouette.","Avoid harsh shadows, clipped highlights and excessive artificial glow.","Keep all essential content at least 5% away from the canvas edges."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

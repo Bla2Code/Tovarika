@@ -33,7 +33,6 @@ import com.tovarika.tech.auth.application.RequestMetadata;
 import com.tovarika.tech.auth.application.SessionGrant;
 import com.tovarika.tech.auth.application.SessionService;
 import com.tovarika.tech.auth.application.YandexOAuthService;
-import com.tovarika.tech.auth.application.port.AuthenticationMessageSender;
 import com.tovarika.tech.auth.application.port.AuthenticationStore;
 import com.tovarika.tech.auth.application.port.BreachedPasswordChecker;
 import com.tovarika.tech.auth.application.port.OpaqueTokenService;
@@ -46,7 +45,6 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -1502,12 +1500,6 @@ class AuthenticationContractIntegrationTest {
     static class TestDoubles {
         @Bean
         @Primary
-        CapturingMessageSender capturingMessageSender() {
-            return new CapturingMessageSender();
-        }
-
-        @Bean
-        @Primary
         BreachedPasswordChecker testBreachedPasswordChecker() {
             return password -> false;
         }
@@ -1516,32 +1508,6 @@ class AuthenticationContractIntegrationTest {
         @Primary
         FakeYandexOAuthClient fakeYandexOAuthClient() {
             return new FakeYandexOAuthClient();
-        }
-    }
-
-    static final class CapturingMessageSender implements AuthenticationMessageSender {
-        private final Map<String, String> resets = new ConcurrentHashMap<>();
-
-        @Override
-        public void sendEmailVerification(String email, String rawToken) {
-            verifications.put(email, rawToken);
-        }
-
-        private final Map<String, String> verifications = new ConcurrentHashMap<>();
-        String verificationToken(String email) { return verifications.get(email); }
-
-        @Override
-        public void sendPasswordReset(String email, String rawToken) {
-            resets.put(email, rawToken);
-        }
-
-        String resetToken(String email) {
-            return resets.get(email);
-        }
-
-        void clear() {
-            resets.clear();
-            verifications.clear();
         }
     }
 

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Warm cream-to-peach studio background with a colorful watercolor floral illustration peeking from beneath the product at the lower right.",
+  "composition": "Oversized two-tier heading above a large centered product. Place a numeric callout left, a pointer upper right and a short benefit lower left.",
+  "lighting": "Soft warm studio light from the upper left, gentle highlights and natural contact shadows that preserve the product's true colors.",
+  "style": "Playful editorial design with bold rounded brown lettering, orange calligraphy, thin curved pointers and orange square badges with white four-point stars.",
+  "palette": [
+    "#FFF8ED",
+    "#FFDBAF",
+    "#503000",
+    "#F45108",
+    "#FFFFFF"
+  ],
+  "avoid": [
+    "Do not alter product shape, proportions, colors, logos or printed markings.",
+    "Do not reuse sample wording, quantities, materials, claims or brands.",
+    "Do not invent product views, components, accessories or people.",
+    "Keep decorative illustrations separate from the actual product and its contents.",
+    "Do not overlap the product with headings, badges or callouts.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}

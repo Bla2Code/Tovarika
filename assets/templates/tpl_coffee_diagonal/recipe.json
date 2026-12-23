@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Light gray backdrop with flowing cream bands. Use beans, citrus or a coffee cup only when supported by confirmed product facts. Otherwise use neutral decor.",
+  "composition": "Large full product tilted clockwise on the right. Oversized heading, subtitle, rounded badge and weight block on the left. Decorative foreground at bottom left.",
+  "lighting": "Soft studio light from the upper left, bright natural highlights, gentle shadows behind the product and crisp reflections on decorative elements.",
+  "style": "Bold commercial food photography with clean editorial typography, warm accents, photorealistic cutouts and playful layered graphics.",
+  "palette": [
+    "#EDEDED",
+    "#EFE6CE",
+    "#301B1F",
+    "#BE4516",
+    "#F5B927"
+  ],
+  "avoid": [
+    "Do not alter the product shape, proportions, colors, logos or printed packaging.",
+    "Do not reproduce sample branding, promotional copy, weights or product claims.",
+    "Use only user-confirmed information for added typography and badges.",
+    "Do not invent unseen packaging surfaces, ingredients or product variants.",
+    "Keep decorative elements away from essential product details and text.",
+    "Avoid heavy shadows, excessive clutter and low-contrast typography.",
+    "Keep all essential content within a minimum 5% safe margin."
+  ]
+}

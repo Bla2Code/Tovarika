@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 157-sunny-garden-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_sunny_garden', 'template_reference', 'image/webp', 57596, 341, 512,
+                  'templates/tpl_sunny_garden/f27b7a38-4d1e-49b9-9f15-9e282845843b.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_sunny_garden', 'Солнечный сад', 'cat_pets', 10, true, false,
+                  'asset_tpl_sunny_garden', '{"schemaVersion":1,"scene":"Sunlit garden with soft green foliage, blue sky, warm wooden tabletop and blurred leaves framing the edges.","composition":"Large full product on the left, pet peeking from behind on the right, bold top headline, circular side badge and rounded lower label.","lighting":"Warm sunlight from the upper right, gentle rim light, soft directional shadows and golden background bokeh.","style":"Photorealistic outdoor advertising with bold cream sans-serif typography, subtle shadows, olive badges and deep red rounded labels.","palette":["#FFF1D3","#A8AD38","#A92325","#95633E","#A9C6E8"],"avoid":["Do not alter the product shape, colors, proportions, logos or visible packaging text.","Do not copy reference brands, claims, weights or promotional wording.","Do not invent ingredients, contents, accessories or additional product views.","Do not add an animal unless its species is relevant to the confirmed product use.","Do not obscure the product or its identifying details with graphics.","Avoid harsh shadows, excessive saturation and cluttered backgrounds.","Keep all essential text and graphics at least 5% from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

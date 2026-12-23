@@ -23,8 +23,8 @@ backend deploy-скрипты, `.github/workflows/deploy.yml` и профиль�
 | JWT | `JWT_SECRET_BASE64` в environment `app` | Workflow записывает значение GitHub Secret в deployment `.env` |
 | PostgreSQL | `POSTGRES_PASSWORD` в environment БД, то же значение как `DB_PASSWORD` в `app` | Файлового secret нет; имеются defaults credentials в конфигурации |
 | MinIO | Access/secret key в environment MinIO, `app` и `template-assets-init` | Файловых secrets нет; имеются defaults credentials |
-| SMTP | Production-профиль `postbox`: `${SECRETS_DIR}/smtp_username` и `smtp_password` → Compose secrets → корневой configtree | Файловое подключение соответствует реестру; до общей миграции Compose допускает default `./secrets`, как у прежних sources. Локальный SMTP без профиля не требует этих файлов |
-| Deployment | Файловые secrets оператор готовит отдельно; activation не проверяет индивидуальные source-пути | Общего preflight пока нет; SMTP подключается обычным Compose mount и проверяется при старте приложения |
+| Postbox HTTPS | Общий профиль `postbox`: `${SECRETS_DIR}/postbox_access_key_id` и `postbox_secret_access_key` → Compose secrets → корневой configtree | Оба Compose используют одну схему. Профиль `test` подменяет отправителя без доступа к ключам |
+| Deployment | Файловые secrets оператор готовит отдельно; activation не проверяет индивидуальные source-пути | Общего preflight пока нет; Postbox подключается обычным Compose mount и проверяется при старте приложения |
 
 Локальные файловые sources по умолчанию находятся в `../.secrets/` относительно
 корня backend. Production использует один `SECRETS_DIR`, по умолчанию
@@ -86,8 +86,8 @@ JWT в `.env` относится к существующему, но не вып
 [deploy/env.md](../../deploy/env.md#secrets_dir).
 
 Профиль `postbox` содержит всю конфигурацию отправки и проверяет credentials при
-старте. Локальный SMTP без профиля не требует Postbox-файлов. Production импортирует
-корневой configtree для SMTP и старые provider trees Yandex/Robokassa; OpenAI пока
+старте. При прямом запуске это профиль по умолчанию. Оба Compose импортируют
+корневой configtree для Postbox и старые provider trees Yandex/Robokassa; OpenAI пока
 читает свой файл через `OPENAI_API_KEY_FILE`. До полной миграции сохраняется default
 source-каталога `./secrets`. Activation не добавляет специальных проверок
 источников секретов. Переход на единый каталог sources не означает миграцию JWT,
@@ -106,8 +106,8 @@ Configtree-свойство `<id>` связывается с указанным 
 | `postgres_password` | `spring.datasource.password` | `POSTGRES_PASSWORD` | `postgres`, `app` |
 | `minio_access_key` | `tovarika.storage.minio.access-key` | `MINIO_ACCESS_KEY` | `minio`, `app`, `template-assets-init` |
 | `minio_secret_key` | `tovarika.storage.minio.secret-key` | `MINIO_SECRET_KEY` | `minio`, `app`, `template-assets-init` |
-| `smtp_username` | `spring.mail.username` | `SMTP_USERNAME` | `app` в профиле `postbox`; ID API-ключа Postbox, непустая строка; ротация вместе с `smtp_password`, затем пересоздание `app` |
-| `smtp_password` | `spring.mail.password` | `SMTP_PASSWORD` | `app` в профиле `postbox`; секретная часть API-ключа, непустая строка; ротация через новый ключ, замену файлов и пересоздание `app`, затем отзыв старого ключа |
+| `postbox_access_key_id` | `tovarika.postbox.access-key-id` | `POSTBOX_ACCESS_KEY_ID` | `app` в профиле `postbox`; ID статического ключа доступа Postbox, непустая строка; ротация вместе с `postbox_secret_access_key`, затем пересоздание `app` |
+| `postbox_secret_access_key` | `tovarika.postbox.secret-access-key` | `POSTBOX_SECRET_ACCESS_KEY` | `app` в профиле `postbox`; секретная часть статического ключа доступа, непустая строка; ротация через новый ключ, замену файлов и пересоздание `app`, затем отзыв старого ключа |
 | `openai_api_key` | `tovarika.ai.openai.api-key` **(нужно реализовать)** | `OPENAI_API_KEY` | `app` в OpenAI live mode |
 | `yandex_client_id` | `tovarika.security.oauth.yandex.client-id` | `YANDEX_CLIENT_ID` | `app` при включённом OAuth |
 | `yandex_client_secret` | `tovarika.security.oauth.yandex.client-secret` | `YANDEX_CLIENT_SECRET` | `app` при включённом OAuth |
@@ -116,7 +116,7 @@ Configtree-свойство `<id>` связывается с указанным 
 
 DB username остаётся несекретной настройкой. Yandex client ID не является приватным
 ключом, но хранится вместе с client secret для единого подключения. MinIO access key
-и SMTP username считаются частью credentials. Live-пароли Robokassa не добавляются
+и Postbox access key ID считаются частью credentials. Live-пароли Robokassa не добавляются
 заранее: режим LIVE сейчас не реализован. Новый secret сначала добавляется в реестр
 с потребителем, форматом, условием обязательности и способом ротации.
 
@@ -226,7 +226,7 @@ Git hosting меняет только получение/доставку зна
 ## 6. Порядок приведения реализации к стандарту
 
 Ниже перечислен оставшийся переход всего runtime. Все файловые production secrets уже используют
-общий `SECRETS_DIR` (с default). SMTP использует корневые mounts и профиль,
+общий `SECRETS_DIR` (с default). Postbox использует корневые mounts и профиль,
 но способы чтения остальных групп и environment credentials ещё не мигрировали. Переход требует согласованного изменения runtime и deployment,
 а не только правки путей в документации.
 
@@ -243,7 +243,7 @@ Git hosting меняет только получение/доставку зна
    с подстановкой абсолютного пути и завершающим `/`; копии файлов и отдельное дерево
    для запуска без контейнера не создавать. В shell передаётся только путь.
 4. Удалить секретные defaults и старые ENV aliases, способные перекрыть файловое
-   значение. Для отключённых OpenAI/SMTP/Robokassa и необязательного OAuth определить
+   значение. Для отключённых OpenAI/Postbox/Robokassa и необязательного OAuth определить
    состав mounts и проверки запуска; текущего переключения режима недостаточно.
 5. Обновить activation, `sync-template-assets.sh` и GitHub workflow: общий preflight
    файлов без чтения содержимого, права для всех потребителей, доставка по реестру,

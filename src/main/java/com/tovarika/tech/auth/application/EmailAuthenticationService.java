@@ -17,6 +17,8 @@ import java.time.Instant;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 @Service
 public class EmailAuthenticationService {
@@ -186,10 +188,13 @@ public class EmailAuthenticationService {
         store.createEmailVerificationToken(new EmailVerificationToken(
                 new OneTimeToken(AuthenticationIds.tokenId(), user.id(), identityId, opaqueTokens.hash(rawToken),
                         now, now.plus(properties.token().emailVerificationTtl()), null), returnPath, null, generationIntent));
-        org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
-                new org.springframework.transaction.support.TransactionSynchronization() {
-                    @Override public void afterCommit() { messageSender.sendEmailVerification(user.email(), rawToken); }
-                });
+        sendAfterCommit(() -> messageSender.sendEmailVerification(user.email(), rawToken));
+    }
+
+    private void sendAfterCommit(Runnable send) {
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override public void afterCommit() { send.run(); }
+        });
     }
 
     private AuthException invalidVerification() {
@@ -274,7 +279,8 @@ public class EmailAuthenticationService {
                 now,
                 now.plus(properties.token().passwordResetTtl()),
                 null));
-        messageSender.sendPasswordReset(credentials.user().email(), rawToken);
+        String email = credentials.user().email();
+        sendAfterCommit(() -> messageSender.sendPasswordReset(email, rawToken));
     }
 
     private AuthException invalidCredentials() {

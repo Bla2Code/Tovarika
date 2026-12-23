@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 135-amber-accents-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_amber_accents', 'template_reference', 'image/webp', 33334, 384, 512,
+                  'templates/tpl_amber_accents/e515206e-a562-4899-b1d0-5ff786650c74.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_amber_accents', 'Янтарные акценты', 'cat_auto', 10, true, false,
+                  'asset_tpl_amber_accents', '{"schemaVersion":1,"scene":"Icy white studio backdrop with faint angular facets, fine grain and blurred amber forms entering from opposite corners.","composition":"Large full product tilted slightly left over a soft shadow. Oversized two-line heading behind its top, amber badges at upper right and lower left.","lighting":"Bright diffused studio light from upper left, controlled highlights, soft directional shading and a narrow contact shadow.","style":"Bold commercial poster with geometric sans-serif type, wide tracking on the small heading, oversized numerals and layered amber cards.","palette":["#F2FAFD","#DCEBF1","#292824","#FFBF2E","#733708"],"avoid":["Do not recolor the product or alter its shape, proportions, logos, labels or visible lettering.","Do not copy sample branding, headings, figures or specifications into the new layout.","Omit unsupported claims, badges and text blocks.","Do not invent viewpoints, hidden details, accessories or people.","Keep graphics clear of essential product markings and keep text within safe margins.","Avoid hard shadows, busy backgrounds and sharp foreground decorations."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

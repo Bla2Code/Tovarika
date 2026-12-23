@@ -33,8 +33,8 @@ services:
       TOVARIKA_PAYMENTS_ROBOKASSA_TESTUSERIDS: ${ROBOKASSA_TEST_USER_IDS:-usr_3aeeac6f3d384975bf9f8fc03fae607d}
     secrets:
       - openai_api_key
-      - smtp_username
-      - smtp_password
+      - postbox_access_key_id
+      - postbox_secret_access_key
       - source: yandex_client_id
         target: /run/secrets/yandex/tovarika.security.oauth.yandex.client-id
       - source: yandex_client_secret
@@ -123,10 +123,10 @@ volumes:
   minio-data:
 
 secrets:
-  smtp_username:
-    file: ${SECRETS_DIR:-./secrets}/smtp_username
-  smtp_password:
-    file: ${SECRETS_DIR:-./secrets}/smtp_password
+  postbox_access_key_id:
+    file: ${SECRETS_DIR:-./secrets}/postbox_access_key_id
+  postbox_secret_access_key:
+    file: ${SECRETS_DIR:-./secrets}/postbox_secret_access_key
   openai_api_key:
     file: ${SECRETS_DIR:-./secrets}/openai_api_key
   yandex_client_id:

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 121-burgundy-frost-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_burgundy_frost', 'template_reference', 'image/webp', 52270, 384, 512,
+                  'templates/tpl_burgundy_frost/28b3b367-9090-4fc9-85d5-85333c834fc6.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_burgundy_frost', 'Бордовый иней', 'cat_beauty', 40, true, false,
+                  'asset_tpl_burgundy_frost', '{"schemaVersion":1,"scene":"Deep burgundy gradient backdrop, snow-covered red pedestal, frosted fir branches and curling crimson satin ribbon.","composition":"Center one full product on snow by default. Use a vertical stack with a tilted top item only when quantity is confirmed and suitable source views exist.","lighting":"Strong soft-edged key from upper left, warm highlights, subtle red backlight, deep shadows and crisp sparkling snow.","style":"Luxurious winter campaign photography, realistic frost, rich tonal contrast, restrained festive styling and elegant serif typography when needed.","palette":["#210608","#610D16","#AD202C","#263A30","#F5F4F1"],"avoid":["Do not recolor the product or alter its proportions, materials, logos or visible lettering.","Do not duplicate items or imply a set unless the supplied product information confirms it.","Do not invent viewing angles, hidden surfaces or packaging details.","Keep snow, branches and ribbons clear of important product markings.","Do not reuse reference branding, claims, prices or promotional copy.","Use only verified user-provided copy and omit unsupported text blocks.","Avoid artificial glitter overlays, excessive decorations and flat lighting."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

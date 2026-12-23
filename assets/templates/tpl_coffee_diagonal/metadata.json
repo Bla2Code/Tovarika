@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "bold",
+      "modern",
+      "studio",
+      "playful"
+    ],
+    "colors": [
+      "warm",
+      "light",
+      "gray",
+      "beige",
+      "brown",
+      "orange",
+      "yellow",
+      "green"
+    ],
+    "composition": [
+      "hero",
+      "asymmetric",
+      "diagonal",
+      "typography",
+      "collage"
+    ],
+    "background": "abstract",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

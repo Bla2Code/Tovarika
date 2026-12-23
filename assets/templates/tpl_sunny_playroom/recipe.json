@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Sunlit children's room with beige walls, sheer curtains, blurred shelves, a soft patterned rug and small wooden toys at the edges.",
+  "composition": "Center the full product low. Place an orange label and large title above up to three frosted panels with verified benefits. Omit blocks without data.",
+  "lighting": "Warm diffused daylight from a large upper-right window, soft backlighting, gentle highlights and realistic contact shadows on the rug.",
+  "style": "Lifestyle photography with oversized black geometric type, a calligraphic initial, an orange gradient label and frosted panels with thin white outlines.",
+  "palette": [
+    "#F68B32",
+    "#FFD18A",
+    "#D8BC94",
+    "#FFFFFF",
+    "#171411"
+  ],
+  "avoid": [
+    "Do not alter the product's shape, proportions, colors, logos or visible lettering.",
+    "Do not reuse example copy, brands, prices or unsupported claims.",
+    "Do not invent product parts, alternate views, people, color options or included accessories.",
+    "Do not obscure the product with typography or graphic panels.",
+    "Avoid hard flash, cold lighting and excessive background detail.",
+    "In full_product mode, keep the entire product, text and markers at least 5% from every edge.",
+    "In detail mode, keep the key detail, text and markers at least 5% from every edge. Allow cropping of the surrounding product."
+  ]
+}

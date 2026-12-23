@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "Sunlit airport apron with pale stone paving, a distant parked aircraft, a blurred plane in the upper left and a vivid blue sky with white clouds.",
+  "composition": "Place the entire product near the lower center, occupying about 66% of frame height. Keep the horizon behind it and ample sky above.",
+  "lighting": "Bright daylight from the upper left, crisp natural highlights, a grounded shadow extending right and subtle reflections on polished paving.",
+  "style": "Photorealistic travel advertising with a sharply focused product, softly blurred aircraft, clean scenery and restrained optional typography.",
+  "palette": [
+    "#007EBB",
+    "#74C7E8",
+    "#EAF5FA",
+    "#D7C9B9",
+    "#536B7A"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible markings.",
+    "Do not invent product features, accessories, viewpoints or color options.",
+    "Do not cover the product with aircraft, graphics or text.",
+    "Do not reproduce sample branding, prices or unverified claims.",
+    "Avoid excessive background sharpness, artificial glow and unrealistic reflections.",
+    "Do not crop the product in full-product compositions.",
+    "Keep all essential content at least 5% from every edge.",
+    "Apply the design palette only to the background and decorative elements."
+  ]
+}

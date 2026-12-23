@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "playful",
+      "editorial",
+      "modern",
+      "bold"
+    ],
+    "colors": [
+      "pastel",
+      "light",
+      "purple",
+      "pink",
+      "blue",
+      "white"
+    ],
+    "composition": [
+      "hero",
+      "diagonal",
+      "infographic",
+      "typography",
+      "asymmetric"
+    ],
+    "background": "textured",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

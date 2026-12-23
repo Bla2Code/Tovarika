@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Rustic wooden tabletop, bark-edged wood slice, evergreen branches, scattered spices and soft amber bokeh against a dark brown background.",
+  "composition": "Center the full product horizontally on a wood slice. From the top, place its upper edge at 40%, center at 60% and base at 80% of frame height.",
+  "lighting": "Warm directional light from the upper left, soft reflections, deep natural shadows and softly glowing amber lights in the distance.",
+  "style": "Photorealistic winter food photography with rustic textures, shallow depth of field, rich contrast and understated festive styling.",
+  "palette": [
+    "#21100B",
+    "#563024",
+    "#A27650",
+    "#F2A13C",
+    "#243B29"
+  ],
+  "avoid": [
+    "Do not alter the product shape, colors, proportions, logos or visible lettering.",
+    "Do not transfer the reference drink, garnish or ingredients onto a different product.",
+    "Do not add steam unless the product is confirmed to be hot.",
+    "Avoid decorations covering the product or its label.",
+    "Avoid invented claims, prices, brands and promotional badges.",
+    "Avoid harsh flash, artificial glow and excessive background detail.",
+    "Use only verified user-provided information for optional typography."
+  ]
+}

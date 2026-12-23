@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Vivid green grass with a diagonal red and white gingham picnic blanket, fresh fruit accents and a cheerful outdoor atmosphere.",
+  "composition": "Full product across the upper two thirds, count badge at upper right, round seal at left, large lower-right headline and optional portrait at lower left.",
+  "lighting": "Bright natural daylight from the upper right, warm highlights, crisp contact shadows and gentle shading beneath the product.",
+  "style": "Playful commercial flat lay with bold white sans-serif type, yellow handwritten accents, a dark rounded badge and a red caption pill.",
+  "palette": [
+    "#176B18",
+    "#F52220",
+    "#FFFFFF",
+    "#FFE21A",
+    "#171717"
+  ],
+  "avoid": [
+    "Do not recolor, reshape or replace the product, its logos or visible inscriptions.",
+    "Do not copy reference claims, numbers, brand names or promotional text.",
+    "Do not invent people, accessories, product variants or unseen angles.",
+    "Do not present decorative fruit or picnic props as included items.",
+    "Keep typography and badges clear of important product details.",
+    "Omit unsupported claims and empty information blocks.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 149-winter-spice-evening-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_winter_spice_evening', 'template_reference', 'image/webp', 27536, 288, 512,
+                  'templates/tpl_winter_spice_evening/33a90e0f-7144-4b01-b57d-17046ff4c006.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_winter_spice_evening', 'Зимний вечер с пряностями', 'cat_food', 40, true, false,
+                  'asset_tpl_winter_spice_evening', '{"schemaVersion":1,"scene":"Rustic wooden tabletop, bark-edged wood slice, evergreen branches, scattered spices and soft amber bokeh against a dark brown background.","composition":"Center the full product horizontally on a wood slice. From the top, place its upper edge at 40%, center at 60% and base at 80% of frame height.","lighting":"Warm directional light from the upper left, soft reflections, deep natural shadows and softly glowing amber lights in the distance.","style":"Photorealistic winter food photography with rustic textures, shallow depth of field, rich contrast and understated festive styling.","palette":["#21100B","#563024","#A27650","#F2A13C","#243B29"],"avoid":["Do not alter the product shape, colors, proportions, logos or visible lettering.","Do not transfer the reference drink, garnish or ingredients onto a different product.","Do not add steam unless the product is confirmed to be hot.","Avoid decorations covering the product or its label.","Avoid invented claims, prices, brands and promotional badges.","Avoid harsh flash, artificial glow and excessive background detail.","Use only verified user-provided information for optional typography."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

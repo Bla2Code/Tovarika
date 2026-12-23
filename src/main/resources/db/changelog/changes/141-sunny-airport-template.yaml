@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 141-sunny-airport-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_sunny_airport', 'template_reference', 'image/webp', 31770, 398, 512,
+                  'templates/tpl_sunny_airport/348dbb5b-c4dc-4edb-8583-31c828d16e61.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_sunny_airport', 'Солнечный аэропорт', 'cat_accessories', 10, true, false,
+                  'asset_tpl_sunny_airport', '{"schemaVersion":1,"scene":"Sunlit airport apron with pale stone paving, a distant parked aircraft, a blurred plane in the upper left and a vivid blue sky with white clouds.","composition":"Place the entire product near the lower center, occupying about 66% of frame height. Keep the horizon behind it and ample sky above.","lighting":"Bright daylight from the upper left, crisp natural highlights, a grounded shadow extending right and subtle reflections on polished paving.","style":"Photorealistic travel advertising with a sharply focused product, softly blurred aircraft, clean scenery and restrained optional typography.","palette":["#007EBB","#74C7E8","#EAF5FA","#D7C9B9","#536B7A"],"avoid":["Do not recolor the product or alter its shape, proportions, logos or visible markings.","Do not invent product features, accessories, viewpoints or color options.","Do not cover the product with aircraft, graphics or text.","Do not reproduce sample branding, prices or unverified claims.","Avoid excessive background sharpness, artificial glow and unrealistic reflections.","Do not crop the product in full-product compositions.","Keep all essential content at least 5% from every edge.","Apply the design palette only to the background and decorative elements."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

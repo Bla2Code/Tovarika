@@ -149,7 +149,7 @@
     },
     {
       "path": "src/main/resources/application-postbox.properties",
-      "purpose": "Единый production-профиль Postbox: SMTP, TLS, таймауты, отправитель, UI и привязка файловых credentials."
+      "purpose": "Общий профиль Postbox для локального запуска и production: HTTPS API, регион, таймауты, отправитель, UI и привязка файловых credentials."
     },
     {
       "path": "deploy/sync-template-assets.sh",
@@ -351,13 +351,6 @@
       "YANDEX_CLIENT_ID",
       "YANDEX_CLIENT_SECRET",
       "YANDEX_REDIRECT_URI",
-      "SMTP_HOST",
-      "SMTP_PORT",
-      "SMTP_USERNAME",
-      "SMTP_PASSWORD",
-      "SMTP_AUTH",
-      "SMTP_STARTTLS",
-      "AUTH_MAIL_FROM",
       "AUTH_UI_BASE_URI",
       "TRIAL_SESSION_TTL",
       "TRIAL_CREATION_MAX_ATTEMPTS",
@@ -374,7 +367,7 @@
       "ANALYSIS_WORKER_ENABLED",
       "CARD_GENERATION_WORKER_ENABLED"
     ],
-    "rule": "Единый стандарт секретов и план перехода описаны в .agent/rules/SECRETS.md. Production SMTP использует SECRETS_DIR и корневой configtree в профиле postbox; OpenAI/Yandex/Robokassa сохраняют прежние файловые sources, JWT/БД/MinIO — environment. Значения секретов не хранятся в Git."
+    "rule": "Единый стандарт секретов и план перехода описаны в .agent/rules/SECRETS.md. Локально и в production Postbox HTTPS использует SECRETS_DIR и корневой configtree в профиле postbox; OpenAI/Yandex/Robokassa сохраняют прежние файловые sources, JWT/БД/MinIO — environment. Значения секретов не хранятся в Git."
   },
   "commands": {
     "prepareContract": "(cd ../tovarika-api-contract && npm ci && npm run build)",

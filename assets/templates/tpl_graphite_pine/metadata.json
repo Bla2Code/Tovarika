@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "industrial",
+      "studio",
+      "bold",
+      "modern"
+    ],
+    "colors": [
+      "dark",
+      "green",
+      "orange",
+      "white",
+      "gray"
+    ],
+    "composition": [
+      "hero",
+      "infographic",
+      "typography",
+      "centered"
+    ],
+    "background": "gradient",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

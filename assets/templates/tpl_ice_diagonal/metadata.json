@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "editorial",
+      "studio",
+      "tech",
+      "bold",
+      "modern"
+    ],
+    "colors": [
+      "cool",
+      "neutral",
+      "white",
+      "gray",
+      "black",
+      "blue",
+      "silver"
+    ],
+    "composition": [
+      "hero",
+      "diagonal",
+      "asymmetric",
+      "collage",
+      "typography",
+      "detail"
+    ],
+    "background": "mixed",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

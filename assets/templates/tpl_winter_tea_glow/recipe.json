@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Festive tea still life on rustic dark wood against deep evergreen, framed by fir sprigs, golden bokeh and subtle seasonal decorations.",
+  "composition": "Large full product on the left, serving scene at lower right, serif headline across the top and a small line icon with supporting copy at upper right.",
+  "lighting": "Warm directional light from the upper left, amber backlight, soft contact shadows and delicate golden highlights against a dark backdrop.",
+  "style": "Photorealistic festive editorial photography with elegant ivory serif headlines, clean sans-serif captions and fine gold line ornaments.",
+  "palette": [
+    "#0B2115",
+    "#59321C",
+    "#C87927",
+    "#EAC98A",
+    "#FFF1CF"
+  ],
+  "avoid": [
+    "Do not alter product geometry, colors, logos, packaging artwork or visible lettering.",
+    "Do not transfer sample branding, marketing copy, prices or product claims.",
+    "Do not invent ingredients, serving formats, accessories or package contents.",
+    "Do not show unsupported angles or reconstruct hidden product details.",
+    "Keep decorative elements and typography clear of the product label.",
+    "Avoid harsh flash, flat lighting, excessive glow and cluttered decorations.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}

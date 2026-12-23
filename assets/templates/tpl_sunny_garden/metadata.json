@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "natural",
+      "lifestyle",
+      "bold",
+      "modern"
+    ],
+    "colors": [
+      "warm",
+      "green",
+      "brown",
+      "blue",
+      "red",
+      "beige"
+    ],
+    "composition": [
+      "hero",
+      "asymmetric",
+      "in_scene",
+      "typography",
+      "infographic"
+    ],
+    "background": "outdoor",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

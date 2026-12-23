@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Icy white studio backdrop with faint angular facets, fine grain and blurred amber forms entering from opposite corners.",
+  "composition": "Large full product tilted slightly left over a soft shadow. Oversized two-line heading behind its top, amber badges at upper right and lower left.",
+  "lighting": "Bright diffused studio light from upper left, controlled highlights, soft directional shading and a narrow contact shadow.",
+  "style": "Bold commercial poster with geometric sans-serif type, wide tracking on the small heading, oversized numerals and layered amber cards.",
+  "palette": [
+    "#F2FAFD",
+    "#DCEBF1",
+    "#292824",
+    "#FFBF2E",
+    "#733708"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos, labels or visible lettering.",
+    "Do not copy sample branding, headings, figures or specifications into the new layout.",
+    "Omit unsupported claims, badges and text blocks.",
+    "Do not invent viewpoints, hidden details, accessories or people.",
+    "Keep graphics clear of essential product markings and keep text within safe margins.",
+    "Avoid hard shadows, busy backgrounds and sharp foreground decorations."
+  ]
+}

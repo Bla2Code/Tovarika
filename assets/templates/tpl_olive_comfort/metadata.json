@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "natural",
+      "lifestyle",
+      "editorial",
+      "modern"
+    ],
+    "colors": [
+      "warm",
+      "green",
+      "beige",
+      "white",
+      "yellow",
+      "neutral"
+    ],
+    "composition": [
+      "hero",
+      "infographic",
+      "typography",
+      "in_scene",
+      "asymmetric"
+    ],
+    "background": "interior",
+    "textDensity": "high",
+    "hasPerson": false
+  }
+}

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 133-watercolor-lilac-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_watercolor_lilac', 'template_reference', 'image/webp', 52094, 384, 512,
+                  'templates/tpl_watercolor_lilac/088ea9c2-65d8-473f-a78e-f92605684d2b.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_watercolor_lilac', 'Акварельная сирень', 'cat_stationery', 20, true, false,
+                  'asset_tpl_watercolor_lilac', '{"schemaVersion":1,"scene":"Pale lilac textured paper with overlapping white sheets and delicate blue, turquoise and pink watercolor flowers along the edges.","composition":"Large product rising diagonally from lower left to upper right, bold title above, gradient badge flush left, lower right circle and curved arrow.","lighting":"Soft diffused studio light, gentle contact shadows and realistic highlights that preserve the original product colors and materials.","style":"Creative stationery editorial with oversized raspberry sans-serif type, muted violet handwriting, coral gradient badges and fine floral outlines.","palette":["#F0EDF7","#806B94","#C52D60","#FFABAA","#8DDBEF"],"avoid":["Do not recolor the product or alter its shape, proportions, logos or visible lettering.","Do not copy sample titles, claims, quantities, prices or brand names.","Do not invent product parts, additional items, viewing angles or color options.","Do not place text or decorative elements over essential product details.","Do not use unsupported claims or fill missing information with placeholder text.","Avoid harsh shadows, heavy floral clutter and low-contrast lettering."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

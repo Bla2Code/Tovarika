@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 165-sunny-badges-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_sunny_badges', 'template_reference', 'image/webp', 40056, 392, 512,
+                  'templates/tpl_sunny_badges/04b1fdf5-fa49-44ed-af02-432e5d0c8d85.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_sunny_badges', 'Солнечные плашки', 'cat_toys', 30, true, false,
+                  'asset_tpl_sunny_badges', '{"schemaVersion":1,"scene":"Softly blurred cream home interior with a light woven textile foreground and a warm, welcoming atmosphere.","composition":"Full product right, title left. A white vertical strip from the top edge at right ends in a yellow circle. Bottom-left photo in a rounded white frame.","lighting":"Soft diffused daylight from the upper left, gentle contact shadows, bright neutral exposure and natural material texture.","style":"Bold rounded type, small intro, yellow brand pill, thin SKU line, white feature pills and thin dark outline icons on lemon-yellow circles.","palette":["#FFF07A","#FFFFFF","#F1EEE7","#D6D1C8","#303030"],"avoid":["Do not recolor, reshape or replace the product, its logos or visible inscriptions.","Do not copy sample branding, numbers, claims or promotional text.","Use only user-confirmed headings, specifications and badge content. Remove unsupported text blocks.","Do not invent people, additional products, accessories or viewing angles.","Do not cover the product with text or decorative elements.","Keep text, icons and essential content at least 5% inside all edges. The white decorative strip may extend to the top edge.","Avoid harsh shadows, busy backgrounds and excessive graphic detail."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

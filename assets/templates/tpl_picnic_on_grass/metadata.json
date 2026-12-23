@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "playful",
+      "lifestyle",
+      "natural",
+      "bold",
+      "modern"
+    ],
+    "colors": [
+      "bright",
+      "warm",
+      "green",
+      "red",
+      "white",
+      "yellow"
+    ],
+    "composition": [
+      "flat_lay",
+      "hero",
+      "diagonal",
+      "infographic",
+      "typography",
+      "asymmetric",
+      "collage"
+    ],
+    "background": "outdoor",
+    "textDensity": "medium",
+    "hasPerson": true
+  }
+}

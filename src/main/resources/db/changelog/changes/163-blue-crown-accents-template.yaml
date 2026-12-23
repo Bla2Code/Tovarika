@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 163-blue-crown-accents-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_blue_crown_accents', 'template_reference', 'image/webp', 48194, 384, 512,
+                  'templates/tpl_blue_crown_accents/0b6f8bcc-aa91-4629-a7cb-bc369289697c.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_blue_crown_accents', 'Синие акценты и корона', 'cat_pets', 40, true, false,
+                  'asset_tpl_blue_crown_accents', '{"schemaVersion":1,"scene":"Bright white studio backdrop with glossy cobalt blue spheres cropped at opposite edges and a small hand-drawn blue crown.","composition":"Large product across the center and lower frame, headline at upper left, small badge at upper right, feature notes on the left and lower right.","lighting":"Soft, bright frontal studio light with gentle shadows, crisp product textures and smooth specular highlights on decorative spheres.","style":"Playful commercial infographic with bold geometric sans serif, blue brush lettering, italic captions, circular icons and rounded blue callouts.","palette":["#FFFFFF","#F2F2F2","#0060FF","#00A6FF","#222222"],"avoid":["Do not alter the product shape, proportions, colors, materials, logos or visible lettering.","Do not copy sample branding, claims, numbers, prices or promotional wording.","Do not invent product features, accessories, views, people or animals.","Do not apply the decorative blue palette to the product itself.","Keep essential product details and text clear of decorative elements.","Use only verified user-provided information for headlines, badges and captions.","Keep all essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );
