@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "A quiet interior with a pale textured plaster wall, a light wooden bench, a loosely draped muted rose throw and a warm grey concrete floor.",
+  "composition": "Center the product on the bench with open wall above, a drape on the left and an optional foreground accent at lower right.",
+  "lighting": "Soft daylight from the upper left, gentle directional shadows, subtle highlights and natural contrast revealing surface texture.",
+  "style": "Natural editorial interior photography with tactile materials, understated rustic styling, warm earthy accents and restrained typography.",
+  "palette": [
+    "#D8D5D0",
+    "#B96449",
+    "#C79380",
+    "#B89B79",
+    "#918477"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible lettering.",
+    "Do not invent product copies, accessories, color options or unseen details.",
+    "Do not reproduce the reference watermark, brand or promotional claims.",
+    "Avoid harsh flash, glossy artificial finishes and heavy color grading.",
+    "Keep decorative objects from covering the main product.",
+    "Use only verified user-provided text and omit unsupported information."
+  ]
+}

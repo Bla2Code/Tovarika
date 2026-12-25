@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Warm nursery with a cocoa armchair, cream curtains, wooden furniture and a plush bunny sitting on the rug beside the chair at bottom right.",
+  "composition": "Large centered product on the armchair, bold title at top left, blue capsule at top right, white feature cards and a blue scalloped badge along the sides.",
+  "lighting": "Soft warm daylight from a window on the left, gentle shadows, subtle highlights on textures and a softly blurred background.",
+  "style": "Photorealistic lifestyle photography, bold brown sans-serif type, rounded white cards, raised copper icons and glossy blue gradient badges.",
+  "palette": [
+    "#F9F3EB",
+    "#C9A48B",
+    "#75463D",
+    "#FFFFFF",
+    "#5689D8"
+  ],
+  "avoid": [
+    "Do not alter the product shape, colors, proportions, logos or visible lettering.",
+    "Do not copy sample headings, claims, age ratings or material descriptions.",
+    "Do not invent product details, additional items, people or unseen angles.",
+    "Keep badges and text clear of important product details.",
+    "Avoid harsh shadows, excessive saturation and busy background decor.",
+    "Omit text blocks without verified user information."
+  ]
+}

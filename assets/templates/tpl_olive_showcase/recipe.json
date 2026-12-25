@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Olive green studio backdrop with layered translucent horizontal bands, a bright ivory tabletop and subtle fresh botanical accents.",
+  "composition": "Large staggered product display across the lower two thirds, headline at upper left, small note at upper right and a prominent metric on the right.",
+  "lighting": "Bright directional daylight from the upper right, soft fill, natural highlights and distinct soft-edged shadows on the tabletop.",
+  "style": "Fresh commercial photography with condensed white sans-serif typography, oversized numerals, small circular markers and thin outline icons.",
+  "palette": [
+    "#354600",
+    "#64782C",
+    "#89994D",
+    "#F8F5EF",
+    "#F4B928"
+  ],
+  "avoid": [
+    "Do not recolor, reshape or alter the product, its logos or visible inscriptions.",
+    "Do not invent additional units, accessories, contents, colors or viewing angles.",
+    "Do not reuse sample branding, wording, quantities or product claims.",
+    "Omit unsupported text blocks, feature icons and numerical markers.",
+    "Keep important product features and typography inside a 5% safe margin.",
+    "Avoid busy decorations, heavy outlines and opaque panels obscuring the product."
+  ]
+}

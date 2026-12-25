@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 187-sage-feathers-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_sage_feathers', 'template_reference', 'image/webp', 19164, 384, 512,
+                  'templates/tpl_sage_feathers/b1a0ef5a-b568-420b-8576-55d864b94719.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_sage_feathers', 'Шалфей и перья', 'cat_underwear', 20, true, false,
+                  'asset_tpl_sage_feathers', '{"schemaVersion":1,"scene":"Soft gray studio backdrop with a central vertical sage panel and sparse translucent mint feathers near the outer edges.","composition":"Large central product, oversized headline above, small subtitle below it, size chips on the left, stacked benefits on the right and a lower-left round badge.","lighting":"Soft diffused frontal studio light with gentle shadows, natural skin tones and subtle background shading.","style":"Airy fashion editorial with bold geometric lowercase headings, fine sans-serif captions, outlined square icons and a soft circular badge.","palette":["#E8E8E8","#BDBBBC","#A9AC96","#AED5C7","#494748"],"avoid":["Do not recolor the product or alter its shape, proportions, texture, logos or visible lettering.","Do not reuse sample wording, sizes, material claims, percentages or brands.","Do not invent people, poses, product parts, additional items or unseen angles.","Keep typography and decorative feathers away from important product details.","Avoid harsh shadows, saturated backgrounds and heavy ornamental graphics.","Omit unsupported information blocks and retain verified user-provided text."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

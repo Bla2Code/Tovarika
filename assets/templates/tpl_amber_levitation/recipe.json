@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "A product floats just above an open palm against a seamless amber-orange gradient with a luminous peach glow and deep burnt-orange shadows.",
+  "composition": "Place the entire product upright in the upper center. An open hand reaches diagonally from the lower left, leaving a small gap below the product.",
+  "lighting": "Strong warm backlight, bright rim highlights, deep hand shadows and soft frontal fill that preserves the product's true colors and markings.",
+  "style": "Cinematic studio product photography with sculptural contrast, realistic skin texture, clean negative space and restrained optional typography.",
+  "palette": [
+    "#591500",
+    "#B7420A",
+    "#F77B30",
+    "#FFAD60",
+    "#FFDBA1"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or printed markings.",
+    "Do not invent unseen angles, controls, materials or accessories.",
+    "Do not copy reference branding or promotional claims.",
+    "Avoid extra fingers, distorted anatomy and contact between the floating product and the palm.",
+    "Avoid clutter, decorative objects, hard background seams and excessive lens flare.",
+    "Do not add unsupported text, prices, specifications or badges.",
+    "Keep 5% margins around the full product in full shots or the selected feature in close-ups. Other product areas may be cropped in close-ups."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "studio",
+      "tech",
+      "modern",
+      "luxury"
+    ],
+    "colors": [
+      "dark",
+      "monochrome",
+      "black",
+      "gray",
+      "silver",
+      "white"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "infographic",
+      "typography"
+    ],
+    "background": "studio",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

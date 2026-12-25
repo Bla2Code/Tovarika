@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 193-olive-showcase-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_olive_showcase', 'template_reference', 'image/webp', 39110, 384, 512,
+                  'templates/tpl_olive_showcase/9e36fd57-621d-4454-8056-878ad712a6a5.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_olive_showcase', 'Оливковая витрина', 'cat_kitchen', 20, true, false,
+                  'asset_tpl_olive_showcase', '{"schemaVersion":1,"scene":"Olive green studio backdrop with layered translucent horizontal bands, a bright ivory tabletop and subtle fresh botanical accents.","composition":"Large staggered product display across the lower two thirds, headline at upper left, small note at upper right and a prominent metric on the right.","lighting":"Bright directional daylight from the upper right, soft fill, natural highlights and distinct soft-edged shadows on the tabletop.","style":"Fresh commercial photography with condensed white sans-serif typography, oversized numerals, small circular markers and thin outline icons.","palette":["#354600","#64782C","#89994D","#F8F5EF","#F4B928"],"avoid":["Do not recolor, reshape or alter the product, its logos or visible inscriptions.","Do not invent additional units, accessories, contents, colors or viewing angles.","Do not reuse sample branding, wording, quantities or product claims.","Omit unsupported text blocks, feature icons and numerical markers.","Keep important product features and typography inside a 5% safe margin.","Avoid busy decorations, heavy outlines and opaque panels obscuring the product."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

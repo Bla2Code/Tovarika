@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Warm living room with a cream sofa, softly blurred greenery, brown wall panels and a sunlit window on the right.",
+  "composition": "Product fills the lower two thirds on a diagonal. Centered headline above an orange pill, with a dark spec panel at right.",
+  "lighting": "Warm directional sunlight from the upper right, soft amber reflections, deep left shadows and gentle highlights that preserve product colors.",
+  "style": "Photorealistic editorial interior, oversized white geometric sans-serif headline, orange gradient pill and rounded dark brown spec panel with subtle waves.",
+  "palette": [
+    "#24140F",
+    "#70432C",
+    "#D99B69",
+    "#FF941C",
+    "#FFF4E9"
+  ],
+  "avoid": [
+    "Do not recolor the product or change its shape, proportions, patterns, logos or printed text.",
+    "Do not copy sample headlines, dimensions, brands, prices or claims.",
+    "Do not invent folds, hidden surfaces, accessories, people or additional product variants.",
+    "Do not obscure the product with typography or decorative panels.",
+    "Do not add text blocks without verified user information.",
+    "Keep essential content at least 5% away from every edge.",
+    "Avoid harsh glare, crushed product shadows and artificial texture smoothing."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "editorial",
+      "minimalism",
+      "studio",
+      "natural",
+      "modern"
+    ],
+    "colors": [
+      "light",
+      "pastel",
+      "neutral",
+      "gray",
+      "green",
+      "turquoise"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "infographic",
+      "typography"
+    ],
+    "background": "studio",
+    "textDensity": "medium",
+    "hasPerson": true
+  }
+}

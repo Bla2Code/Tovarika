@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Warm editorial studio backdrop with terracotta blocks, a tall cream panel and a subtle plaster texture on the left.",
+  "composition": "Full product right of center, stacked headline at upper left and two vertically spaced outlined badges below. Keep generous negative space.",
+  "lighting": "Soft warm frontal daylight with gentle side modeling, natural shadows and accurate product colors.",
+  "style": "Fashion editorial layout with fine black geometric sans serif type, a large uppercase title and badges with two opposite rounded corners.",
+  "palette": [
+    "#BD7C5E",
+    "#CE8D71",
+    "#EBDCD3",
+    "#F5E2CE",
+    "#171310"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or lettering.",
+    "Do not reuse sample copy, brand names, sizes or material claims.",
+    "Do not invent people, poses, viewing angles or product details.",
+    "Keep typography and badges clear of the product and face.",
+    "Avoid heavy shadows, glossy effects and dense decoration.",
+    "Do not crop the product in full-product layouts."
+  ]
+}

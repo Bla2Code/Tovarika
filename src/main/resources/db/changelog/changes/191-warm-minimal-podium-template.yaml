@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 191-warm-minimal-podium-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_warm_minimal_podium', 'template_reference', 'image/webp', 11838, 410, 512,
+                  'templates/tpl_warm_minimal_podium/bf0d3a90-b460-4d13-af51-27673bc530b1.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_warm_minimal_podium', 'Тёплый минимализм на подиуме', 'cat_textile', 50, true, false,
+                  'asset_tpl_warm_minimal_podium', '{"schemaVersion":1,"scene":"A matte ivory rectangular plinth against a warm off-white interior wall with subtle classic panel mouldings and a quiet architectural corner.","composition":"Center the complete product on the plinth in the lower two thirds. Leave generous space above and show the front and right faces of the plinth.","lighting":"Soft diffused daylight from the upper left, gentle highlights, natural contact shadows and a gradual falloff toward the right.","style":"Photorealistic editorial product photography, understated luxury, subtle textures, restrained styling and generous negative space.","palette":["#E8E6E0","#D9D5CC","#C5BDB0","#A69A8C","#887B6D"],"avoid":["Do not recolor the product or alter its shape, proportions, materials, logos or visible lettering.","Do not add products, accessories, people or decorative props absent from the supplied product image.","Do not invent folds, seams, patterns, viewing angles or hidden product details.","Avoid harsh shadows, blown highlights, glossy plinths and saturated backgrounds.","Avoid promotional badges, decorative graphics and unverified claims. Use only supplied factual copy.","Keep the complete product within safe margins in full-product views."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

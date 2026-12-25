@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 175-orange-glow-float-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_orange_glow_float', 'template_reference', 'image/webp', 20860, 410, 512,
+                  'templates/tpl_orange_glow_float/43c48f3d-d9e0-4543-9ac4-69fe20c03160.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_orange_glow_float', 'Парение в оранжевом свете', 'cat_auto', 40, true, false,
+                  'asset_tpl_orange_glow_float', '{"schemaVersion":1,"scene":"A product floats against an orange gradient above an open palm only if a suitable source photo is supplied. Otherwise it floats above a peach glow.","composition":"Cover: product runs bottom left to top right, logo top center, title and subtitle upper left, two optional callouts at lower left and right of product.","lighting":"Warm backlight from below creates strong light and shadow contrast. Rim-light the palm if a photo is supplied. Preserve natural product colors.","style":"Bold commercial photography with white geometric sans-serif typography, simple circular icons, clean spacing and a vivid atmospheric gradient.","palette":["#9F2908","#F46A0B","#FF9F50","#FFDBA0","#FFFFFF"],"avoid":["Do not alter product geometry, colors, logos or visible markings.","Do not copy sample branding, specifications or promotional wording.","Do not invent hands, people, accessories or unseen product angles.","Do not apply the orange decorative palette to the product.","Do not obscure the product with text or graphic elements.","Do not add unsupported claims, prices or feature icons. Use only user-confirmed copy and omit missing blocks.","Keep essential content at least 5% away from every edge.","Do not add a separate logo unless the user supplies its image."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

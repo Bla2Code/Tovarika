@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "Fiery orange studio gradient with a luminous circular halo behind the foreground product, a small top line and an oversized headline above.",
+  "composition": "Use a low angle and outstretched hand only if shown in the source. Otherwise show the full product at its original angle without a person or hand.",
+  "lighting": "Warm radial backlight, bright cream halo, controlled frontal fill, crisp edge highlights and deep reddish shadows.",
+  "style": "High-impact fashion and tech advertising, cinematic depth, oversized geometric sans-serif lettering with a subtle tonal gradient.",
+  "palette": [
+    "#4A0D03",
+    "#B33108",
+    "#F45A12",
+    "#FF9B47",
+    "#FFE3AD"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible inscriptions.",
+    "Do not transfer sample branding, headlines, specifications or promotional claims.",
+    "Do not invent people, hands, poses, product views or hidden details.",
+    "Keep the halo behind the subject and clear of important product features.",
+    "Do not crop the full product in hero compositions.",
+    "Use only verified user-provided copy and omit unsupported text blocks.",
+    "Keep essential content within a minimum 5% safe margin.",
+    "Apply the decorative palette exclusively to the background and decorative graphics."
+  ]
+}

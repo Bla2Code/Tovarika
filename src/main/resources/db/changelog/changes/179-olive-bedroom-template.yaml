@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 179-olive-bedroom-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_olive_bedroom', 'template_reference', 'image/webp', 27000, 384, 512,
+                  'templates/tpl_olive_bedroom/25a97eae-e07d-4152-9ef4-d44a90803cd0.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_olive_bedroom', 'Оливковая спальня', 'cat_textile', 10, true, false,
+                  'asset_tpl_olive_bedroom', '{"schemaVersion":1,"scene":"Quiet bedroom with a textured olive wall, a dark walnut headboard, a bedside table, a ceramic vase and delicate leafy branches.","composition":"Front-facing interior. Product fills the lower two thirds, slightly right of center. Centered text stack and fine horizontal rules occupy the upper third.","lighting":"Soft diffused daylight from the right, brighter on the right side of the wall and pillows, with gentle shadows falling left and natural fabric texture.","style":"Refined natural interior photography with understated editorial typography, thin ivory lettering, generous tracking and delicate divider lines.","palette":["#56513D","#49301F","#B6AA96","#F4F1E8","#948D7C"],"avoid":["Do not recolor the product or modify its shape, texture, logos or visible inscriptions.","Do not copy the sample brand, title, dimensions or material claims.","Do not invent product features, accessories, alternate views or color options.","Avoid heavy type, bright badges, thick borders and decorative stickers.","Keep text off the product and preserve at least 5% safe margins for all typography.","Avoid harsh flash, crushed shadows and artificial fabric smoothing."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

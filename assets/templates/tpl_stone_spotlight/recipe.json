@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Dark charcoal studio with a floating circular rough stone pedestal, a soft overhead spotlight and an elliptical shadow on the floor.",
+  "composition": "Center the full product on the pedestal in the lower two thirds. Set the title at upper left and stagger up to four verified feature pills along both sides.",
+  "lighting": "Soft overhead cone of white light, subtle rim highlights, gentle front fill, realistic contact shadows and a diffused floor glow.",
+  "style": "Large bold title, thin model line, smaller configuration line. Translucent rounded pills with large feature names, smaller values, silver rims and plus icons.",
+  "palette": [
+    "#121214",
+    "#25262A",
+    "#555558",
+    "#BDBDBD",
+    "#FFFFFF"
+  ],
+  "avoid": [
+    "Do not recolor or reshape the product or alter its original markings.",
+    "Do not copy sample branding, specifications, promotional phrases or logos.",
+    "Do not invent product features, accessories, viewpoints or color options.",
+    "Do not obscure important product details with callouts or typography.",
+    "Do not add unsupported claims, prices or decorative filler text.",
+    "Do not crop the full product in full-product layouts.",
+    "Keep essential content at least 5% away from every edge."
+  ]
+}
