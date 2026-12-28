@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 207-champagne-travertine-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_champagne_travertine', 'template_reference', 'image/webp', 29974, 341, 512,
+                  'templates/tpl_champagne_travertine/805d5c2c-8ddb-43e8-9a00-6676a1ae5dc7.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_champagne_travertine', 'Шампань и травертин', 'cat_jewelry', 30, true, false,
+                  'asset_tpl_champagne_travertine', '{"schemaVersion":1,"scene":"Champagne satin draped behind stepped ivory travertine plinths, with delicate dried white flowers along the left edge and soft fabric folds below.","composition":"Centered masthead and italic subtitle above the full product on staggered plinths. Reserve a slim right column for up to three outlined icons and captions.","lighting":"Soft warm daylight from the upper left, broad satin highlights, gentle contact shadows and controlled reflections that preserve true product colors.","style":"Refined jewelry editorial with high-contrast serif headlines, widely tracked secondary type, italic accents, fine rules and delicate outline icons.","palette":["#F5E9DC","#E4CDB8","#C9AB8E","#FFF9EF","#39251C"],"avoid":["Do not recolor the product or alter its shape, proportions, surface, logos or visible lettering.","Do not duplicate items or invent accessories, colorways, hidden details or viewing angles.","Do not reuse the sample brand, slogan, claims or prices. Use only verified user-supplied copy.","Do not cover the product with text, icons, flowers or fabric.","Avoid harsh shadows, blown highlights and reflections that obscure surface details.","Keep essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

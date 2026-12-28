@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 215-blue-leaf-studio-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_blue_leaf_studio', 'template_reference', 'image/webp', 12124, 341, 512,
+                  'templates/tpl_blue_leaf_studio/9627d3bb-ce4f-42d9-b6ed-e5cbfb9cc726.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_blue_leaf_studio', 'Голубая студия с листьями', 'cat_supplements', 40, true, false,
+                  'asset_tpl_blue_leaf_studio', '{"schemaVersion":1,"scene":"Blue studio backdrop with a soft gradient, pale blue floor, geometric steps, white sculptural leaves and a low circular foreground platform.","composition":"Center the full product in the lower middle, leaving generous space above. Place leaves behind its left edge and a cropped blue disc at bottom right.","lighting":"Soft directional light from the upper right, smooth highlights, gentle shadows extending left and a realistic contact shadow beneath the product.","style":"Minimalist commercial product photography with clean geometry, matte scenery and restrained sans-serif typography for verified information.","palette":["#426D8D","#6996B1","#A9CADD","#DCEBF2","#F4F7FA"],"avoid":["Do not alter the product shape, proportions, colors, logos or visible lettering.","Do not transfer sample branding, supplement claims or label text to another product.","Do not invent ingredients, dosage, benefits, quantities or certifications.","Do not obscure the product with leaves, platforms or text.","Avoid harsh reflections, heavy shadows and excessive decorative elements.","Do not introduce unsupported angles, additional products or people."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

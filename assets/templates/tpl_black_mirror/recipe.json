@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Deep charcoal studio gradient with a subtle central glow and a glossy black surface reflecting the product below.",
+  "composition": "Centered product in the lower middle, brand and fine rule above a large serif title, smaller subtitle and up to three specification columns at the bottom.",
+  "lighting": "Soft directional studio light with elongated highlights, crisp texture, controlled shadows and a gradually fading mirror reflection.",
+  "style": "Luxury jewelry editorial with refined white serif typography, wide letter spacing, thin rules and understated gray sans-serif captions.",
+  "palette": [
+    "#0B0E12",
+    "#191D24",
+    "#343841",
+    "#96999E",
+    "#F4F5F7"
+  ],
+  "avoid": [
+    "Do not recolor the product or change its shape, proportions, markings or logos.",
+    "Do not copy sample brands, titles, measurements or material claims.",
+    "Do not invent additional pieces, viewing angles, surface details or people.",
+    "Avoid decorative props, heavy badges, thick borders and colorful graphics.",
+    "Keep typography and reflections clear of the product silhouette.",
+    "Avoid clipped highlights, harsh shadows and reflections as bright as the product."
+  ]
+}

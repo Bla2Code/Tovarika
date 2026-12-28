@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Warm gray wall, pale tabletop, low round white marble plinth, trailing greenery and a small glass vase on the rear right of the plinth behind the product.",
+  "composition": "Center the whole product on the plinth in the lower two thirds. Leave generous space above and frame the upper right edge with foliage.",
+  "lighting": "Soft directional daylight from the upper left, gentle highlights, natural contact shadows and subtle leaf shadows on the wall.",
+  "style": "Refined minimalist product photography with natural botanical accents, realistic textures and restrained optional typography.",
+  "palette": [
+    "#D5CEC6",
+    "#F4F0EB",
+    "#E4DED6",
+    "#526238",
+    "#28351F"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible lettering.",
+    "Do not copy the reference product's handles, hardware, materials or colors onto another item.",
+    "Keep foliage and the vase clear of the product silhouette.",
+    "Avoid harsh flash, excessive reflections and artificial floating shadows.",
+    "Do not invent product views, accessories, features or promotional claims.",
+    "Use only verified user-provided information for optional text.",
+    "Keep essential content at least 5% from every edge."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "minimalism",
+      "natural",
+      "studio",
+      "luxury"
+    ],
+    "colors": [
+      "warm",
+      "neutral",
+      "light",
+      "beige",
+      "white",
+      "gray",
+      "green"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "in_scene"
+    ],
+    "background": "studio",
+    "textDensity": "none",
+    "hasPerson": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Use the woman and palm only if supplied. Otherwise, place the product between taupe curtains against a dark backdrop with floating ivory dice with pink hearts.",
+  "composition": "Center the sharp, whole product between a blurred woman and palm only if supplied. Otherwise, center it between curtains on a dark backdrop with floating dice.",
+  "lighting": "Warm directional studio light, soft shadows, precise highlights on the product and gentle amber bokeh in the dark background.",
+  "style": "Luxurious cinematic editorial photography with playful surreal levitation, shallow depth of field and restrained romantic styling.",
+  "palette": [
+    "#231913",
+    "#876451",
+    "#B89A85",
+    "#F6DFCD",
+    "#C96D79"
+  ],
+  "avoid": [
+    "Do not alter the product shape, colors, materials, logos or visible inscriptions.",
+    "Do not transfer the reference ring, gemstones or engraving to another product.",
+    "Do not obscure the product with dice, hands, reflections or text.",
+    "Do not invent people, unseen product angles, accessories or additional units.",
+    "Do not introduce unverified claims, prices, brands or promotional badges.",
+    "Avoid excessive sparkle, clipped highlights and artificial surface smoothing.",
+    "Keep optional verified text within safe margins and away from the product."
+  ]
+}

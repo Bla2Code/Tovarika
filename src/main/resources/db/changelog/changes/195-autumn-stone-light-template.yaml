@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 195-autumn-stone-light-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_autumn_stone_light', 'template_reference', 'image/webp', 36558, 512, 410,
+                  'templates/tpl_autumn_stone_light/ea375400-8c68-4654-bf0d-eb91b8f2fbe8.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_autumn_stone_light', 'Осенний свет на камне', 'cat_accessories', 30, true, false,
+                  'asset_tpl_autumn_stone_light', '{"schemaVersion":1,"scene":"Warm sand-colored plaster wall, rough sandstone pedestal, large natural rocks on the left and delicate autumn foliage in the upper right.","composition":"Place the entire product near the lower center on the stone slab, occupying about 56% of frame width, with airy space above and balanced side decor.","lighting":"Soft directional sunlight from the upper right, diagonal bands of light on the wall, gentle highlights and realistic contact shadows.","style":"Photorealistic luxury editorial still life with tactile natural surfaces, subtle background blur and restrained styling. Keep the cover free of overlays.","palette":["#E5C5A1","#C9A17C","#A57A58","#805338","#A55327"],"avoid":["Do not recolor, reshape or redesign the product or alter its original markings.","Do not transfer the reference brand, lettering, prices or product features.","Do not invent unseen angles, hardware, materials, accessories or color options.","Keep rocks and foliage clear of the product silhouette.","Avoid harsh flash, excessive saturation, synthetic textures and heavy filters.","Use only verified user-provided copy and omit unsupported text blocks.","Keep essential content at least 5% away from every frame edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Dark charcoal studio backdrop with a warm central glow and a rough black stone pedestal threaded with fine gold veins.",
+  "composition": "If verified, center a short intro in small widely spaced caps above large title. Pill below, full item center-right on stone, 3 icons left, badge lower right.",
+  "lighting": "Soft warm key from upper left, controlled rim light, crisp highlights, subtle golden glints on decor and realistic contact shadows.",
+  "style": "Luxury jewelry editorial with delicate champagne-gold typography, high-contrast serif headlines, spaced sans-serif captions and fine circular line icons.",
+  "palette": [
+    "#090909",
+    "#292522",
+    "#51443A",
+    "#C8955D",
+    "#F5D9B2"
+  ],
+  "avoid": [
+    "Do not alter product geometry, colors, materials, logos or visible inscriptions.",
+    "Do not invent gemstones, markings, components, viewing angles or product variants.",
+    "Do not reuse sample copy, brand names, prices or unverified specifications.",
+    "Do not apply the decorative gold palette to the product itself.",
+    "Keep text, badges and decorative flares clear of the product silhouette.",
+    "Avoid excessive sparkles, blown highlights and distracting background objects.",
+    "Omit unsupported text blocks and their associated icons or badges."
+  ]
+}

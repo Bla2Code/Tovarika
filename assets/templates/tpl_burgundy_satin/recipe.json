@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "Deep burgundy satin drapes cascade into a matching fabric base, with sweeping folds, crimson highlights and near-black recesses.",
+  "composition": "In portrait, center the full product horizontally from 18% to 95% of frame height (77% tall). Set a large title top left and a qualifier under a rule top right.",
+  "lighting": "Directional soft studio light from upper left, sculpted fabric highlights, deep shadows and subtle edge lighting that preserves true product colors.",
+  "style": "Luxury fashion editorial with dramatic satin folds, elegant high-contrast uppercase lettering, fine ivory rules and delicate secondary sans serif type.",
+  "palette": [
+    "#190305",
+    "#480512",
+    "#870B27",
+    "#CB2045",
+    "#FFF4DF"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or visible lettering.",
+    "Do not copy sample wording, brands, prices or unsupported claims.",
+    "Do not invent product details, alternate views, accessories or people.",
+    "Do not obscure the product silhouette with fabric, typography or decorative elements.",
+    "Avoid harsh glare, crushed product shadows and artificial surface smoothing.",
+    "Keep all essential content at least 5% away from every edge."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "natural",
+      "bold",
+      "modern"
+    ],
+    "colors": [
+      "green",
+      "dark",
+      "warm",
+      "red",
+      "white",
+      "black",
+      "silver"
+    ],
+    "composition": [
+      "hero",
+      "diagonal",
+      "infographic",
+      "typography",
+      "in_scene"
+    ],
+    "background": "outdoor",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}

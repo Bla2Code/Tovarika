@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 217-forest-diagonal-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_forest_diagonal', 'template_reference', 'image/webp', 57976, 384, 512,
+                  'templates/tpl_forest_diagonal/df937d64-89ed-444f-b0d8-70f8c3af020d.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_forest_diagonal', 'Лесная диагональ', 'cat_repair', 10, true, false,
+                  'asset_tpl_forest_diagonal', '{"schemaVersion":1,"scene":"A moss-covered forest floor with textured rocks, soft foliage in the foreground and a dark woodland backdrop.","composition":"Full diagonal product. Small top-center brand frame, spaced line above title. Red tabs left. Round stat lower left, two staggered red-white cards lower right.","lighting":"Warm directional sunlight from the upper left, soft atmospheric glow, crisp highlights, deep natural shadows and gentle background blur.","style":"Realistic outdoor photography, bold white-to-silver-gray gradient title against dark woods, crimson cards, fine white outlines and translucent rings.","palette":["#354B12","#82952E","#161811","#B50930","#F4F3EF"],"avoid":["Do not alter product geometry, colors, logos or visible markings.","Do not copy sample branding, claims, measurements or certifications.","Do not invent product details, accessories, people or viewing angles.","Do not cover important product features with text or graphics.","Do not apply the decorative palette to the product.","Do not render empty badges or unverified text.","Keep important content at least 5% away from every edge.","Do not let the silver-gray end of the title gradient blend into the forest background."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

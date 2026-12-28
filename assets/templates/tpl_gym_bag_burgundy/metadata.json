@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "editorial",
+      "sport",
+      "studio",
+      "modern"
+    ],
+    "colors": [
+      "dark",
+      "red",
+      "black",
+      "gray",
+      "silver"
+    ],
+    "composition": [
+      "flat_lay",
+      "hero",
+      "centered",
+      "in_scene"
+    ],
+    "background": "solid",
+    "textDensity": "none",
+    "hasPerson": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scene": "A moss-covered forest floor with textured rocks, soft foliage in the foreground and a dark woodland backdrop.",
+  "composition": "Full diagonal product. Small top-center brand frame, spaced line above title. Red tabs left. Round stat lower left, two staggered red-white cards lower right.",
+  "lighting": "Warm directional sunlight from the upper left, soft atmospheric glow, crisp highlights, deep natural shadows and gentle background blur.",
+  "style": "Realistic outdoor photography, bold white-to-silver-gray gradient title against dark woods, crimson cards, fine white outlines and translucent rings.",
+  "palette": [
+    "#354B12",
+    "#82952E",
+    "#161811",
+    "#B50930",
+    "#F4F3EF"
+  ],
+  "avoid": [
+    "Do not alter product geometry, colors, logos or visible markings.",
+    "Do not copy sample branding, claims, measurements or certifications.",
+    "Do not invent product details, accessories, people or viewing angles.",
+    "Do not cover important product features with text or graphics.",
+    "Do not apply the decorative palette to the product.",
+    "Do not render empty badges or unverified text.",
+    "Keep important content at least 5% away from every edge.",
+    "Do not let the silver-gray end of the title gradient blend into the forest background."
+  ]
+}

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 199-marble-and-leaves-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_marble_and_leaves', 'template_reference', 'image/webp', 26524, 512, 512,
+                  'templates/tpl_marble_and_leaves/ca2117f0-9d6c-458a-8ef0-467f78b9d6e6.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_marble_and_leaves', 'Мрамор и зелень', 'cat_accessories', 50, true, false,
+                  'asset_tpl_marble_and_leaves', '{"schemaVersion":1,"scene":"Warm gray wall, pale tabletop, low round white marble plinth, trailing greenery and a small glass vase on the rear right of the plinth behind the product.","composition":"Center the whole product on the plinth in the lower two thirds. Leave generous space above and frame the upper right edge with foliage.","lighting":"Soft directional daylight from the upper left, gentle highlights, natural contact shadows and subtle leaf shadows on the wall.","style":"Refined minimalist product photography with natural botanical accents, realistic textures and restrained optional typography.","palette":["#D5CEC6","#F4F0EB","#E4DED6","#526238","#28351F"],"avoid":["Do not recolor the product or alter its shape, proportions, logos or visible lettering.","Do not copy the reference product''s handles, hardware, materials or colors onto another item.","Keep foliage and the vase clear of the product silhouette.","Avoid harsh flash, excessive reflections and artificial floating shadows.","Do not invent product views, accessories, features or promotional claims.","Use only verified user-provided information for optional text.","Keep essential content at least 5% from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

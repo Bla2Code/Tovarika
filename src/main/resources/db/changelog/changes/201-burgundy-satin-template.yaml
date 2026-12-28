@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 201-burgundy-satin-template
+      author: codex
+      runInTransaction: true
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              SET LOCAL standard_conforming_strings = on;
+              INSERT INTO assets (
+                  id, purpose, media_type, size_bytes, width, height,
+                  storage_key, url, expires_at, created_at
+              ) VALUES (
+                  'asset_tpl_burgundy_satin', 'template_reference', 'image/webp', 29832, 384, 512,
+                  'templates/tpl_burgundy_satin/f7c15e59-732c-4595-b4e6-988f7cc00e88.webp', '', NULL, CURRENT_TIMESTAMP
+              );
+              INSERT INTO templates (
+                  id, name, category_id, sort_order, available, hidden,
+                  reference_asset_id, recipe_json, created_at, updated_at
+              ) VALUES (
+                  'tpl_burgundy_satin', 'Бордовый атлас', 'cat_accessories', 60, true, false,
+                  'asset_tpl_burgundy_satin', '{"schemaVersion":1,"scene":"Deep burgundy satin drapes cascade into a matching fabric base, with sweeping folds, crimson highlights and near-black recesses.","composition":"In portrait, center the full product horizontally from 18% to 95% of frame height (77% tall). Set a large title top left and a qualifier under a rule top right.","lighting":"Directional soft studio light from upper left, sculpted fabric highlights, deep shadows and subtle edge lighting that preserves true product colors.","style":"Luxury fashion editorial with dramatic satin folds, elegant high-contrast uppercase lettering, fine ivory rules and delicate secondary sans serif type.","palette":["#190305","#480512","#870B27","#CB2045","#FFF4DF"],"avoid":["Do not recolor the product or alter its shape, proportions, logos or visible lettering.","Do not copy sample wording, brands, prices or unsupported claims.","Do not invent product details, alternate views, accessories or people.","Do not obscure the product silhouette with fabric, typography or decorative elements.","Avoid harsh glare, crushed product shadows and artificial surface smoothing.","Keep all essential content at least 5% away from every edge."]}'::jsonb, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+              );

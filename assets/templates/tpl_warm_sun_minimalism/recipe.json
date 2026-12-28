@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "Warm beige plaster wall, matte limestone tabletop and a softly blurred ceramic vase with dried branches at the far left.",
+  "composition": "Center the complete product on the tabletop, filling about 80% of the frame height. Keep its original viewing angle and leave breathing room.",
+  "lighting": "Warm directional sunlight from the upper left, a broad diagonal light patch on the wall, soft botanical shadows and a grounded cast shadow.",
+  "style": "Photorealistic luxury product photography with restrained styling, tactile surfaces, natural contrast and an uncluttered editorial finish.",
+  "palette": [
+    "#E8D2BB",
+    "#D5B798",
+    "#B59272",
+    "#967355",
+    "#72523B"
+  ],
+  "avoid": [
+    "Do not recolor the product or apply the decorative palette to it.",
+    "Do not alter the silhouette, proportions, materials, logos or visible inscriptions.",
+    "Do not invent unseen angles, construction details or accessories.",
+    "Avoid harsh flash, clipped highlights and artificial plastic textures.",
+    "Keep decorative objects blurred, peripheral and clear of the product.",
+    "Do not add unverified claims, prices, badges or promotional copy.",
+    "Do not crop the product in full-product compositions."
+  ]
+}

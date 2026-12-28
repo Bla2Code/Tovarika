@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scene": "An open black gym bag on a matte burgundy surface, with the product nestled among folded textiles and a brushed steel bottle.",
+  "composition": "Overhead flat lay. Center the complete product inside the diamond-shaped opening. Let the black shoulder strap extend diagonally toward the upper right.",
+  "lighting": "Soft directional light from the upper left, deep natural shadows inside the bag, subtle highlights on fabric and metal.",
+  "style": "Photorealistic sports editorial with tactile fabrics, restrained contrast and a clean hierarchy led by the product's original label.",
+  "palette": [
+    "#7D2523",
+    "#101115",
+    "#383A3E",
+    "#A4A5A1",
+    "#E5DFD0"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, logo, packaging or visible lettering.",
+    "Do not copy the reference brand, product claims, prices or label graphics.",
+    "Do not obscure the product with the zipper, textiles or bottle.",
+    "Do not invent product views, accessories, contents or packaging details.",
+    "Avoid harsh flash, crushed fabric shadows and artificial metallic glare.",
+    "Omit unsupported text and promotional badges. Keep verified copy clear of the product.",
+    "Do not reconstruct hidden product areas or change the original viewing angle."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scene": "A single product floating above an open hand against a seamless plum-to-lilac studio gradient.",
+  "composition": "Place the full product in the upper center, tilted 15 degrees clockwise. An upward-facing palm enters from the lower right with a small gap below the product.",
+  "lighting": "Soft directional light from the upper right, gentle left-side shadows, controlled highlights and warm natural skin tones.",
+  "style": "Polished editorial product photography with a weightless composition, smooth tonal transitions and minimal graphic elements.",
+  "palette": [
+    "#633D6B",
+    "#805080",
+    "#A568A1",
+    "#C58BBE"
+  ],
+  "avoid": [
+    "Do not recolor the product or alter its shape, proportions, logos or printed text.",
+    "Do not copy the reference brand, label, ingredients or claims.",
+    "Do not add unsupported benefits, prices, badges or specifications.",
+    "Do not introduce extra products, accessories or people.",
+    "Avoid distorted fingers, unnatural joints and contact between the floating product and palm.",
+    "Avoid hard background edges, busy textures and excessive reflections.",
+    "Keep verified optional text clear of the product and its label."
+  ]
+}

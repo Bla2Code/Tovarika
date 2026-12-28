@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "editorial",
+      "minimalism",
+      "studio",
+      "modern"
+    ],
+    "colors": [
+      "purple",
+      "pink",
+      "warm"
+    ],
+    "composition": [
+      "hero",
+      "centered",
+      "diagonal"
+    ],
+    "background": "gradient",
+    "textDensity": "none",
+    "hasPerson": true
+  }
+}

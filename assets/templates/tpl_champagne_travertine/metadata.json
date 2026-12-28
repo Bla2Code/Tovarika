@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "tags": {
+    "styles": [
+      "editorial",
+      "luxury",
+      "studio",
+      "classic"
+    ],
+    "colors": [
+      "warm",
+      "light",
+      "beige",
+      "brown",
+      "gold"
+    ],
+    "composition": [
+      "hero",
+      "asymmetric",
+      "infographic",
+      "typography"
+    ],
+    "background": "studio",
+    "textDensity": "medium",
+    "hasPerson": false
+  }
+}
